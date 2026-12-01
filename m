@@ -1,54 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.189.121.228
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795870393;
-	b=YEvcrwxte4yefTK3UAGeY2JHPLPCiPoRmw5TKq1iyW9i/R4s2whX1SEbXJIAXssbpQvL
-	 nfZgOoiClv/7r0VfcrB4qfwegZgVaWvtffQxaBeLn/GS8sma/JKt3wLukK9v1dJ33IdvX
-	 Zdlp7rsaqNnXihILrxF4z56xTA0lAN2PrUR1J/XgETj4wrSj2qD3OMLWWiKpioeLIMGhY
-	 SKf+5dHZbKHLz4joA6g+8VVsV5X5jhraeViRbf2HwfVvCYGPVaJ2S+jOXUoPRl/KoRtZv
-	 71YDPDT6MM8U8Ddh0N0v9mxmMMWtPYBF8e3Qfn7wKVmw/DVfKI/pDOL2C987pRrtUpA==
+	t=1796159752;
+	b=eG/GHU8N/6VDYlyKK9yjDSymWYkMD/88YF2bfY7RWlS763IgTGKSVdgwqVIJAX5oWHpT
+	 MmzLCZAW3r1kVz6uqtHnGtP+hxG+QDnP2rc9TBpIT31R0qpCllZLO2cj6RFXHijl7Q4XL
+	 BtXdZM7Y8487JxWIJD5vnPri3VZCk0OynjwIg9XVWM32GKjgs6Q4WX4rT9O3o14MTC/zk
+	 iyqF4nn/pbq+vEApZW92D5PpglnIBSFCQm8cTplRlVsOkBiT95bO4gqM7FaD45JydleqF
+	 LY/a7YhDdj+nPeNNHkG9VeNfs47VRITz+UVX3e+uNK17X3tItMocvqc7BCi34gFHorQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795870393;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Le55nTgOnRmiMyY/pp4YijMrc6PTrM00ZvR48+ZIGeE=;
-	b=GlmD3wJZBH8fozsKqeQv2ac686d9D4vSD+GUk59gKYU3Rq1k8jpBBYoVv6Km9OrePH3z
-	 wR5s3FSoZlz5I9CNA2Q1byed/oCPMRIVb907roUyX3r/uoBVMX7qRH5FhV/qMoX8X9Rcc
-	 zebRY+q/eH2OxzEj7jiyuEg8mfahxiNqAoaqetaqXLZI2VfmUM/gMzWkyJG1Q1LVQ9m8U
-	 7gWXoBdO7m72jX1A5cFTTYSlJFUej+fcCHmOCKUw6xkLJyaWhRCsBjELwNLd36l4lVvVB
-	 0z26SZH4MduRFymCD63GnmNLJqlabQ3R+WSKDG/B41h7JZo8FSvkGytZTC5bUp5P9gA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796159752;
+	h=DMARC-Filter:From:DKIM-Signature:To:Cc:Subject:Date:Message-ID:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=hHUhpJq1N5HCZ1W0pJqaUh43KzaE/moVU1I7F4K4KuE=;
+	b=gpzS+cHuCEGqepCh69/eWQvFqm8Ix4mwG9Uc1JlQKgUZqvXQieaNWsnHe93KEyVmtWUb
+	 /v0lKH/wWQEgIKTy05qHRKioRCzwFTRMEVVqUyNDj6It500xaZdNBNEgnRE5ri+8THBYm
+	 +xOjjvQ3VwjuU6vapmD99x4vRcuOOxN96nAJiJD3aE3vYJVEmxT/+RZi1sBnxhki6Ym6h
+	 9xfN7mxcAnyHcMZ0ACzDRi2JLqly5JdVJAX5WeNjm7YlOM3lLT6tBxpqqU9FpbjHPB9rS
+	 PtN/x6ZWZSi8XlVLV0tDjt7u1kF2n8Zpy6jBbUGyEK5z5/zI+ph2is0BW9PXJWvHZnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="QvSZAh6/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=itx.no;
+	spf=pass smtp.mailfrom=itx.no;
+	dkim=pass header.d=itx.no header.i=@itx.no header.a=rsa-sha256 header.s=mx.itx.no header.b=hLLYLdeG;
+	arc=none smtp.remote-ip=91.189.121.228
+Received: from mx.itxnorge.no (itx-kvm-14.itxnorge.no [91.189.121.228])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F053606A31F;
-	Sat, 28 Nov 2026 12:53:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4E3E606A320;
+	Tue,  1 Dec 2026 21:15:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4E3E606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=itx.no
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=itx.no
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QvSZAh6/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 787711F0089A;
-	Sat, 28 Nov 2026 12:53:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795870392;
-	bh=Le55nTgOnRmiMyY/pp4YijMrc6PTrM00ZvR48+ZIGeE=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QvSZAh6/0FLJW+/BZCQqaEcCO0CQgljK41CG7lse5jrL1E9jvqzhUkr68Wefl9EeP
-	 hXdysXiYd+aph334Kq9AuGLC4UUPtrDh/+QJdxk1RFkiw9WHXJSbrpaj4PWms7oSgH
-	 HNTGR0EKdIG04S49GqkfHIiTADwlG1gLv6E0BE3424gOceT+LhEIsvwTo3Fx3uH9Fa
-	 gM4HiJSeNHIVI9GgXBnHEZ2B29QXVitlxyulfpOtUY+Bc9WRoF8iV48bi/eauc19DE
-	 4KMFzB1banzSMrBe1l2SNafy6z3x8izS8x578/ea1DuckFlLSMoss7gESR+VoA5elP
-	 /wmFeQ2M+RjGg==
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-To: "David S. Miller" <davem@davemloft.net>, Andreas Larsson <andreas@gaisler.com>, Stian Halseth <stian@itx.no>
-Cc: Naveen N Rao <naveen@kernel.org>, Danish Khateeb <danishkhateeb03@gmail.com>, sparclinux@vger.kernel.org, linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 0/4] sparc64: kprobes: Make kprobes work on sun4v
-Date: Sat, 28 Nov 2026 21:53:08 +0900
-Message-ID: <undine-1795870388603907145-0de276961caf0063@undined.local>
-X-Mailer: UndineD 0.1
-In-Reply-To: <20261113144057.1697874-1-stian@itx.no>
-References: <20261113144057.1697874-1-stian@itx.no>
+	dkim=pass (1024-bit key, unprotected) header.d=itx.no header.i=@itx.no header.a=rsa-sha256 header.s=mx.itx.no header.b=hLLYLdeG
+From: Stian Halseth <stian@itx.no>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=itx.no; s=mx.itx.no;
+	t=1796159744;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=hHUhpJq1N5HCZ1W0pJqaUh43KzaE/moVU1I7F4K4KuE=;
+	b=hLLYLdeGo2l9z9vp9E6Q0QMvLkpWaN6Sdeo4Ul11ERLUrVhD7/I3SS+MlGfkLAcuJwu6V2
+	fP4BftA4dJ6HEH6OZOOTHB/OY/dNZrVhFxEjjP+ogpZ+jp1zNve4Wy7t6BORHET5YTzt+S
+	ZAqqp+R3LGC7wNMLsVi9IWuypxtLdCY=
+To: Takashi Iwai <tiwai@suse.com>
+Cc: Jaroslav Kysela <perex@perex.cz>,
+	linux-sound@vger.kernel.org,
+	sparclinux@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Stian Halseth <stian@itx.no>,
+	stable@vger.kernel.org
+Subject: [PATCH] ALSA: sparc: cs4231: Require an integer number of periods
+Date: Tue,  1 Dec 2026 22:15:14 +0100
+Message-ID: <20261201211514.1063429-1-stian@itx.no>
 X-Mailing-List: sparclinux@vger.kernel.org
 List-Id: <sparclinux.vger.kernel.org>
 List-Post: <mailto:sparclinux@vger.kernel.org>
@@ -58,62 +61,64 @@ List-Unsubscribe: <mailto:sparclinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:sparclinux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-On Fri, 13 Nov 2026 15:40:53 +0100, Stian Halseth <stian@itx.no> wrote:
-> Any kprobe hit on a sun4v machine oopses. The probed instruction is
-> single-stepped from memory that is not executable there. Patch 1
-> moves the copy into an instruction slot from get_insn_slot(), as other
-> architectures do.
-> 
-> Once probes work, three older single-step bugs show up. A taken BPr or
-> FP branch resumes at the wrong address (patch 2). So does a probe on a
-> delay slot instruction (patch 3). An annulled branch can skip the
-> break instruction after the copy (patch 4). Patch 2 overlaps Danish
-> Khateeb's relbranch_fixup() fix from September. Whichever is applied
-> first, the other is a small rebase.
-> 
-> Tested on a SPARC T7-1 and T4-1 (sun4v) and a Sun Fire V240 (sun4u):
-> entry and return probes, probes on all 50 instructions of
-> __task_pid_nr_ns at once while checking getppid(), ps and /proc, probes
-> on the SPARC AES routines during AF_ALG encryption (sun4v), and
-> refusal of ba,a. Without the series the first probe hit oopses on
-> sun4v. A probe on a taken brnz oopses on sun4u as well.
-> 
-> v2: make flush_insn_slot() a no-op in patch 1 (Masami). The slot is
-> flushed in arch_prepare_kprobe() when it is written. A killed probe
-> has a NULL slot pointer. init_aggr_kprobe() flushed through it.
-> Patch 4 no longer touches the macro. Rebased onto 7.4-rc3. Build
-> tested on the T7-1.
-> v1: https://lore.kernel.org/all/20261009180336.1315684-1-stian@itx.no/
-> 
-> Stian Halseth (4):
->   sparc64: kprobes: Single-step from an executable instruction slot
->   sparc64: kprobes: Fix up register and FP branches after single-step
->   sparc64: kprobes: Resume after a delay slot at the saved next PC
->   sparc64: kprobes: Handle annulled branches
-> 
+The DMA engine is fed one period at a time. snd_cs4231_advance_dma()
+wraps after runtime->periods periods. Nothing requires the buffer to
+be a whole number of periods. When it is not, the DMA ring ends before
+the buffer does. The frames in the tail are never played. On capture,
+the tail is never filled.
 
-This series looks good to me from kprobes point of view.
+Any application that sets its own buffer and period sizes can hit
+this. Buffer and period times can also round to such sizes. A minimal
+case:
 
-Acked-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+  aplay -D hw:0 -t raw -f S16_BE -c 2 -r 48000 \
+        --buffer-size=8192 --period-size=2016 /dev/zero
 
-David, Andreas, can you pick this series?
+The DMA wraps after 8064 frames, but ALSA counts each wrap as a full
+pass of 8192 frames. On a Sun Ultra 5, hw_ptr in the substream's proc
+status advances 48781 frames/s, against 48020 with 2048-frame periods.
+With music the skipped frames are heard as distortion. This was found
+with Audacious, which picks such sizes by default on this card.
 
-Thank you,
+Add the integer periods constraint, as other drivers that program DMA
+per period do.
 
->  arch/sparc/include/asm/kprobes.h | 14 +++----
->  arch/sparc/kernel/kprobes.c      | 69 +++++++++++++++++++++++++++-----
->  2 files changed, 66 insertions(+), 17 deletions(-)
-> 
-> 
-> base-commit: b3dfbde62cf1981c4638939c159dfd087b7a72e9
-> -- 
-> 2.43.0
-> 
-> 
->
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Closes: https://github.com/sparclinux/issues/issues/134
+Cc: stable@vger.kernel.org
+Signed-off-by: Stian Halseth <stian@itx.no>
+---
+ sound/sparc/cs4231.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
+diff --git a/sound/sparc/cs4231.c b/sound/sparc/cs4231.c
+index 0489eac16..a2b414318 100644
+--- a/sound/sparc/cs4231.c
++++ b/sound/sparc/cs4231.c
+@@ -1094,6 +1094,10 @@ static int snd_cs4231_playback_open(struct snd_pcm_substream *substream)
+ 
+ 	runtime->hw = snd_cs4231_playback;
+ 
++	err = snd_pcm_hw_constraint_integer(runtime, SNDRV_PCM_HW_PARAM_PERIODS);
++	if (err < 0)
++		return err;
++
+ 	err = snd_cs4231_open(chip, CS4231_MODE_PLAY);
+ 	if (err < 0)
+ 		return err;
+@@ -1113,6 +1117,10 @@ static int snd_cs4231_capture_open(struct snd_pcm_substream *substream)
+ 
+ 	runtime->hw = snd_cs4231_capture;
+ 
++	err = snd_pcm_hw_constraint_integer(runtime, SNDRV_PCM_HW_PARAM_PERIODS);
++	if (err < 0)
++		return err;
++
+ 	err = snd_cs4231_open(chip, CS4231_MODE_RECORD);
+ 	if (err < 0)
+ 		return err;
 -- 
-Masami Hiramatsu (Google) <mhiramat@kernel.org>
+2.43.0
+
