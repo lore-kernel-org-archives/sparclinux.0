@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796201249;
-	b=WaDC5t50yaR2+rkWgfFkitqYPA+UzFoZweCZ0E606aY0fEvXQvuKBN1NzAt8Gyl5No7y
-	 eDb54TpAT1Nwh9j7BQLT6KkoBevgp4y1u5Wx88+CKpIMl2WLBtzFgEjmQiKPRcDMKGWS4
-	 rDuOFoKVSny5PbekdEK9zoTihdoSkRyB9oGqonxQ4LFrLmUfHC7HNeq8cUQuK5T1kPuy3
-	 Oo2HsS2+UAorXZZ3pvLh7OM5GeAeLLMFRzvA439SGOQyAdt0fWCPuUeUSiKWKIPFE2dXo
-	 mB53ulVHdNqeJER74dWzDQHh1C0TSf7hh2nP6qnh9JbFaBHyd/IdEyk3c6s5CzqoEDw==
+	t=1796201624;
+	b=myybkuO6ilrN7UcS53A0qZK+u4OwKSH7jw/nXOfdmO7ap5DMLvI9+HS60vZyI3DkE5Km
+	 LG0OTJlPLrOWK98gsxr/X/qWmwYMviRwI79vGzghX1bOdH9cf7Cf8FrA6bLWti0D2yyG2
+	 fMAUkdUXZxwv2eEWb7ruhfjVLzmcJziW+mPOKc3c48JJwgqAKaF8ifT8aEtyCxtheR4I7
+	 lnqGjeh7FRHikWazVDi6ahGGOgeimT1KxokiK0936kecqA58me9gnE5BpwjhYWwfizfSz
+	 zn+ZjQ/1zHEqbWQMSnc+b7w11/zJx/jJI9LqJ2T5RgdM2FoqT4YDQ1W6MfxY6N9y7Cw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796201249;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796201624;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=Txh1X6pRnrZP624R5PEJC6xbIOlbabP/kQfqMOdXO4o=;
-	b=1rAvkduF+0wuCFTNEpaQ6B+ubq6lQfIwi+BQSbM71IfqXXUKz7n+FobJ0laKu2uOMx2w
-	 Q3hTiTznhulJSsS8mOIgqqLmpVn8JbCpfp4gWMc1sxP3/oFlewW6GE7u6gFBrdlOGFH1A
-	 RzB/FZ2w2GG3p+uy4+fU66QhpIpTi6JJXJzy/5geDM6MJznFj7TfM9wp2Skf717SfT6Yz
-	 hKzRaKNHpcpxocuDfooLlOuxzIT3NGHpnUB+Siglo7LOuMjoEnckSx4GdPpCe0In9dwmI
-	 9GJZi92Pe6rA21swyQZgdhKhO80cI0f1fUAiao0uomC6bJSr5zuu5Xg63kvE+ufsi+A==
+	bh=mDdYuzAMwfFWLHJSTBEfVEv6Y6x8IES7n6QWcyWMfIw=;
+	b=cPlsD4JLxOAS9k9PnpRCrJDXY5Fi6WM1gUXBHU3ZUAFbBTY1AFmkXqekfsKL6n7Bw4Vc
+	 KXY/5Fo8R5UujnAX1X0Mc3ExALThR30vbw0/cT0Rery/VrBHTS8tb1Y6HT+82GJn5yUxy
+	 DKB2uK+U7aLmxhy720MhscTd8pP4hkIjkcNVdk+9G3Ri47L0SZpWc0LiUeuVTNOy1nuUu
+	 GpAUl+uT9AiouCkUEQXb3U+T68WU0rpR1RiQl9ptxfhX50hWMjbj5rQVs/523/vW+WOP0
+	 HB7gy1jvQ4dwMGG4zJAKO+WXJh8NY1Gfn/IOTXQod5xOpxG0y4EraPXzB8WAlz9Qg2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G1vKwpxm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BQb2JTi1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D2A1606A681
-	for <sparclinux@vger.kernel.org>; Wed,  2 Dec 2026 08:47:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7529606A68C
+	for <sparclinux@vger.kernel.org>; Wed,  2 Dec 2026 08:53:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G1vKwpxm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 729711F00923;
-	Wed,  2 Dec 2026 08:47:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BQb2JTi1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 834851F000C1;
+	Wed,  2 Dec 2026 08:53:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796201248;
-	bh=Txh1X6pRnrZP624R5PEJC6xbIOlbabP/kQfqMOdXO4o=;
+	s=k20260515; t=1796201624;
+	bh=mDdYuzAMwfFWLHJSTBEfVEv6Y6x8IES7n6QWcyWMfIw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=G1vKwpxm+JwL6aPb7EjXpxsbiYCWP6qR2BY6I3/SSQJh/VztkQ7eF8byIz9oF7HJI
-	 DPWOht5B5gq+9K6LohIoSiOya0sQB0P+TMq8XJihxF2uZNyyuQEixvCQ6SNX2wJLx8
-	 DEChlCuUVbRGEefhjUt72zZ/5xvfZMBOPHZ2Ad/9fPETuMRHItiD89+RAkIx5RZJsU
-	 PLReRAxyaIX70sFbUq2gBOAhH44xSnbMEbuiepzbUW0G6fyLL1zfJvDsCOVBBeIqkG
-	 uTFPyS2nMlRJ800x7uL15lwIjKNUOhlQV2B5rId+a/OdRn/hPvrtfozKK0usbxHOvz
-	 QT8ec9owiqBaA==
-Message-ID: <sashiko-outbox-245225@kernel.org>
+	b=BQb2JTi1inTtAsYq/umLBUauO60iK6Jvl7abBIWsiz9qCeLXjGcVd4YdROMhhR15y
+	 MjO5ESz/0vya3NUWRt1JSMvbc/sG8MmTWf4gYgSrlhR7/x6hSkuIqzgVMGvjHG9fkV
+	 hnb57Afkzqiz88gc+8nl1JBFtC/UHcGHO6aECjNxkSBsis4j02AtlwH4+oY3typelW
+	 E5KKANEs05pTGow4JCW4lUg807FKbf49u0Lllmgt8bT1yZ5fDry6t64ZjIAAik4Q3R
+	 GMULHpcLMInft4vBp5LbjNRM9zTeXWDQ30cdDR6/jPOfUAb2GiTwdV14P7oGK6V0At
+	 Joqwohc1vKA6g==
+Message-ID: <sashiko-outbox-245235@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RESEND PATCH] sparc64: Fix leaked platform_device reference in
- schizo_register_error_handlers()
+Subject: Re: [RESEND PATCH v2] sparc: Fix leaked platform_device references
+ from of_find_device_by_node()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ma Ke" <make_ruc2021@163.com>
 Cc: sparclinux@vger.kernel.org
-In-Reply-To: <20261202083827.1817564-1-make_ruc2021@163.com>
-References: <20261202083827.1817564-1-make_ruc2021@163.com>
+In-Reply-To: <20261202084556.1829535-1-make_ruc2021@163.com>
+References: <20261202084556.1829535-1-make_ruc2021@163.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 08:47:28 +0000
+Date: Wed, 02 Dec 2026 08:53:44 +0000
 X-Mailing-List: sparclinux@vger.kernel.org
 List-Id: <sparclinux.vger.kernel.org>
 List-Post: <mailto:sparclinux@vger.kernel.org>
@@ -60,97 +60,79 @@ List-Unsubscribe: <mailto:sparclinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:sparclinux+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] sparc64: unfixed platform_device leak in
-  tomatillo_register_error_handlers()
-- [Low] sparc64: redundant of_find_device_by_node() in
-  schizo_register_error_handlers()
-- [Low] sparc64: inaccurate Fixes tag in
-  schizo_register_error_handlers() leak fix
-It also noticed 1 related pre-existing issue this patch does not
-introduce:
-- [High] sparc: null pointer dereferences after of_find_device_by_node()
-  [1]
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] sparc: platform_device ref leak on out-of-bounds index in OF
+  helpers
 --
 
-commit 107e100efab4d240d72ab8b5634d12dbba9daf53
+commit 0bdd0e6adc60c51f4dd86a3e1f30c5aaeddff7ad
 Author: Ma Ke <make_ruc2021@163.com>
 
-> sparc64: Fix leaked platform_device reference in schizo_register_error_ha=
-ndlers()
->
-> of_find_device_by_node() is documented in drivers/of/platform.c:
->
->  * Takes a reference to the embedded struct device which needs to be
->  * dropped after use.
->
-> schizo_register_error_handlers() looks up the platform device backing
-> the PBM and never drops that reference.
-> tomatillo_register_error_handlers() in the same file has the leak.
->
-> Release the reference once the error interrupts have been registered.
->
-> Found by code review.
->
-> Fixes: 22fecbae4446 ("sparc64: Record OF device instead of device node po=
-inter in pci_pbm_info.")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Ma Ke <make_ruc2021@163.com>
+sparc: Fix leaked platform_device references from of_find_device_by_node()
 
-[Severity: Low]
-Does the Fixes tag point to the commit that introduced the leak?  Commit
-22fecbae4446 ("sparc64: Record OF device instead of device node pointer in
-pci_pbm_info.") only changed the argument of of_find_device_by_node() from
-pbm->prom_node to pbm->op->node, whereas the unreleased
-of_find_device_by_node() calls were introduced in 2b1e59787198
-("[SPARC64]: of_device layer IRQ resolution") and consolidated at function
-entry in 34768bc83291 ("[SPARC64] PCI: Use root list of pbm's instead of
-pci_controller_info's").
+This commit adds platform_device_put() calls to irq_of_parse_and_map(),
+of_address_to_resource(), of_iomap(), and of_propagate_archdata() to drop
+the reference acquired by of_find_device_by_node().
 
-> diff --git a/arch/sparc/kernel/pci_schizo.c b/arch/sparc/kernel/pci_schiz=
-o.c
-> index 421aba00e6b0a..aa0ed8f1eac6c 100644
-> --- a/arch/sparc/kernel/pci_schizo.c
-> +++ b/arch/sparc/kernel/pci_schizo.c
-> @@ -1047,6 +1047,8 @@ static void schizo_register_error_handlers(struct p=
-ci_pbm_info *pbm)
+> diff --git a/arch/sparc/kernel/of_device_common.c b/arch/sparc/kernel/of_=
+device_common.c
+> index e717a56efc5d3..818bff54c2ecc 100644
+> --- a/arch/sparc/kernel/of_device_common.c
+> +++ b/arch/sparc/kernel/of_device_common.c
+> @@ -16,11 +16,15 @@
+>  unsigned int irq_of_parse_and_map(struct device_node *node, int index)
+>  {
+>  	struct platform_device *op =3D of_find_device_by_node(node);
+> +	unsigned int irq;
 > =20
->  	upa_writeq((SCHIZO_SAFERRCTRL_EN | err_mask),
->  		   pbm->controller_regs + SCHIZO_SAFARI_ERRCTRL);
-> +
+>  	if (!op || index >=3D op->archdata.num_irqs)
+>  		return 0;
+> =20
+> -	return op->archdata.irqs[index];
+> +	irq =3D op->archdata.irqs[index];
 > +	platform_device_put(op);
+> +
+> +	return irq;
 >  }
+>  EXPORT_SYMBOL(irq_of_parse_and_map);
 > =20
->  static void pbm_config_busmastering(struct pci_pbm_info *pbm)
+> @@ -33,6 +37,8 @@ int of_address_to_resource(struct device_node *node, in=
+t index,
+>  		return -EINVAL;
+> =20
+>  	memcpy(r, &op->archdata.resource[index], sizeof(*r));
+> +	platform_device_put(op);
+> +
+>  	return 0;
+>  }
+>  EXPORT_SYMBOL_GPL(of_address_to_resource);
+> @@ -41,13 +47,16 @@ void __iomem *of_iomap(struct device_node *node, int =
+index)
+>  {
+>  	struct platform_device *op =3D of_find_device_by_node(node);
+>  	struct resource *r;
+> +	void __iomem *ret;
+> =20
+>  	if (!op || index >=3D op->num_resources)
+>  		return NULL;
+> =20
+>  	r =3D &op->archdata.resource[index];
+> +	ret =3D of_ioremap(r, 0, resource_size(r), (char *) r->name);
+> +	platform_device_put(op);
+> =20
+> -	return of_ioremap(r, 0, resource_size(r), (char *) r->name);
+> +	return ret;
+>  }
 
 [Severity: Medium]
-Should tomatillo_register_error_handlers() also be fixed here?  The commit
-message notes that tomatillo_register_error_handlers() has the same
-of_find_device_by_node(pbm->op->dev.of_node) reference leak, and
-schizo_scan_bus() calls tomatillo_register_error_handlers() instead of
-schizo_register_error_handlers() when pbm->chip_type is
-PBM_CHIP_TYPE_TOMATILLO.
+Do irq_of_parse_and_map(), of_address_to_resource(), and of_iomap() still
+leak op when op is non-NULL and index is out of bounds?
 
-[Severity: Low]
-Is of_find_device_by_node(pbm->op->dev.of_node) needed at all in
-schizo_register_error_handlers() and tomatillo_register_error_handlers()?
-schizo_pbm_init() already sets pbm->op to the PBM's struct platform_device
-before calling schizo_scan_bus(), so both functions could use pbm->op
-directly instead of looking it up via pbm->op->dev.of_node and dropping the
-extra reference.
-
-[Severity: High]
-This problem wasn't introduced by this patch, but can
-of_find_device_by_node() return NULL and cause a NULL pointer dereference in
-schizo_register_error_handlers() and of_propagate_archdata() [1]?  If
-a device tree node has no registered platform device, both functions
-immediately dereference op (via op->archdata.irqs[] or
-op->dev.archdata.iommu) without checking for NULL, panicking the kernel
-during boot.
-
-[1] https://sashiko.dev/#/bug/linux-a3f0b479-43e6-4cf9-a532-2a1e33c98936
+Callers such as of_device_alloc() probe resources by incrementing index
+until of_address_to_resource() returns -EINVAL, hitting the early return
+with a valid op on every call.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202083827.1817=
-564-1-make_ruc2021@163.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202084556.1829=
+535-1-make_ruc2021@163.com?part=3D1
