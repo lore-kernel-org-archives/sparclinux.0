@@ -1,65 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.189.121.228
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796227990;
-	b=Gmq9la/gpInBhheFrhGraVmy63lX6SDNJ7sZ9lfiZKo6A0bkc1+vmuWsbIjom0BsHlb8
-	 2n/PUAR61VmyfJN5KRHLT1rzbe3SGFUyynaF2TwuRpcR/94KH5Pz6bBk62QG+mHWbHF93
-	 2hyWnfIV4lyDmXVcXh/rkXFNH6nSzAR8pXtupQ9ERKD7Uu+rG4VeFaHng0j6bt+7KcOiM
-	 TclLAJH1vJe5wRJV1sqV8M356sXBmcU7ccc+CEr/DwTFFFH8jBwMnuHlIwm5CgfVJRIOL
-	 6bG+CiCwsDfkfhtgAEdVzSvSJZMNYd/yRyzctsuxa8Or25wWHZ7Pu8IsiHYlZp0N3qA==
+	t=1796238144;
+	b=jtWe93aDNy4kyHmU8keysosgM9OyXIQpWceGT/NGClyhk/EeTR5F0+vsvK0Bm73OXfVF
+	 btXIaU+UNZJEymwR1rbAfTccFPfBCw7QBaFbZDjv/7ifJ+U0LTLMVpTSTkYoYoNotlMCU
+	 PBAUOzQ2aSBiPkohyldrBRAwbPMa+V6b6BK8BEwSxMPqim5hKemiToc0WdhhipR4MbBg7
+	 Rxb+SgZatp+e4fMuTfwjcWgHdJj11o3zPAGRG1xH1UBD9YOyutRhuIMPRpbWvE9GLr5F2
+	 xaCDzQOP0vIgLckrQRNltBY1cSMLdDfZCvZLrn6NJFpqyaqK4q9uFYejQAUy7b8uPPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796227990;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-SRS-Rewrite;
-	bh=TvvMvgyacj90blzl0KOOvcJemX4HdUrzO1gnl1wrf1Q=;
-	b=Ok/6DosD+IOXxjc1D9VxzWYK74QxTGX4cLGSqv0MTDZbHw+opefCQ0XNTnoZix5g6Fx4
-	 cvNpfZU2HrezCEBQd4bS9y5JNKQ1qR6rEK2PQ7IHHPJeSDvU/BMWGNwPVjly+syGON8iu
-	 8i5msqKm1lqrPHy8RSIGCEZaF0SEoSi8e9VOjvQZR8JY9Y/CdIjLZan48WpYLJwz3vDnG
-	 nOznRVHr91A1fI8cbuPnoesOOpnobTC9zwCHeM0hhD4F+tN+4XovUROl1uE4RC32659Rj
-	 O1GIa55go1NDF8oojJddwqCtTN5zEL5OwOzJR3lrYLWascfpr5XKzsHjCAsHgrrCO2g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796238144;
+	h=DMARC-Filter:From:DKIM-Signature:To:Cc:Subject:Date:Message-ID:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=5hsbOFsd4rZmNZPUd09tNu2I6Zl9BbEvxtIEVrLLnwM=;
+	b=pqT6DFdXhwayQmL1rkXlo4g8hCS2qBOuOTiYy2a6MbNt3pHECOjwpC1oICnMgn7Sqo5P
+	 oCC9G6dqykzEwz17703QUSmDAl2Hz2pn5LBnHetbdddG1QF6snL7udFHmpDkoVHDMZvjb
+	 XAEHO1sVwgEPee12yjKv32TadmFgeyRJbZCoOx1sw8hJrS02KgePnOoPxVxOvR/+X3Z2H
+	 qmKmzhHjSEkbMQOko/J4QDC+0Iczql7Fs1EnK5oZ4h4ygWKKTIgk4a8mZQCBVHoqCz9nX
+	 brRMwBswcapXuhwbb0E5YdZwUDhb2J02wB3gzpoECG3ObeSYQu99nizCeD3g2GIumUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=none smtp.mailfrom=bombadil.srs.infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=5CKMDeN7;
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	dmarc=pass header.from=itx.no;
+	spf=pass smtp.mailfrom=itx.no;
+	dkim=pass header.d=itx.no header.i=@itx.no header.a=rsa-sha256 header.s=mx.itx.no header.b="j/LZnuEG";
+	arc=none smtp.remote-ip=91.189.121.228
+Received: from mx.itxnorge.no (itx-kvm-14.itxnorge.no [91.189.121.228])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E46EC606A329;
-	Wed,  2 Dec 2026 16:13:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E46EC606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=bombadil.srs.infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4547606A32C;
+	Wed,  2 Dec 2026 19:02:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4547606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=itx.no
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=itx.no
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=5CKMDeN7
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
-	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=TvvMvgyacj90blzl0KOOvcJemX4HdUrzO1gnl1wrf1Q=; b=5CKMDeN74WwiIdlR0gultOW/K+
-	IMDbZkc9vpk/Tz0VZ44TEJtnHnc479OqeiymfDD+hHp//SC9n7W39nzAa1w74cvDrKpGMwvwMK5Ln
-	+PoyF1KBhGJavgOq0xBNERzIoUZTbSctOJIoH9c3Dtzqa1opl2/6lhBAkG4qWiDvthIeoasXG5iWu
-	96cyJsFPqGblPegdpJpYbSUC2+gkga7mowOo1pg04i/fHwtOt0GPWe6ntVNJOT30qmVU+E9zPKjtb
-	6tK1A1mcHauBlgwgcOuBdp17taym3iNRTxLg4L3gaSdhnlKQt+R6RWtweg8Of/4ByUivCzpLbrjut
-	IlQZO8/w==;
-Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYmxA-0000000C7Au-0HGl;
-	Wed, 02 Dec 2026 16:13:08 +0000
-Date: Wed, 2 Dec 2026 08:13:08 -0800
-From: Christoph Hellwig <hch@infradead.org>
-To: Stian Halseth <stian@itx.no>
-Cc: Christoph Hellwig <hch@infradead.org>, Carlos Maiolino <cem@kernel.org>,
-	linux-xfs@vger.kernel.org, "Darrick J . Wong" <djwong@kernel.org>,
-	sparclinux@vger.kernel.org, Jan Engelhardt <jengelh@inai.de>,
-	Dave Chinner <dgc@kernel.org>, stable@vger.kernel.org
-Subject: Re: [PATCH v3] xfs: fix unaligned access to rmapbt high keys in scrub
-Message-ID: <axBDlPFDGUv3_idv@infradead.org>
-References: <20261111103047.604541-1-stian@itx.no>
- <avSHkadYwEjnKF87@infradead.org>
- <637ac952837ebabd9fdd1c28bbff09cc5ebb83cb.camel@itx.no>
- <aw_Ist5fucVFQeje@infradead.org>
- <e3cee0f380b0c102aa41d2bc78c3435c7ae14a13.camel@itx.no>
+	dkim=pass (1024-bit key, unprotected) header.d=itx.no header.i=@itx.no header.a=rsa-sha256 header.s=mx.itx.no header.b=j/LZnuEG
+From: Stian Halseth <stian@itx.no>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=itx.no; s=mx.itx.no;
+	t=1796238141;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=5hsbOFsd4rZmNZPUd09tNu2I6Zl9BbEvxtIEVrLLnwM=;
+	b=j/LZnuEGrdcIPpOtiHsG87CXB/4taGHLHpan7PoNUa1Tk8RHrzYk1iRA1pLzJKlgl6VpCu
+	M5WAiNXK9cWq+c3ZBOVTEnbM67WTToXhWfIWjUhIiN7LlxVEDDLNqHuxs+xYTdQzemb6my
+	o6lyp3/afIvriWArZ/C0UAZ/rya0s04=
+To: cem@kernel.org
+Cc: linux-xfs@vger.kernel.org,
+	djwong@kernel.org,
+	dgc@kernel.org,
+	sparclinux@vger.kernel.org,
+	Stian Halseth <stian@itx.no>,
+	Jan Engelhardt <jengelh@inai.de>,
+	Christoph Hellwig <hch@infradead.org>,
+	stable@vger.kernel.org
+Subject: [PATCH v4] xfs: mark union xfs_btree_key 4-byte aligned
+Date: Wed,  2 Dec 2026 20:02:11 +0100
+Message-ID: <20261202190211.1241960-1-stian@itx.no>
 X-Mailing-List: sparclinux@vger.kernel.org
 List-Id: <sparclinux.vger.kernel.org>
 List-Post: <mailto:sparclinux@vger.kernel.org>
@@ -69,28 +63,69 @@ List-Unsubscribe: <mailto:sparclinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:sparclinux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <e3cee0f380b0c102aa41d2bc78c3435c7ae14a13.camel@itx.no>
-X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 02, 2026 at 12:29:24PM +0100, Stian Halseth wrote:
-> I have now tested it on a SPARC T4-1. As I expected, a plain __packed
-> fixed the trap, but introduced some overhead. About 17% slower when
-> writing a file with 20000 extents.
-> 
-> Since every btree key on disk is at least 4-byte aligned, I also tried
-> __packed __aligned(4). With this, the performance is within noise of v3.
-> 
-> Numbers from a 2 GB image with a 3-level rmapbt, mean of 3 runs:
-> 
->                       stock    v3       packed   packed+aligned(4)
->   20000-extent file   3.16 s   3.15 s   3.71 s   3.17 s
->   200x scrub rmapbt   85.6 s   52.1 s   52.3 s   51.4 s
->   unaligned traps     23.7M    0        0        0
-> 
-> I suggest a v4 with the packed+aligned(4) variant instead of the scrub
-> change. Do you agree?
+The high keys in a rmapbt node block are only 4-byte aligned, but
+union xfs_btree_key is 8-byte aligned because of its 64-bit fields.
 
-Yes, that sounds great.  Thanks a lot for testing!
+xchk_rmapbt_check_unwritten_in_keyflags() reads rm_offset through the
+union. The compiler may use an 8-byte load, and on sparc64 each high
+key takes an unaligned access trap:
+
+  Kernel unaligned access at TPC[105a54d8] xchk_rmapbt_check_unwritten_in_keyflags+0xb8/0x160 [xfs]
+
+Mark the union __packed __aligned(4). Every btree key in a block is at
+least 4-byte aligned. The compiler now reads the 64-bit fields with two
+4-byte loads. A plain __packed would force byte loads for every key.
+
+Fixes: 38384569a2a8 ("xfs: detect unwritten bit set in rmapbt node block keys")
+Reported-by: Jan Engelhardt <jengelh@inai.de>
+Closes: https://github.com/sparclinux/issues/issues/115
+Suggested-by: Christoph Hellwig <hch@infradead.org>
+Cc: stable@vger.kernel.org # v6.4+
+Signed-off-by: Stian Halseth <stian@itx.no>
+---
+Tested on sparc64 (T4-1, 7.3.7) with a 3-level rmapbt on a loop image.
+200 rmapbt scrubs went from 23.7M alignment faults to none. Writing a
+file with 20000 extents took the same time as before. With a plain
+__packed it was 17% slower.
+
+When this reaches xfsprogs through the libxfs sync, it will need an
+__aligned() define, for example next to __packed in include/xfs.h.
+
+v4: mark the union instead of changing scrub (Christoph).
+v3: https://lore.kernel.org/all/20261111103047.604541-1-stian@itx.no/
+v2: https://lore.kernel.org/all/20261110223927.558557-1-stian@itx.no/
+v1: https://lore.kernel.org/all/20261109134853.1659991-1-stian@itx.no/
+
+ fs/xfs/libxfs/xfs_btree.h | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/fs/xfs/libxfs/xfs_btree.h b/fs/xfs/libxfs/xfs_btree.h
+index c4337ab24..1fe1137a9 100644
+--- a/fs/xfs/libxfs/xfs_btree.h
++++ b/fs/xfs/libxfs/xfs_btree.h
+@@ -28,6 +28,11 @@ union xfs_btree_ptr {
+  * The in-core btree key.  Overlapping btrees actually store two keys
+  * per pointer, so we reserve enough memory to hold both.  The __*bigkey
+  * items should never be accessed directly.
++ *
++ * Keys in a btree block may be only 4-byte aligned.  Without the
++ * attributes, the 64-bit fields make the union 8-byte aligned.  The
++ * compiler may then use 8-byte loads, which trap on strict-alignment
++ * architectures.  __aligned(4) needs __packed to lower the alignment.
+  */
+ union xfs_btree_key {
+ 	struct xfs_bmbt_key		bmbt;
+@@ -37,7 +42,7 @@ union xfs_btree_key {
+ 	struct xfs_rmap_key		rmap;
+ 	struct xfs_rmap_key		__rmap_bigkey[2];
+ 	struct xfs_refcount_key		refc;
+-};
++} __packed __aligned(4);
+ 
+ union xfs_btree_rec {
+ 	struct xfs_bmbt_rec		bmbt;
+-- 
+2.56.1
 
