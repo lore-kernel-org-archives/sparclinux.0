@@ -1,56 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.189.121.228
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796201624;
-	b=myybkuO6ilrN7UcS53A0qZK+u4OwKSH7jw/nXOfdmO7ap5DMLvI9+HS60vZyI3DkE5Km
-	 LG0OTJlPLrOWK98gsxr/X/qWmwYMviRwI79vGzghX1bOdH9cf7Cf8FrA6bLWti0D2yyG2
-	 fMAUkdUXZxwv2eEWb7ruhfjVLzmcJziW+mPOKc3c48JJwgqAKaF8ifT8aEtyCxtheR4I7
-	 lnqGjeh7FRHikWazVDi6ahGGOgeimT1KxokiK0936kecqA58me9gnE5BpwjhYWwfizfSz
-	 zn+ZjQ/1zHEqbWQMSnc+b7w11/zJx/jJI9LqJ2T5RgdM2FoqT4YDQ1W6MfxY6N9y7Cw==
+	t=1796210968;
+	b=Jkkp7RzOJoHi4Kt5zqu/X3Fy0ZS8KGR+0RtSi0i4j+tbxJI0CDiV9Z10ClclkWDFmYjE
+	 8y70urNP+ustN4FsjYBitj98ShlpK6ZPTY+2tQqCxJ8aAt8wM03RYaeV9yHzj3Yuti14g
+	 ycwOn2pSwG4sMPfWmuvJ61DmKfHZhT5oHBHLhhAXkMDb+r+oombojFv/ShE3hJ28CFTyb
+	 KRULF3YyVAfToPL+JqT9iwaOQET0N46S0hrDNDFtBFRKuRYXoN1kSinIExNhBZalfAzy3
+	 dGVwNR4wrhYVj/C0Wh/a2L/enaB0icgUnazGfNjmOgIpRmKcCKsFyaLNwRtq5XkbP6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796201624;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=mDdYuzAMwfFWLHJSTBEfVEv6Y6x8IES7n6QWcyWMfIw=;
-	b=cPlsD4JLxOAS9k9PnpRCrJDXY5Fi6WM1gUXBHU3ZUAFbBTY1AFmkXqekfsKL6n7Bw4Vc
-	 KXY/5Fo8R5UujnAX1X0Mc3ExALThR30vbw0/cT0Rery/VrBHTS8tb1Y6HT+82GJn5yUxy
-	 DKB2uK+U7aLmxhy720MhscTd8pP4hkIjkcNVdk+9G3Ri47L0SZpWc0LiUeuVTNOy1nuUu
-	 GpAUl+uT9AiouCkUEQXb3U+T68WU0rpR1RiQl9ptxfhX50hWMjbj5rQVs/523/vW+WOP0
-	 HB7gy1jvQ4dwMGG4zJAKO+WXJh8NY1Gfn/IOTXQod5xOpxG0y4EraPXzB8WAlz9Qg2w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796210968;
+	h=DMARC-Filter:Message-ID:DKIM-Signature:Subject:From:To:Cc:Date:
+	 In-Reply-To:References:Content-Type:MIME-Version;
+	bh=990cIdOqUQpOHGrF3kQrymbeB4BaLzfoo24R2MWN7UY=;
+	b=tgpKAgfe7E/rGxnPZor9uSxo6QI3W1HQE/5JqstKFHnlADAAoXnJqkcHJGNRy5fbt4rm
+	 BCFEo2ZB39EuM74G+CKVlLiLqmhUrvz6zG3bzB1N0t9+Y0/qrGq9HHLGlcKhi9XET3Hvr
+	 vTM8fxTObFEOMFZT4d71iNJGvAvVgakIbHZxGhXaWMEpaqR+/HlNGDPGSFJn8hzOS3HFP
+	 mEJefbS0xC0zP4otD3qVnDrST76RUzpmj3tZ7T23TdBkD5pPSgu9HSVBUrPhcPqeMWzcO
+	 fIMbrpKybFUZObUxaWASA6NODvd+mvtCofqKNnkCccyuTDSV7JMeErzFntPA2UmS4wQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BQb2JTi1;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=itx.no;
+	spf=pass smtp.mailfrom=itx.no;
+	dkim=pass header.d=itx.no header.i=@itx.no header.a=rsa-sha256 header.s=mx.itx.no header.b=knOn0S2U;
+	arc=none smtp.remote-ip=91.189.121.228
+Received: from mx.itxnorge.no (itx-kvm-14.itxnorge.no [91.189.121.228])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7529606A68C
-	for <sparclinux@vger.kernel.org>; Wed,  2 Dec 2026 08:53:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24450606A33A;
+	Wed,  2 Dec 2026 11:29:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24450606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=itx.no
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=itx.no
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BQb2JTi1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 834851F000C1;
-	Wed,  2 Dec 2026 08:53:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796201624;
-	bh=mDdYuzAMwfFWLHJSTBEfVEv6Y6x8IES7n6QWcyWMfIw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=BQb2JTi1inTtAsYq/umLBUauO60iK6Jvl7abBIWsiz9qCeLXjGcVd4YdROMhhR15y
-	 MjO5ESz/0vya3NUWRt1JSMvbc/sG8MmTWf4gYgSrlhR7/x6hSkuIqzgVMGvjHG9fkV
-	 hnb57Afkzqiz88gc+8nl1JBFtC/UHcGHO6aECjNxkSBsis4j02AtlwH4+oY3typelW
-	 E5KKANEs05pTGow4JCW4lUg807FKbf49u0Lllmgt8bT1yZ5fDry6t64ZjIAAik4Q3R
-	 GMULHpcLMInft4vBp5LbjNRM9zTeXWDQ30cdDR6/jPOfUAb2GiTwdV14P7oGK6V0At
-	 Joqwohc1vKA6g==
-Message-ID: <sashiko-outbox-245235@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RESEND PATCH v2] sparc: Fix leaked platform_device references
- from of_find_device_by_node()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ma Ke" <make_ruc2021@163.com>
-Cc: sparclinux@vger.kernel.org
-In-Reply-To: <20261202084556.1829535-1-make_ruc2021@163.com>
-References: <20261202084556.1829535-1-make_ruc2021@163.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 08:53:44 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=itx.no header.i=@itx.no header.a=rsa-sha256 header.s=mx.itx.no header.b=knOn0S2U
+Message-ID: <e3cee0f380b0c102aa41d2bc78c3435c7ae14a13.camel@itx.no>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=itx.no; s=mx.itx.no;
+	t=1796210966;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=990cIdOqUQpOHGrF3kQrymbeB4BaLzfoo24R2MWN7UY=;
+	b=knOn0S2UWuA+aQgQTEtKLxbLZMby6AP2cxlDONcEdmhcjVh9esV6DPLxgVFpV2IdJAGCHF
+	6na4r0zHZIdzX3RzdM4nB/Xdh6pq16ac7Kor42ast4ZCgD1w7SAmE1uvCtIuJRkngySrkZ
+	Pfm3iFoM3U7GtrTe6TuOVJrSkwzwnXM=
+Subject: Re: [PATCH v3] xfs: fix unaligned access to rmapbt high keys in
+ scrub
+From: Stian Halseth <stian@itx.no>
+To: Christoph Hellwig <hch@infradead.org>
+Cc: Carlos Maiolino <cem@kernel.org>, linux-xfs@vger.kernel.org, "Darrick J
+ . Wong" <djwong@kernel.org>, sparclinux@vger.kernel.org, Jan Engelhardt
+ <jengelh@inai.de>, Dave Chinner <dgc@kernel.org>, stable@vger.kernel.org
+Date: Wed, 02 Dec 2026 12:29:24 +0100
+In-Reply-To: <aw_Ist5fucVFQeje@infradead.org>
+References: <20261111103047.604541-1-stian@itx.no>
+	 <avSHkadYwEjnKF87@infradead.org>
+	 <637ac952837ebabd9fdd1c28bbff09cc5ebb83cb.camel@itx.no>
+	 <aw_Ist5fucVFQeje@infradead.org>
+Content-Type: multipart/signed; micalg="pgp-sha512";
+	protocol="application/pgp-signature"; boundary="=-OkerOa4okqZZje2Mveui"
 X-Mailing-List: sparclinux@vger.kernel.org
 List-Id: <sparclinux.vger.kernel.org>
 List-Post: <mailto:sparclinux@vger.kernel.org>
@@ -59,80 +65,60 @@ List-Subscribe: <mailto:sparclinux+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:sparclinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:sparclinux+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] sparc: platform_device ref leak on out-of-bounds index in OF
-  helpers
---
 
-commit 0bdd0e6adc60c51f4dd86a3e1f30c5aaeddff7ad
-Author: Ma Ke <make_ruc2021@163.com>
+--=-OkerOa4okqZZje2Mveui
+Content-Type: text/plain; charset="ISO-8859-1"
+Content-Transfer-Encoding: quoted-printable
 
-sparc: Fix leaked platform_device references from of_find_device_by_node()
+Hi Christoph,
 
-This commit adds platform_device_put() calls to irq_of_parse_and_map(),
-of_address_to_resource(), of_iomap(), and of_propagate_archdata() to drop
-the reference acquired by of_find_device_by_node().
+On Tue, 2026-12-01 at 23:28 -0800, Christoph Hellwig wrote:
+> On Wed, Nov 11, 2026 at 08:01:42PM +0100, Stian Halseth wrote:
+> > In fact struct xfs_rmap_key is already packed in xfs_format.h. The trap
+> > comes from reading it through union xfs_btree_key. The union itself is
+> > 8-byte aligned which is why gcc uses an 8-byte load for rm_offset.
+> >=20
+> > I guess we could mark the union __packed. The consequence of that
+> > is that every key access through the union would be turned into byte
+> > loads on strict-alignment arches. If you would like, I could test and
+> > measure exactly what that means on sparc64.
+>=20
+> Did you try this?
+>=20
 
-> diff --git a/arch/sparc/kernel/of_device_common.c b/arch/sparc/kernel/of_=
-device_common.c
-> index e717a56efc5d3..818bff54c2ecc 100644
-> --- a/arch/sparc/kernel/of_device_common.c
-> +++ b/arch/sparc/kernel/of_device_common.c
-> @@ -16,11 +16,15 @@
->  unsigned int irq_of_parse_and_map(struct device_node *node, int index)
->  {
->  	struct platform_device *op =3D of_find_device_by_node(node);
-> +	unsigned int irq;
-> =20
->  	if (!op || index >=3D op->archdata.num_irqs)
->  		return 0;
-> =20
-> -	return op->archdata.irqs[index];
-> +	irq =3D op->archdata.irqs[index];
-> +	platform_device_put(op);
-> +
-> +	return irq;
->  }
->  EXPORT_SYMBOL(irq_of_parse_and_map);
-> =20
-> @@ -33,6 +37,8 @@ int of_address_to_resource(struct device_node *node, in=
-t index,
->  		return -EINVAL;
-> =20
->  	memcpy(r, &op->archdata.resource[index], sizeof(*r));
-> +	platform_device_put(op);
-> +
->  	return 0;
->  }
->  EXPORT_SYMBOL_GPL(of_address_to_resource);
-> @@ -41,13 +47,16 @@ void __iomem *of_iomap(struct device_node *node, int =
-index)
->  {
->  	struct platform_device *op =3D of_find_device_by_node(node);
->  	struct resource *r;
-> +	void __iomem *ret;
-> =20
->  	if (!op || index >=3D op->num_resources)
->  		return NULL;
-> =20
->  	r =3D &op->archdata.resource[index];
-> +	ret =3D of_ioremap(r, 0, resource_size(r), (char *) r->name);
-> +	platform_device_put(op);
-> =20
-> -	return of_ioremap(r, 0, resource_size(r), (char *) r->name);
-> +	return ret;
->  }
+I have now tested it on a SPARC T4-1. As I expected, a plain __packed
+fixed the trap, but introduced some overhead. About 17% slower when
+writing a file with 20000 extents.
 
-[Severity: Medium]
-Do irq_of_parse_and_map(), of_address_to_resource(), and of_iomap() still
-leak op when op is non-NULL and index is out of bounds?
+Since every btree key on disk is at least 4-byte aligned, I also tried
+__packed __aligned(4). With this, the performance is within noise of v3.
 
-Callers such as of_device_alloc() probe resources by incrementing index
-until of_address_to_resource() returns -EINVAL, hitting the early return
-with a valid op on every call.
+Numbers from a 2 GB image with a 3-level rmapbt, mean of 3 runs:
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202084556.1829=
-535-1-make_ruc2021@163.com?part=3D1
+                      stock    v3       packed   packed+aligned(4)
+  20000-extent file   3.16 s   3.15 s   3.71 s   3.17 s
+  200x scrub rmapbt   85.6 s   52.1 s   52.3 s   51.4 s
+  unaligned traps     23.7M    0        0        0
+
+I suggest a v4 with the packed+aligned(4) variant instead of the scrub
+change. Do you agree?
+
+/Stian
+
+
+
+--=-OkerOa4okqZZje2Mveui
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: This is a digitally signed message part
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQTK1ph9OaYoND1R57zoeAEuJe36VgUCaxABFAAKCRDoeAEuJe36
+VkzZAP9FZCaAb5qjT76T6rMzNN89oNDYaVn+NBnvxl2J0e+lQQD/Z55wOUItg6V0
+oeJcKEgGmf/E9p9CFHREAtXppjWz5gk=
+=jPiA
+-----END PGP SIGNATURE-----
+
+--=-OkerOa4okqZZje2Mveui--
