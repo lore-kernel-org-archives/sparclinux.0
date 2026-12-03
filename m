@@ -1,59 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.189.121.228
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796238144;
-	b=jtWe93aDNy4kyHmU8keysosgM9OyXIQpWceGT/NGClyhk/EeTR5F0+vsvK0Bm73OXfVF
-	 btXIaU+UNZJEymwR1rbAfTccFPfBCw7QBaFbZDjv/7ifJ+U0LTLMVpTSTkYoYoNotlMCU
-	 PBAUOzQ2aSBiPkohyldrBRAwbPMa+V6b6BK8BEwSxMPqim5hKemiToc0WdhhipR4MbBg7
-	 Rxb+SgZatp+e4fMuTfwjcWgHdJj11o3zPAGRG1xH1UBD9YOyutRhuIMPRpbWvE9GLr5F2
-	 xaCDzQOP0vIgLckrQRNltBY1cSMLdDfZCvZLrn6NJFpqyaqK4q9uFYejQAUy7b8uPPA==
+	t=1796281780;
+	b=VgiVtWNxRFhwEMV+vFtDJ3+bpQWALlyjhqIXVXYoDqQ86r5iaVO18pSfVtqTvQUvZHb9
+	 49XgURa8taKRB6lzY+MwHm8mo2lFqfa9WTYc09kkgy8Db8bmC4Q4x4EqW9UkgoqIejb6o
+	 2JaFZ05CwIuwpp4nmjiraNRSOf09qWHlSB3XrdwDdEx2Y/8dF4kb4LnGiWuJ7ffl9qmRX
+	 SRCAjmHmaz4hj/g48BQLkw0skLLWEcVRchAby88vwV/Tng42xZcVZFc3TMiEUBog9LCBN
+	 wN9lweF1X68WYZ5Z3FutGlzFezMhV8RiGuxM+NpA8hC3vo21810iPDIAUCP6YLjtLkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796238144;
-	h=DMARC-Filter:From:DKIM-Signature:To:Cc:Subject:Date:Message-ID:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=5hsbOFsd4rZmNZPUd09tNu2I6Zl9BbEvxtIEVrLLnwM=;
-	b=pqT6DFdXhwayQmL1rkXlo4g8hCS2qBOuOTiYy2a6MbNt3pHECOjwpC1oICnMgn7Sqo5P
-	 oCC9G6dqykzEwz17703QUSmDAl2Hz2pn5LBnHetbdddG1QF6snL7udFHmpDkoVHDMZvjb
-	 XAEHO1sVwgEPee12yjKv32TadmFgeyRJbZCoOx1sw8hJrS02KgePnOoPxVxOvR/+X3Z2H
-	 qmKmzhHjSEkbMQOko/J4QDC+0Iczql7Fs1EnK5oZ4h4ygWKKTIgk4a8mZQCBVHoqCz9nX
-	 brRMwBswcapXuhwbb0E5YdZwUDhb2J02wB3gzpoECG3ObeSYQu99nizCeD3g2GIumUg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796281780;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=EGfCdfXFNDu2y8+SvmQc6Cxyb4ifyJenZMknt5LGUxs=;
+	b=hmIUp1axjytZZVXgvFN2cV4l2hUZpbG5XyXh3oqw3OjxwtCfuMryJ/1qIBuAZsn4sYND
+	 2JlSjdl6Ex9Gl8u+zftQdBpPVXeFp/dc9wRHdYUZ3O66VJZOsj2kfYy32bC8FyMV1OXqv
+	 h+5n/avsBXPvNHpgFUcO37GMzhLxGMZ8ffg/1akzIRlOJob4NlYKukOHcHcVka6fJyjWb
+	 cLg0k1hqGOL5mlwyXTpRO5+WGdlolLUNMeBsEFN++iQ53IXCl83dtKWqcS38Acwlw8yHT
+	 fZlUPYlAtQXaDLK0/pXZUVR4T5cQ5/95RqWr25V94jDN+fqEz37/bC6Sg+O6gCNf3Cw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=itx.no;
-	spf=pass smtp.mailfrom=itx.no;
-	dkim=pass header.d=itx.no header.i=@itx.no header.a=rsa-sha256 header.s=mx.itx.no header.b="j/LZnuEG";
-	arc=none smtp.remote-ip=91.189.121.228
-Received: from mx.itxnorge.no (itx-kvm-14.itxnorge.no [91.189.121.228])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DdLWUf9U;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4547606A32C;
-	Wed,  2 Dec 2026 19:02:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4547606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=itx.no
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=itx.no
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB8EC606A32D
+	for <sparclinux@vger.kernel.org>; Thu,  3 Dec 2026 07:09:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=itx.no header.i=@itx.no header.a=rsa-sha256 header.s=mx.itx.no header.b=j/LZnuEG
-From: Stian Halseth <stian@itx.no>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=itx.no; s=mx.itx.no;
-	t=1796238141;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=5hsbOFsd4rZmNZPUd09tNu2I6Zl9BbEvxtIEVrLLnwM=;
-	b=j/LZnuEGrdcIPpOtiHsG87CXB/4taGHLHpan7PoNUa1Tk8RHrzYk1iRA1pLzJKlgl6VpCu
-	M5WAiNXK9cWq+c3ZBOVTEnbM67WTToXhWfIWjUhIiN7LlxVEDDLNqHuxs+xYTdQzemb6my
-	o6lyp3/afIvriWArZ/C0UAZ/rya0s04=
-To: cem@kernel.org
-Cc: linux-xfs@vger.kernel.org,
-	djwong@kernel.org,
-	dgc@kernel.org,
-	sparclinux@vger.kernel.org,
-	Stian Halseth <stian@itx.no>,
-	Jan Engelhardt <jengelh@inai.de>,
-	Christoph Hellwig <hch@infradead.org>,
-	stable@vger.kernel.org
-Subject: [PATCH v4] xfs: mark union xfs_btree_key 4-byte aligned
-Date: Wed,  2 Dec 2026 20:02:11 +0100
-Message-ID: <20261202190211.1241960-1-stian@itx.no>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DdLWUf9U
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4EFF11F0089A;
+	Thu,  3 Dec 2026 07:09:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796281780;
+	bh=EGfCdfXFNDu2y8+SvmQc6Cxyb4ifyJenZMknt5LGUxs=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=DdLWUf9UoxTRHqJIaRDW8eI1X1qPidrEIqbiw5hrWY2N1VUEdyYxfNguRCMb3nfia
+	 Nhuo3NAeJkkgNUVXAA831wvuCBlN2n1yfdSGCvCc/gPb4COlkj/ozczAoWJW1bdmoM
+	 YxtUPnFyJXiVGIRB57cZaqlXzhxqLKAGCgCqTrUYXj8lncFYC1nj/crQ0d10lJQmkT
+	 zBiEOKpkWhj+5jXzPgqjvh3vRW79SBSHkXIcwSNres8JbcBGTW8Bd9pj1+T1boXlha
+	 FpDJim2TNGCO5KXD/YVqC7AOOjloXP5UmGGovoXlv+uhD7B8H0H9gDjeAbCMfbMuWg
+	 q7QyDGrgoLd1g==
+Message-ID: <sashiko-outbox-247266@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH RFC net-next 1/2] af_unix: Add SO_MAX_DGRAM_QLEN for
+ per-socket datagram queue length
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ishu Brar" <patches@brar.si>
+Cc: sparclinux@vger.kernel.org
+In-Reply-To: <20261202-af-unix-dgram-qlen-v1-1-043723f83d6d@brar.si>
+References: <20261202-af-unix-dgram-qlen-v1-0-043723f83d6d@brar.si>
+ <20261202-af-unix-dgram-qlen-v1-1-043723f83d6d@brar.si>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 07:09:39 +0000
 X-Mailing-List: sparclinux@vger.kernel.org
 List-Id: <sparclinux.vger.kernel.org>
 List-Post: <mailto:sparclinux@vger.kernel.org>
@@ -62,70 +60,88 @@ List-Subscribe: <mailto:sparclinux+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:sparclinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:sparclinux+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-The high keys in a rmapbt node block are only 4-byte aligned, but
-union xfs_btree_key is 8-byte aligned because of its 64-bit fields.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] af_unix: non-atomic sk_max_ack_backlog update in
+  unix_setsockopt()
+--
 
-xchk_rmapbt_check_unwritten_in_keyflags() reads rm_offset through the
-union. The compiler may use an 8-byte load, and on sparc64 each high
-key takes an unaligned access trap:
+commit 823d8b4920f03f27df72c9003c7366a3f59c5428
+Author: Ishu Brar <patches@brar.si>
 
-  Kernel unaligned access at TPC[105a54d8] xchk_rmapbt_check_unwritten_in_keyflags+0xb8/0x160 [xfs]
+af_unix: Add SO_MAX_DGRAM_QLEN for per-socket datagram queue length
 
-Mark the union __packed __aligned(4). Every btree key in a block is at
-least 4-byte aligned. The compiler now reads the 64-bit fields with two
-4-byte loads. A plain __packed would force byte loads for every key.
+This commit adds the SO_MAX_DGRAM_QLEN socket option to configure the
+datagram receive queue length (sk_max_ack_backlog) per AF_UNIX SOCK_DGRAM
+socket and wakes waiting senders when the limit is raised.
 
-Fixes: 38384569a2a8 ("xfs: detect unwritten bit set in rmapbt node block keys")
-Reported-by: Jan Engelhardt <jengelh@inai.de>
-Closes: https://github.com/sparclinux/issues/issues/115
-Suggested-by: Christoph Hellwig <hch@infradead.org>
-Cc: stable@vger.kernel.org # v6.4+
-Signed-off-by: Stian Halseth <stian@itx.no>
----
-Tested on sparc64 (T4-1, 7.3.7) with a 3-level rmapbt on a loop image.
-200 rmapbt scrubs went from 23.7M alignment faults to none. Writing a
-file with 20000 extents took the same time as before. With a plain
-__packed it was 17% slower.
+Link: https://github.com/uapi-group/kernel-features
+Link: https://github.com/systemd/systemd/issues/45144
 
-When this reaches xfsprogs through the libxfs sync, it will need an
-__aligned() define, for example next to __packed in include/xfs.h.
+> diff --git a/net/unix/af_unix.c b/net/unix/af_unix.c
+> index 53a5553bfb667..2afa958c8e2ba 100644
+> --- a/net/unix/af_unix.c
+> +++ b/net/unix/af_unix.c
+[ ... ]
+> @@ -988,6 +990,29 @@ static int unix_setsockopt(struct socket *sock, int =
+level, int optname,
+>  		WRITE_ONCE(u->scm_rights_notrunc, val);
+>  		break;
+> =20
+> +	case SO_MAX_DGRAM_QLEN: {
+> +		struct net *net =3D sock_net(sk);
+> +		u32 old;
+> +
+> +		if (sk->sk_type !=3D SOCK_DGRAM)
+> +			return -ENOPROTOOPT;
+> +
+> +		if (val < 0)
+> +			return -EINVAL;
+> +
+> +		if (val > READ_ONCE(net->unx.sysctl_max_dgram_qlen) &&
+> +		    !sockopt_ns_capable(net->user_ns, CAP_NET_ADMIN))
+> +			return -EPERM;
+> +
+> +		old =3D READ_ONCE(sk->sk_max_ack_backlog);
+> +		WRITE_ONCE(sk->sk_max_ack_backlog, val);
+> +
+> +		/* Raising frees slots without a read: wake all senders. */
+> +		if (val > old)
+> +			wake_up_interruptible_all(&u->peer_wait);
+> +		break;
+> +	}
+> +
+>  	default:
+>  		return -ENOPROTOOPT;
+>  	}
 
-v4: mark the union instead of changing scrub (Christoph).
-v3: https://lore.kernel.org/all/20261111103047.604541-1-stian@itx.no/
-v2: https://lore.kernel.org/all/20261110223927.558557-1-stian@itx.no/
-v1: https://lore.kernel.org/all/20261109134853.1659991-1-stian@itx.no/
+[Severity: Medium]
+Can concurrent SO_MAX_DGRAM_QLEN updates miss the wakeup on u->peer_wait?
 
- fs/xfs/libxfs/xfs_btree.h | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+unix_setsockopt() runs without holding a socket lock.  If sk_max_ack_backlog
+starts at 10 with 5 datagrams queued, a lowering call can take effect
+between another call's READ_ONCE() and WRITE_ONCE():
 
-diff --git a/fs/xfs/libxfs/xfs_btree.h b/fs/xfs/libxfs/xfs_btree.h
-index c4337ab24..1fe1137a9 100644
---- a/fs/xfs/libxfs/xfs_btree.h
-+++ b/fs/xfs/libxfs/xfs_btree.h
-@@ -28,6 +28,11 @@ union xfs_btree_ptr {
-  * The in-core btree key.  Overlapping btrees actually store two keys
-  * per pointer, so we reserve enough memory to hold both.  The __*bigkey
-  * items should never be accessed directly.
-+ *
-+ * Keys in a btree block may be only 4-byte aligned.  Without the
-+ * attributes, the 64-bit fields make the union 8-byte aligned.  The
-+ * compiler may then use 8-byte loads, which trap on strict-alignment
-+ * architectures.  __aligned(4) needs __packed to lower the alignment.
-  */
- union xfs_btree_key {
- 	struct xfs_bmbt_key		bmbt;
-@@ -37,7 +42,7 @@ union xfs_btree_key {
- 	struct xfs_rmap_key		rmap;
- 	struct xfs_rmap_key		__rmap_bigkey[2];
- 	struct xfs_refcount_key		refc;
--};
-+} __packed __aligned(4);
- 
- union xfs_btree_rec {
- 	struct xfs_bmbt_rec		bmbt;
--- 
-2.56.1
+CPU0                                  CPU1
+unix_setsockopt(..., val =3D 8)
+  old =3D READ_ONCE(sk_max_ack_backlog)
+  /* old =3D=3D 10 */
+                                      unix_setsockopt(..., val =3D 2)
+                                        WRITE_ONCE(sk_max_ack_backlog, 2)
+                                      unix_dgram_sendmsg()
+                                        /* qlen 5 > 2: sleeps on peer_wait =
+*/
+  WRITE_ONCE(sk_max_ack_backlog, 8)
+  if (val > old) /* 8 > 10 is false */
+    /* wakeup skipped */              <-- sender remains blocked
 
+The queue limit ends at 8 with only 5 datagrams queued, leaving the sender
+stalled in sendmsg() or poll() with slots available.  Using xchg() to
+update sk->sk_max_ack_backlog or serializing under unix_state_lock(sk)
+(as unix_listen() does) would ensure old reflects the value actually
+replaced.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202-af-unix-dg=
+ram-qlen-v1-0-043723f83d6d@brar.si?part=3D1
