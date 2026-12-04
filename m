@@ -1,55 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379236;
-	b=Stc/eXgwN/U1JMP9qWH9LHKA/qQkYSmxjnisTNwmicW4nVaTaPAjk4iBZ2a7MCaC6K7B
-	 FguYc6Jw95JCZSFw1zmxNsMtfvWt/DhPcUGRoQAVyDVwsxaHGWrmFgEnkpMUO2owQ1kn0
-	 q0IoFDQdlmBhd9MDFITQLUoo2dykjGg6sIxkQB77HY0NHWNRZdrXF7NpkAkODEJyxBaYX
-	 jZkUPQotBEt3nAKzEgxbcuzYiFsgFBmTmFr/bhdAGU9t9H4LUc01buCVa1ovQhDV4oBne
-	 4IqjSBLNs6Ka+f5ETo9j0tRDqdzKpZlHXsdEoSiOZNT9HG24ArUudmiHZXzPuy7HtAQ==
+	t=1796380407;
+	b=KPhKvFZdzy6XMo21WaDpKwTBqaKGpvIc2rMlTPmmHulARspgnAK08ppku3Ls74RhunBw
+	 PC5xhSPScmbjQnpLq6SzuSskZ99409zkbWYY3THt6Wa43XemUN7F3RipI9wnR27h3UD6I
+	 nK4TfUesBEKU/E5K0ne2Pd1kap8FmJ+s6Te5Pz4CUVQQWs4yEWjHeItyZyzF1rM7QTgVi
+	 ypOkhZvAmX0xVuUC4tNjgquy9R0BfZ1L3KYjomEazBr7QRMXcdWh7XKmL2/DzFFlVbGnn
+	 tYLW3oV4fJx3NXSTUSoWJJq/AgkLSr5aor0kfCFE65t4woBP9IBeg66cH+KSSsFZ6Kw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379236;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=Gg6VSNLgy7XxoHR0hYQ+UHNUZSl8SDxprnt+88xjq14=;
-	b=1r77Ju3RQOhbc2CKfPWzbkniFEuzA82cD4Vo1eY0i71RWBLc0ijEKTRRmWv2AZasjbis
-	 leftzpKANfLa0eNK58DVv/W5hCJTT9rsh7rSjfuVRBuY+RL4NB31fthQi/zRpILQ40mi5
-	 T9HRAsJfsPZCz6y4uv5Toz+ix/fN+wv9XI2ZL03stQjcN6NJlYXsaq9V5Ph4p6PTHaFRb
-	 6By2qx/Mxg2q6B0kP6sOYcC277Lvlu4Ayb5vw9F8IIFLj4oZg00Gu7nFcoSxU4wpsE9ha
-	 eexTu9pJtFc5HA9YkfeCSN9lI5YKgBFlYYGCdEqd9Ls/3vD8c7r0qYmAL6K4BHQI7bw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380407;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=4ITQHqdPRxjb9HJqRcF4INtoLVy9qxakFWUC0jqj7Vk=;
+	b=QtZCJk936lBeDBTnXAUq2nocYishJ7IfhbaNdz594xqmTXVlkpVqwYuxt5sobXJMyThX
+	 pQb3uUp3zRuChBSPok6Ki3nQtQH5MkvmsenO9lPnZBCCaa/va523h3csfX2Pv9wwyAcv4
+	 heNkkXOyuFNInHy8SIzJifVdnnTDcFR9kOmKosMwGXSQYqN5yKUyNL8Cy+moypXdnJ3vg
+	 FTQ1bph8+B0APhCHNIUIPjtJsG1moht99prpGecVfWRv3/8swLVyBKH2toL3nfcK1K0sq
+	 P0UzHBKA9VUXVkp4noThb84EuqEY2QVCcGsudqesI4guNbcE23gTgz/Z+9NRw18uI/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q3sJASVS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I9xVOxy0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8835606A322;
-	Fri,  4 Dec 2026 10:13:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2241606A322;
+	Fri,  4 Dec 2026 10:33:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q3sJASVS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 394C71F000CE;
-	Fri,  4 Dec 2026 10:13:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I9xVOxy0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5DA8E1F000C2;
+	Fri,  4 Dec 2026 10:33:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796379235;
-	bh=Gg6VSNLgy7XxoHR0hYQ+UHNUZSl8SDxprnt+88xjq14=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=Q3sJASVSHQ/8yvSvk5j8Y3AdlRe18NRRJa7XC3TPO0XNN+itWkvXv/lw/oHTcr5CO
-	 O5wvG7+DVdrCItCdcJyonPmwpeAMILa+efQxyT1L7PHnQg/yg4EL0hsCF7aFIzFJIy
-	 B/ICaGlaZh0rsHmTbILyktV2lrVAW9A1zHgElbay3t2jeYOCG4TUlsSTg7szsCcWWk
-	 sBtlK0KgWEwqikRP8IZfahgrb31yWxhGDS5xrGI4ipLY/Q3lzjWRp/wJGuXcGWDrCL
-	 0pvAj4tdyHm9bp0gYK05TFzDH/bDO+sWmr9saS8ixetW4cZzyeYaY9O8S9t4UYPQ8F
-	 yC5AcZ6ooaUEg==
-From: Carlos Maiolino <cem@kernel.org>
-To: Stian Halseth <stian@itx.no>
-Cc: linux-xfs@vger.kernel.org, djwong@kernel.org, dgc@kernel.org, 
- sparclinux@vger.kernel.org, Jan Engelhardt <jengelh@inai.de>, 
- Christoph Hellwig <hch@infradead.org>, stable@vger.kernel.org
-In-Reply-To: <20261202190211.1241960-1-stian@itx.no>
-References: <20261202190211.1241960-1-stian@itx.no>
-Subject: Re: [PATCH v4] xfs: mark union xfs_btree_key 4-byte aligned
-Message-Id: <179637923181.161209.17008637290736359657.b4-ty@kernel.org>
-Date: Fri, 04 Dec 2026 11:13:51 +0100
+	s=k20260515; t=1796380407;
+	bh=4ITQHqdPRxjb9HJqRcF4INtoLVy9qxakFWUC0jqj7Vk=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=I9xVOxy0MOoa8jY8eyYN/A7P8zjyZT6RPkvrW19Fhq38odaLFmjDxObfzpvtZJyga
+	 WFXAThKskJGfHRQPc7o+Rny2uC0TMYvAPMm2AtXsWtEwiArSsNM4dXP8UKLKuryENA
+	 8j4Zip0Ce6vgkH5SeoeeYsa2Z/4p8VrBmKyS/P104DOanQyjXfVDrrGebLMIyNesJC
+	 m6cWnj9x9vhQKwVxbRQsyE3EKvsfl+apMdjbeYPT68pVZd0ZB43q6PhwNtFLovOk3p
+	 1uj7d6CTP4vnUHRqCIVpXuBZImlNGwRMnkRBMS1MCoKFKFz7CfVrnVLcW8K1R2LvAN
+	 VwTt1ajJlq6gg==
+Message-ID: <dd16168b-d95f-4cca-bd53-65267210db04@kernel.org>
+Date: Fri, 4 Dec 2026 11:33:20 +0100
 X-Mailing-List: sparclinux@vger.kernel.org
 List-Id: <sparclinux.vger.kernel.org>
 List-Post: <mailto:sparclinux@vger.kernel.org>
@@ -59,26 +51,65 @@ List-Unsubscribe: <mailto:sparclinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:sparclinux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.14.3
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/3] clocksource: Drop the inclusion of asm/clocksource.h
+To: =?UTF-8?Q?Thomas_Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>,
+ Thomas Gleixner <tglx@kernel.org>, John Stultz <jstultz@google.com>,
+ Stephen Boyd <sboyd@kernel.org>, Miroslav Lichvar <mlichvar@redhat.com>
+Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-csky@vger.kernel.org,
+ loongarch@lists.linux.dev, linuxppc-dev@lists.ozlabs.org,
+ linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
+ sparclinux@vger.kernel.org
+References: <20261204-vdso-asm-clocksource-v1-0-6fae836f286b@linutronix.de>
+Content-Language: fr-FR
+From: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
+In-Reply-To: <20261204-vdso-asm-clocksource-v1-0-6fae836f286b@linutronix.de>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On Wed, 02 Dec 2026 20:02:11 +0100, Stian Halseth wrote:
-> The high keys in a rmapbt node block are only 4-byte aligned, but
-> union xfs_btree_key is 8-byte aligned because of its 64-bit fields.
+
+
+Le 04/12/2026 à 08:26, Thomas Weißschuh a écrit :
+> Only x86 requires asm/clocksource.h. As the generic vDSO infrastructure
+> includes this header all other architectures are force to provide it.
+> But on x86 all users of the header already include it explicitly,
+> making the inclusion from linux/clocksource.h unnecessary.
 > 
-> xchk_rmapbt_check_unwritten_in_keyflags() reads rm_offset through the
-> union. The compiler may use an 8-byte load, and on sparc64 each high
-> key takes an unaligned access trap:
+> Drop the inclusion of asm/clocksource.h from linux/clocksource.h.
 > 
-> [...]
+> Also remove all the now unused architecture-specific files.
+> 
+> Signed-off-by: Thomas Weißschuh <thomas.weissschuh@linutronix.de>
 
-Applied to for-next, thanks!
+Reviewed-by: Christophe Leroy (CS GROUP) <chleroy@kernel.org>
 
-[1/1] xfs: mark union xfs_btree_key 4-byte aligned
-      commit: e51ca8b8ad513297a5abae549c8dc3c45791c7c2
-
-Best regards,
--- 
-Carlos Maiolino <cem@kernel.org>
+> ---
+> Thomas Weißschuh (3):
+>        MIPS: vdso: Drop the include of asm/clocksource.h
+>        x86/vdso: Drop the include of asm/vdso/clocksource.h
+>        clocksource: Drop the inclusion of asm/clocksource.h
+> 
+>   arch/arm/include/asm/clocksource.h        |  7 -------
+>   arch/arm64/include/asm/clocksource.h      |  7 -------
+>   arch/csky/include/asm/clocksource.h       |  8 --------
+>   arch/loongarch/include/asm/clocksource.h  | 12 ------------
+>   arch/mips/include/asm/clocksource.h       | 11 -----------
+>   arch/mips/include/asm/vdso/gettimeofday.h |  1 -
+>   arch/powerpc/include/asm/clocksource.h    |  7 -------
+>   arch/riscv/include/asm/clocksource.h      |  7 -------
+>   arch/s390/include/asm/clocksource.h       |  7 -------
+>   arch/sparc/include/asm/clocksource.h      |  8 --------
+>   arch/x86/include/asm/clocksource.h        |  2 --
+>   include/linux/clocksource.h               |  4 ----
+>   12 files changed, 81 deletions(-)
+> ---
+> base-commit: 13ce64b722d15fc70ba54dd5d4bafc99f2a1bc11
+> change-id: 20261203-vdso-asm-clocksource-066f9c12d20d
+> 
+> Best regards,
+> --
+> Thomas Weißschuh <thomas.weissschuh@linutronix.de>
+> 
+> 
 
