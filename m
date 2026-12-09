@@ -1,90 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796788515;
-	b=vWKSy3DtXCWOBrm9dwYwSHIiBehaUiUEoWX8fTrTCtB5tjtOdRrK5VFL2bakAKdfn63h
-	 p7y0iIxn+EO2+iVr6Va/va3jz0qYEu5xPJ09rO/HaDKHad3A3bThAr+0vt4PqvRBRPOhW
-	 Jt+4ozrryn2+vrbtbLp76FOwekn2nhaMSMZC39utflLtvo7oyzwpB3hY+cHoh0f0XAGbF
-	 qzbLLQvYo/WRkjvzxA94IpAjunHYIOXSZZ8EFeoQoR8lIHf8hACHc9fcpe2OkfPl4Eidw
-	 f/0FXVF7/RY29n0Cn5jKZN6VzLjyztP+mcwsjCpQ8B0EreEkqWeNgdR76eHjLLeLKvw==
+	t=1796804998;
+	b=u1OVTOSPIf9WHze4k46cU3uiO8hnsaAg3rMdO4PKUgTSq6ddWUCRJ8zthWCZGxy1LrzL
+	 g51AMzY8MWAnYMg96jnTgy7fovTBqs93B7g9YPmJEhyugBVrfQRJ6IuEyx3Sh9r25mXjV
+	 XDCZNJLimRARylcrImPeERCqC1YZ5G4K/qB+NhLukjWa0p8jfaq6a6ohI6sTLWE0NWbUH
+	 J9D4tWpVF48MEKZqe9P28uw6bOsw8b2qY03FJ1wy3HaJ7r1EYjAeWPZN27HlejsrUTEeo
+	 hjnS0ZhU7iwXYFHPF495NnJi3pdM0Z7RMlfjpZiy+YT0d1Lrg4/WcdDtn7P7tAU/7Qg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796788515;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=DaRaOKfAkFQdOS46ks8kHrQ/tgl4X0d9ZMGMZW/ohaY=;
-	b=XmsbWxSQyRWRg9F3Q2D/CbInGqr29uff/I3rWEIHuxLoj97l0985jMJiAwvEPdjU9Phr
-	 CfpHlNSlqwcVuN0+0DDzkfTfVud0+91Hq18076kmjB5Ac3NYLkkW3/QbSlaksOcLBFU7b
-	 RprPA1NBJmLx0xQ0PKrQXb8Fl3nRnvE3ll3jFZELyKYshju8ZUKi36ybauaiF9s4xNCnn
-	 VnmtKb4r9GcWSxr74D1B3BqoGd1+DCiexA0HDbDbfD3zluGBaMO4Ctk7TsBctfeAKPuVr
-	 sLSSmd/fHBNyWne0QYUPJbsWYAirmu0G7QkJVwi1cj0ed6WwoGhF4b9gbewsCftcdLQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796804998;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=OFqOy3kW8x3XWlgL6Lx/cyKCOUdceDT23Wh8TQV8U/w=;
+	b=Je+nGBIDStjJbaYtuFg2+AwyoJjaKabf+ug2XZpfxuAKlVaGRYaiol/Vl7YFJY/6Jb7K
+	 miEQnK11HXk2Jl7DZMMte2xl3lffJWMHhwBHnzYfVyTW1nmV+udEx3t6HafTCEa0KZ8JA
+	 eX0bE6viRmMmGOvlzgWXGEAb/CXQLfvkOBe4OZPZMhxKNa4cldc6RaLWO6B1ElYRCZkYp
+	 Le/AMjCaDGYTiKgGvNxSsXpHKoUsE3GlfYG1YvD0N9yejQN0bmx07jqYsanyg16+ST26T
+	 IHrO8rYnw7WQ0R4BwrhYa/bP0bEz5yK6r5/dakaEZfpsvtsnuPguFVE08/FG6RimXnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W+82HKNW;
-	arc=none smtp.remote-ip=74.125.229.8
-Received: from mail-dy2-f8.google.com (mail-dy2-f8.google.com [74.125.229.8])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=WVNpADQL;
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73D7F606A31D
-	for <sparclinux@vger.kernel.org>; Wed,  9 Dec 2026 03:55:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73D7F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7B8B606A33A;
+	Wed,  9 Dec 2026 08:29:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7B8B606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W+82HKNW
-Received: by mail-dy2-f8.google.com with SMTP id 5a478bee46e88-382afece6d8so174259eec.1
-        for <sparclinux@vger.kernel.org>; Tue, 08 Dec 2026 19:55:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796788514; x=1797393314; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=DaRaOKfAkFQdOS46ks8kHrQ/tgl4X0d9ZMGMZW/ohaY=;
-        b=W+82HKNWgtdBice9A1102AtJSdGJPWTl0tctSn9KWVNHu3dg+oNEhWTXNFQn11/Cvz
-         OmSELE16nVvveYkdKNP1JMGp+oSDUsPhGohwQm6tKeMHpiDagmZhxfrMgJxAt7E3Yx61
-         R/EsrO9j3u97lvRW5S6dxYRgjlGxvV2NsUO9cY9nSFOzjof3huf9MQ7B8CRiSsIy/Buk
-         XpYUUHHKgbdiyYXB3h8/bbnuaglYOMfonJvzdJz7AD3tJredPFUcKKRtVOGsNK6qvBb9
-         phZ5NRmk5/xBoaOs6H2NrjH2OqbuHyonBdasbqPo8GSl9dB7fmCjapjQrw+BnYvPuEmH
-         hSRg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796788514; x=1797393314;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=DaRaOKfAkFQdOS46ks8kHrQ/tgl4X0d9ZMGMZW/ohaY=;
-        b=TrKxP++HB1CXniT2Gh/ezdFcQPMIhBKPRL75DW6j8CItIZ99ZdZuAi51eNe+DUsawJ
-         xT3K1lxeU3c5GD/iY3ywSsUDJRUBMfyq2eF1qwZC9is7WK6Z4c6DrBBgnOz09Y2cKE+B
-         2jmyoxjhC6KQRsfwVNSiiVuYSTc4zs29Of/sN6z9COXdznwoCaeBSKOQr2A4TL1Q/65s
-         M5CSSUUWCdAsRO7f5MsmhYpwKwekNBR+xdVrQNby+mjU+NV7SC93X7tWD+25l6eZbgLS
-         vLhq/Ln1BOs7gK0ekZ0YrEqqDIxAMI4ztW5glaviTMReRXucl3iD3db5wDVV402PreKY
-         jlTw==
-X-Gm-Message-State: APuU4Z9rWI40is4LIYFU46x//MMm/YhO8hqUndwI04Awa79hkF9op10x
-	0il03z7hl5YGdFipnvTuNijGh4URy6s99iTljGveZtSGm6GjXlvK43ED3BiuuTvWTWo=
-X-Gm-Gg: AZFdTZfRKmSA0CDYGpv3QsMAVSYPBe80BFjJIVvlcRh9yrKpmysDVwNjibg/x5DeRrs
-	B63sd0c6lXnTVppTKAZ1ayabxa1WhdrbzHaGRpRQGRXv4uGNirO/9P9a7Xc1pZNsRZU3bw85OwQ
-	5tP/gT2HokOb0RkU+Jf8Y1YbLdgf+lE8XAEy8T8QqPesqv1XGT2z+fFagJEBKofrmMDIR/Favw2
-	9up9L4MLSB+udrWk5Z3oGM+bbFSDxe0a0RdKJYN+Oxu2oprIkoBf/JIG6Uv4Z9Hag/gyXiG2W6v
-	muIiPrmrgIOWCHZl0Lu6m9CwsR4+FhWASAuDGPyE3tSsZE/hErIGpedE5M/+NkzrHLvolgBodlQ
-	pgevIvAiCTr6toQENo+qSylwBiJoVpuJyxO6l3oxf27pBmEYhU8rzVubByPSfA0ycv5Xd5THIJ2
-	TLefwfl1Cs/QAnLO+EXQZbFFAEWEDnXhMXNHeibvM6ObozYPrbax1VWhlXVkFA/q0Ce/GVgbQ9i
-	4LcVg1yuoWNdkzh35USTT/5kh1uAUiyN7alT14wPDGOS3CMzvncEGoZ8uDzz+uQPj0qKu5XxyTw
-	G0w5R+HnkUOnd5g0ymOPE4miyS17H23rOHUqJTRyHaBX18AXEoTqeo6HKXPRd5AkKIqIS6ck58Q
-	wFVUC+CdkvoEk0APLaoXLL5HI+N4b8wpZ2JwKaWAZxYSHw65NTQMKmUPEWDNIIjaKd8Xgp3z7Yj
-	x6qY/8dm7BKTTwwniG1Wk=
-X-Received: by 2002:a05:701b:4653:b0:1b0:430d:d81c with SMTP id a92af1059eb24-1b5fe857c5cmr1044638c88.25.1796788514373;
-        Tue, 08 Dec 2026 19:55:14 -0800 (PST)
-Received: from ethan-latitude5420.. (host-127-24.cafrjco.fresno.ca.us.clients.pavlovmedia.net. [68.180.127.24])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5fe6581e9sm3272481c88.4.2026.12.08.19.55.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 19:55:14 -0800 (PST)
-From: Ethan Nelson-Moore <enelsonmoore@gmail.com>
-To: sparclinux@vger.kernel.org
-Cc: Ethan Nelson-Moore <enelsonmoore@gmail.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Andreas Larsson <andreas@gaisler.com>
-Subject: [PATCH] sparc: remove unused <asm/ecc.h> header
-Date: Tue,  8 Dec 2026 19:55:03 -0800
-Message-ID: <20261209035508.28448-1-enelsonmoore@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=WVNpADQL
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=OF
+	qOy3kW8x3XWlgL6Lx/cyKCOUdceDT23Wh8TQV8U/w=; b=WVNpADQLsXtDXKz/RC
+	3nTaEPeH0BmN6+B3dKNnndU4vaJrszCqbyPIhuE7qodNcW1bjp+DOqgdiNtM/lHf
+	8oyyRaMbM0CErbL7Bn0CeMDVFoGT+y2uNVwXUqH2V95wBafQiYhNak4nrTehLOmN
+	hnYsHxSt/Ip6HaYjnK/bCrCM8=
+Received: from ubuntu.. (unknown [])
+	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wDnDw1FERlrv6YGOg--.47136S4;
+	Wed, 09 Dec 2026 16:29:02 +0800 (CST)
+From: Ma Ke <make_ruc2021@163.com>
+To: davem@davemloft.net,
+	andreas@gaisler.com,
+	u.kleine-koenig@baylibre.com,
+	bhelgaas@google.com,
+	make_ruc2021@163.com,
+	o-takashi@sakamocchi.jp,
+	dakr@kernel.org
+Cc: sparclinux@vger.kernel.org,
+	akpm@linux-foundation.org,
+	stable@vger.kernel.org
+Subject: [PATCH v3] sparc: Fix leaked platform_device references from of_find_device_by_node()
+Date: Wed,  9 Dec 2026 16:28:52 +0800
+Message-ID: <20261209082852.794971-1-make_ruc2021@163.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: sparclinux@vger.kernel.org
 List-Id: <sparclinux.vger.kernel.org>
@@ -96,145 +67,141 @@ List-Owner: <mailto:sparclinux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wDnDw1FERlrv6YGOg--.47136S4
+X-Coremail-Antispam: 1Uf129KBjvJXoWxZw1kGw47CFy5WFW5Ww4UArb_yoWrZw1kpr
+	W7A3yrKrW8WF18uws7XF18ZF4S9w1Iyws5WrW3GFna9w15JryYvr15ta409a45GrWqkayj
+	yFs8tFW8JFWqyFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0piJGYdUUUUU=
+X-CM-SenderInfo: 5pdnvshuxfjiisr6il2tof0z/xtbC0w94g2sZEU8a9QAA3k
 
-arch/sparc/include/asm/ecc.h is unused, seemingly since at least
-Linux 2.6.12-rc2. Remove it.
+of_find_device_by_node() is documented in drivers/of/platform.c:
 
-Signed-off-by: Ethan Nelson-Moore <enelsonmoore@gmail.com>
+ * Takes a reference to the embedded struct device which needs to be
+ * dropped after use.
+
+Several functions in arch/sparc/kernel/of_device_common.c look a
+device up that way and never drop the reference:
+irq_of_parse_and_map(), of_address_to_resource(), of_iomap() and
+of_propagate_archdata(). On sparc these are the arch overrides of the
+generic OF helpers, so a reference leaks on every interrupt mapping,
+address translation and ioremap, and of_propagate_archdata()
+additionally leaks one per child node because it recurses.
+
+Release the reference on every path out of the function, including the
+one taken when the index is out of range, which returned while still
+holding it.  of_address_count() probes by calling
+of_address_to_resource() with an increasing index until it fails, and
+of_device_alloc() uses it to size its resource table, so that path is
+walked for every platform device created from the device tree.
+
+Found by code review.
+
+Fixes: 44266215e3c8 ("sparc: Implement irq_of_parse_and_map() and irq_dispose_mapping().")
+Fixes: 930952af15f8 ("sparc: Implement of_address_to_resource().")
+Fixes: 9889376ab91f ("sparc: Implement of_iomap().")
+Fixes: 5059625ed886 ("sparc: Add OF archdata propagation helper.")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ma Ke <make_ruc2021@163.com>
 ---
- arch/sparc/include/asm/ecc.h | 123 -----------------------------------
- 1 file changed, 123 deletions(-)
- delete mode 100644 arch/sparc/include/asm/ecc.h
+Changes in v3:
+- Do not return from irq_of_parse_and_map(), of_address_to_resource() or
+  of_iomap() while still holding the reference.  The out-of-bounds path
+  returned early and leaked it, and of_address_count(), which
+  of_device_alloc() uses to size its resource table, probes with an
+  increasing index until of_address_to_resource() fails.  Reported by
+  Sashiko.
+Changes in v2:
+- Cover irq_of_parse_and_map(), of_address_to_resource() and of_iomap()
+  as well. They are in the same file and leaked the reference in the same
+  way, so the subject was widened from "in archdata propagation" to match,
+  and the Fixes tags are now one per function.
+- of_create_pci_dev() in arch/sparc/kernel/pci.c looks similar but is
+  not. It hands the device to pci_init_dev_archdata(), which stores it in
+  sd->op, and keeps using it afterwards, so the reference is deliberately
+  held there.
+---
+ arch/sparc/kernel/of_device_common.c | 37 ++++++++++++++++++++++------
+ 1 file changed, 29 insertions(+), 8 deletions(-)
 
-diff --git a/arch/sparc/include/asm/ecc.h b/arch/sparc/include/asm/ecc.h
-deleted file mode 100644
-index 3d5edee36b4c..000000000000
---- a/arch/sparc/include/asm/ecc.h
-+++ /dev/null
-@@ -1,123 +0,0 @@
--/* SPDX-License-Identifier: GPL-2.0 */
--/*
-- * ecc.h: Definitions and defines for the external cache/memory
-- *        controller on the sun4m.
-- *
-- * Copyright (C) 1995 David S. Miller (davem@caip.rutgers.edu)
-- */
--
--#ifndef _SPARC_ECC_H
--#define _SPARC_ECC_H
--
--/* These registers are accessed through the SRMMU passthrough ASI 0x20 */
--#define ECC_ENABLE     0x00000000       /* ECC enable register */
--#define ECC_FSTATUS    0x00000008       /* ECC fault status register */
--#define ECC_FADDR      0x00000010       /* ECC fault address register */
--#define ECC_DIGNOSTIC  0x00000018       /* ECC diagnostics register */
--#define ECC_MBAENAB    0x00000020       /* MBus arbiter enable register */
--#define ECC_DMESG      0x00001000       /* Diagnostic message passing area */
--
--/* ECC MBus Arbiter Enable register:
-- *
-- * ----------------------------------------
-- * |              |SBUS|MOD3|MOD2|MOD1|RSV|
-- * ----------------------------------------
-- *  31           5   4   3    2    1    0
-- *
-- * SBUS: Enable MBus Arbiter on the SBus 0=off 1=on
-- * MOD3: Enable MBus Arbiter on MBus module 3  0=off 1=on
-- * MOD2: Enable MBus Arbiter on MBus module 2  0=off 1=on
-- * MOD1: Enable MBus Arbiter on MBus module 1  0=off 1=on
-- */
--
--#define ECC_MBAE_SBUS     0x00000010
--#define ECC_MBAE_MOD3     0x00000008
--#define ECC_MBAE_MOD2     0x00000004
--#define ECC_MBAE_MOD1     0x00000002 
--
--/* ECC Fault Control Register layout:
-- *
-- * -----------------------------
-- * |    RESV   | ECHECK | EINT |
-- * -----------------------------
-- *  31        2     1       0
-- *
-- * ECHECK:  Enable ECC checking.  0=off 1=on
-- * EINT:  Enable Interrupts for correctable errors. 0=off 1=on
-- */ 
--#define ECC_FCR_CHECK    0x00000002
--#define ECC_FCR_INTENAB  0x00000001
--
--/* ECC Fault Address Register Zero layout:
-- *
-- * -----------------------------------------------------
-- * | MID | S | RSV |  VA   | BM |AT| C| SZ |TYP| PADDR |
-- * -----------------------------------------------------
-- *  31-28  27 26-22  21-14   13  12 11 10-8 7-4   3-0
-- *
-- * MID: ModuleID of the faulting processor. ie. who did it?
-- * S: Supervisor/Privileged access? 0=no 1=yes
-- * VA: Bits 19-12 of the virtual faulting address, these are the
-- *     superset bits in the virtual cache and can be used for
-- *     a flush operation if necessary.
-- * BM: Boot mode? 0=no 1=yes  This is just like the SRMMU boot
-- *     mode bit.
-- * AT: Did this fault happen during an atomic instruction? 0=no
-- *     1=yes.  This means either an 'ldstub' or 'swap' instruction
-- *     was in progress (but not finished) when this fault happened.
-- *     This indicated whether the bus was locked when the fault
-- *     occurred.
-- * C: Did the pte for this access indicate that it was cacheable?
-- *    0=no 1=yes
-- * SZ: The size of the transaction.
-- * TYP: The transaction type.
-- * PADDR: Bits 35-32 of the physical address for the fault.
-- */
--#define ECC_FADDR0_MIDMASK   0xf0000000
--#define ECC_FADDR0_S         0x08000000
--#define ECC_FADDR0_VADDR     0x003fc000
--#define ECC_FADDR0_BMODE     0x00002000
--#define ECC_FADDR0_ATOMIC    0x00001000
--#define ECC_FADDR0_CACHE     0x00000800
--#define ECC_FADDR0_SIZE      0x00000700
--#define ECC_FADDR0_TYPE      0x000000f0
--#define ECC_FADDR0_PADDR     0x0000000f
--
--/* ECC Fault Address Register One layout:
-- *
-- * -------------------------------------
-- * |          Physical Address 31-0    |
-- * -------------------------------------
-- *  31                               0
-- *
-- * You get the upper 4 bits of the physical address from the
-- * PADDR field in ECC Fault Address Zero register.
-- */
--
--/* ECC Fault Status Register layout:
-- *
-- * ----------------------------------------------
-- * | RESV|C2E|MULT|SYNDROME|DWORD|UNC|TIMEO|BS|C|
-- * ----------------------------------------------
-- *  31-18  17  16    15-8    7-4   3    2    1 0
-- *
-- * C2E: A C2 graphics error occurred. 0=no 1=yes (SS10 only)
-- * MULT: Multiple errors occurred ;-O 0=no 1=prom_panic(yes)
-- * SYNDROME: Controller is mentally unstable.
-- * DWORD:
-- * UNC: Uncorrectable error.  0=no 1=yes
-- * TIMEO: Timeout occurred. 0=no 1=yes
-- * BS: C2 graphics bad slot access. 0=no 1=yes (SS10 only)
-- * C: Correctable error? 0=no 1=yes
-- */
--
--#define ECC_FSR_C2ERR    0x00020000
--#define ECC_FSR_MULT     0x00010000
--#define ECC_FSR_SYND     0x0000ff00
--#define ECC_FSR_DWORD    0x000000f0
--#define ECC_FSR_UNC      0x00000008
--#define ECC_FSR_TIMEO    0x00000004
--#define ECC_FSR_BADSLOT  0x00000002
--#define ECC_FSR_C        0x00000001
--
--#endif /* !(_SPARC_ECC_H) */
+diff --git a/arch/sparc/kernel/of_device_common.c b/arch/sparc/kernel/of_device_common.c
+index 7f2f9972b59b..7036dc9a36af 100644
+--- a/arch/sparc/kernel/of_device_common.c
++++ b/arch/sparc/kernel/of_device_common.c
+@@ -15,11 +15,17 @@
+ unsigned int irq_of_parse_and_map(struct device_node *node, int index)
+ {
+ 	struct platform_device *op = of_find_device_by_node(node);
++	unsigned int irq = 0;
+ 
+-	if (!op || index >= op->archdata.num_irqs)
++	if (!op)
+ 		return 0;
+ 
+-	return op->archdata.irqs[index];
++	if (index < op->archdata.num_irqs)
++		irq = op->archdata.irqs[index];
++
++	platform_device_put(op);
++
++	return irq;
+ }
+ EXPORT_SYMBOL(irq_of_parse_and_map);
+ 
+@@ -27,12 +33,19 @@ int of_address_to_resource(struct device_node *node, int index,
+ 			   struct resource *r)
+ {
+ 	struct platform_device *op = of_find_device_by_node(node);
++	int ret = -EINVAL;
+ 
+-	if (!op || index >= op->num_resources)
++	if (!op)
+ 		return -EINVAL;
+ 
+-	memcpy(r, &op->archdata.resource[index], sizeof(*r));
+-	return 0;
++	if (index < op->num_resources) {
++		memcpy(r, &op->archdata.resource[index], sizeof(*r));
++		ret = 0;
++	}
++
++	platform_device_put(op);
++
++	return ret;
+ }
+ EXPORT_SYMBOL_GPL(of_address_to_resource);
+ 
+@@ -40,13 +53,19 @@ void __iomem *of_iomap(struct device_node *node, int index)
+ {
+ 	struct platform_device *op = of_find_device_by_node(node);
+ 	struct resource *r;
++	void __iomem *ret = NULL;
+ 
+-	if (!op || index >= op->num_resources)
++	if (!op)
+ 		return NULL;
+ 
+-	r = &op->archdata.resource[index];
++	if (index < op->num_resources) {
++		r = &op->archdata.resource[index];
++		ret = of_ioremap(r, 0, resource_size(r), (char *) r->name);
++	}
++
++	platform_device_put(op);
+ 
+-	return of_ioremap(r, 0, resource_size(r), (char *) r->name);
++	return ret;
+ }
+ EXPORT_SYMBOL(of_iomap);
+ 
+@@ -70,6 +89,8 @@ void of_propagate_archdata(struct platform_device *bus)
+ 
+ 		if (dp->child)
+ 			of_propagate_archdata(op);
++
++		platform_device_put(op);
+ 	}
+ }
+ 
 -- 
 2.43.0
 
