@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796844830;
-	b=ok+sN0QYI4OuyKBJBKftGg7jOJ7gOf3QK8IlJ6LajzrprB0X5yVPaOpjF0gWYZUBy1CN
-	 AGbZJ1ZglDGjbja+wsorXP2hQ7xVdZhyXWo9QVIBA9YeR5e0vr3BdmazOenM729Mrjpbr
-	 T6fIPaJPrbojfG8LpSb/WPpEDjEOoyVuKrHSiPFxH+ZxCVPKUnZsVZE1JQw2/OSh2rlpe
-	 3phlim2RlDOkPCs4nCMbQIq2JAkAJluxSpvwS2GL0h/WrYec/gI4HUdaalQOLe4ew0faO
-	 nZRSMgRrg+1m6YHlrinlU3whvKOSUnJO2hU/hH8QAZ3fYnoZ1l9gD4+3DtU94bf7HcA==
+	t=1796844831;
+	b=TWK/f7EQ7+UZRgGUzJxmq04WdVWCKAgRFsqR6dFLpuwVDbHMfQOdQZegO/A6bZIUJjwz
+	 UtISD3xurQyDr3xhEDnTxKgZwKss7zmybXKoPK+/A3TODLcJAeJ1mvwoNLLTmAOxJ2Ir3
+	 /UfiEB8lohF6k9F1xUHzqBZ2ZtCDsRk2gn1qRaA0OfvUhTQ7wSK2A4Tdjoy6c7z+dwyK/
+	 aAw8YuDPEkRhHu4dZ1r9wvPIIFXppOi7PPFDTSD87zDztQj25YuIvosi8uy6dbbbZEb8+
+	 5Rp3RtTNCzf9jjbtXbKD/nuNhX2sz+iGmGxgYgZsuiDeRli1iDCnkCuMfIySZFY81ew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796844830;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796844831;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=/xXiyXN+MyQk6f+9Xavo2GdXXlsw0X6Dbhfrts8W7V8=;
-	b=ZL6hdhI9cIjgujpJxVmMR6GpSNLIewegJxezjAg10uwXpWhKeC8D3TirJh/WTF5UZzIk
-	 OumM+pliscNCrghZg2rFt3mil3Xw7U+A2/QNE+c4XbXS3+7p8qJ1Kij9ctOPGW5Xs6Z0W
-	 FGRzqTNp05WGKzAxdWQOZ2ExrLOLiblOGTn/Di2oycJYL1JCrlL1Azaan2hEWnw0o1HvY
-	 7OuPAtcyykTpqB0OGCj+46IHBezrOzFTSnJZ45gdWA8lz+LNQ9iyt1rSMrymHEn/7jfET
-	 rn7OjoBA95zo7RQsBhYIJWIaEo9xxKA36RtpQ4XPDK1EeNjiPPDE3OKM2zX73fGEkdQ==
+	bh=+nzL/isB1Oi2TPPZgduisEE73NLnwo7qEbYEUAZNNz4=;
+	b=BKuskZL1byu+Aa9PwuseHGg5eLSsgHEvZTBYqqn60GUV05DV13acFLAIH66HpbjT6Lv9
+	 AT3akO3WyaEIOTZBEZbOAJRCyMwkR+VvQgjzJnB6Zt8T7Z8i67J/mc/q7shTyxM/M31YQ
+	 Uz2ON/qirdGM3UTedVSWLYNkvmTt6BREzh5dRiIrtxogiEz/5vNDv55lw0T2MnKZRsG09
+	 9Ynh9rP41mAlyQR0WfuWU4C7uQZdB0Wrj0wlozqp5A3bwUNt0TknhK+fZf5qV3e/FKnP6
+	 Jixn93zWszSIWYKrMP6a9AHxpT0DGFHRiGG46qPMI1aw5EXH8x02E3UqwS4HZGY2lmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hUjzPI70;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kpV6lOhe;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36586606A682;
-	Wed,  9 Dec 2026 19:33:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8053B606A325;
+	Wed,  9 Dec 2026 19:33:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hUjzPI70
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 395981F00A06;
-	Wed,  9 Dec 2026 19:33:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kpV6lOhe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 893F71F00A06;
+	Wed,  9 Dec 2026 19:33:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796844830;
-	bh=/xXiyXN+MyQk6f+9Xavo2GdXXlsw0X6Dbhfrts8W7V8=;
+	s=k20260515; t=1796844831;
+	bh=+nzL/isB1Oi2TPPZgduisEE73NLnwo7qEbYEUAZNNz4=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=hUjzPI70yM08YyjQoiwJ8laUzYqCii8h70Db9h4q2L0S0u57rd8ABfJWP8Wa8eH47
-	 QWXE6COmpwO3stwRdr/M+cs2M1jCcwHMhQj7cXwjw25JWqyTs33ILCwHRnA4YMsiA8
-	 RxYwR5zVDEyMmf8i30xhENNCEQQBXUJ6t675P4EniXdXMVsFEhoPfTrSO5aLVt5yga
-	 kTED6cfP51cvUVBWVRA+CU7g+TYtYGlnCXOYiwXftWssHt3E36pe63jkHadwF48+wD
-	 JHuf4kjCEmWh2K1Y2UcfrmyHN6ANSu6SLmk0zYTwgFDh0r4k7h2NDw5CizPABIoKXO
-	 4OpzztCaDmrPQ==
-Message-ID: <sashiko-outbox-259499@kernel.org>
+	b=kpV6lOheGhc6zHaszxQq2OoHcclXDIilz6bAttAokWRVVokp8/UA2aX+cqY3k0E6E
+	 /VPPx7NesPi5wfJK4SLuUO43mBqsiujAf8rlkwfApxqLA6yqVPcHWhiwPY+gcJlKS4
+	 /gsAP/yO/khQVZ78M6LFGff44v0JVZOeGBxf9i0ox57cALUkOUXleRzv3xnJWtgt/c
+	 NDS0UBB6x2eAcFp1TxRbm2/BTkIvpfcJBzzv1xecAz1e4aFAXqZZFbSxpXMcSzBYss
+	 6ThZT7ncUDPyRiO+usb7itIxaJqsplVE6D86IEydw8k6kfm7OWdWoQdud16P8VguLY
+	 gO3FTqmxsHV9A==
+Message-ID: <sashiko-outbox-259500@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v11 12/16] syscalls: Avoid matching substrings in the
- ABI parsing
+Subject: Re: [PATCH v11 13/16] arm: Reorganize syscall table and separated
+ the ABIs
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?QW5kcsOpIEFsbWVpZGE=?= <andrealmeid@igalia.com>, "Masami
  Hiramatsu" <mhiramat@kernel.org>, "Arnd Bergmanon" <arnd@arndb.de>
@@ -53,9 +53,9 @@ Cc: "Christian Brauner" <brauner@kernel.org>, linux-kbuild@vger.kernel.org, kern
  Molnar" <mingo@redhat.com>, "Magnus Lindholm" <linmag7@gmail.com>, nathan@kernel.org, nsc@kernel.org, "Heiko
  Carstens" <hca@linux.ibm.com>, "Vasily Gorbik" <gor@linux.ibm.com>, "Alexander
  Gordeev" <agordeev@linux.ibm.com>, "Christian Borntraeger" <borntraeger@linux.ibm.com>
-In-Reply-To: <20261208-tonyk-syscall_table-v11-12-6785839ca190@igalia.com>
+In-Reply-To: <20261208-tonyk-syscall_table-v11-13-6785839ca190@igalia.com>
 References: <20261208-tonyk-syscall_table-v11-0-6785839ca190@igalia.com>
- <20261208-tonyk-syscall_table-v11-12-6785839ca190@igalia.com>
+ <20261208-tonyk-syscall_table-v11-13-6785839ca190@igalia.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: sparclinux@vger.kernel.org
@@ -67,70 +67,82 @@ List-Unsubscribe: <mailto:sparclinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:sparclinux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 19:33:48 +0000
+Date: Wed, 09 Dec 2026 19:33:50 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Low] scripts: temporary file leak in gen_hdr() and gen_tbl() on error
-  exits
-- [Low] scripts: missing Fixes trailers for substring ABI matching fix
+- [Low] arm: stale header format comment in arch/arm/tools/syscall.tbl
+- [Low] arm: redundant redefinition of __SYSCALL_WITH_COMPAT in
+  entry-common.S
 --
 
-commit 263a8e3e165948dec6728673b0966e80e32cfdd7
+commit 16a9bb6ef869ce8f809e6b6c9402a4e7f6df027a
 Author: Andr=C3=A9 Almeida <andrealmeid@igalia.com>
 
-> syscalls: Avoid matching substrings in the ABI parsing
->
-> Currently, the abi parsing for grep will match substrings. For instance, =
-an
-> ABI called `abc` will match also the ABI called `abcde`. Use the space
-> limiter to match a complete word and avoid matching substrings.
->
-> While here, threat the return of grep command to avoid the script exiting
-> earlier and being able to do the cleanup.
->
-> Acked-by: Arnd Bergmann <arnd@arndb.de>
-> Signed-off-by: Andr=C3=A9 Almeida <andrealmeid@igalia.com>
+arm: Reorganize syscall table and separated the ABIs
+
+This commit introduces an explicit oabic ABI in arch/arm/tools/syscall.tbl,
+removes the fifth compat entry point column from the table, and switches
+sys_oabi_call_table to include calls-oabic.S with __SYSCALL_WITH_COMPAT()
+expanding to native.
+
+> diff --git a/arch/arm/kernel/entry-common.S b/arch/arm/kernel/entry-commo=
+n.S
+> index 88336a1292bb7..088317cee0393 100644
+> --- a/arch/arm/kernel/entry-common.S
+> +++ b/arch/arm/kernel/entry-common.S
+> @@ -456,8 +456,8 @@ ENDPROC(sys_oabi_readahead)
+>   */
+>  	syscall_table_start sys_oabi_call_table
+>  #undef __SYSCALL_WITH_COMPAT
+> -#define __SYSCALL_WITH_COMPAT(nr, native, compat)	__SYSCALL(nr, compat)
+> -#include <calls-oabi.S>
+> +#define __SYSCALL_WITH_COMPAT(nr, native, compat)	__SYSCALL(nr, native)
+> +#include <calls-oabic.S>
+>  	syscall_table_end sys_oabi_call_table
+> =20
+>  #endif
 
 [Severity: Low]
-This fixes substring ABI matching in both scripts.  Should this include:
-
-  Fixes: b9da928abf45 ("scripts: add generic syscallhdr.sh")
-  Fixes: 9df526b03c01 ("scripts: add generic syscalltbl.sh")
-
-> diff --git a/scripts/syscallhdr.sh b/scripts/syscallhdr.sh
-> index f2d670f45ec86..838acd4e8bb3c 100755
-> --- a/scripts/syscallhdr.sh
-> +++ b/scripts/syscallhdr.sh
+Can the #undef and redefinition of __SYSCALL_WITH_COMPAT be removed now?
+It is already defined identically as __SYSCALL(nr, native) earlier in
+entry-common.S before sys_call_table, and nothing between there and
+sys_oabi_call_table undefines or redefines it.
 
 [ ... ]
 
-> @@ -109,7 +112,7 @@ gen_hdr() {
->  	tmpfile=3D$(mktemp)
->  	offset_nr=3D$2
-> =20
-> -	grep -E "^[0-9A-Fa-fXx]+[[:space:]]+$abis" "$input" > $tmpfile
-> +	grep -E "$entry_re" "$input" >"$tmpfile" || [ $? -eq 1 ]
->  	while read nr abi name native compat; do
-> =20
->  		if [ -n "$offset_nr" ]; then
+> diff --git a/arch/arm/tools/syscall.tbl b/arch/arm/tools/syscall.tbl
+> index 55717ed32c27e..8e479c445de07 100644
+> --- a/arch/arm/tools/syscall.tbl
+> +++ b/arch/arm/tools/syscall.tbl
+> @@ -26,6 +26,7 @@
+>  11	common	execve			sys_execve
+>  12	common	chdir			sys_chdir
+>  13	oabi	time			sys_time32
+> +13	oabic	time			sys_time32
+>  14	common	mknod			sys_mknod
 
 [Severity: Low]
-Can this still leak the temporary file created by mktemp?
+Should the header comment at the top of arch/arm/tools/syscall.tbl also be
+updated to match the new table format?
 
-With set -e enabled, || [ $? -eq 1 ] only prevents an early exit when grep
-finds no matches.  If grep fails with status 2 or higher, such as on an
-unreadable input file, the script aborts before rm $tmpfile runs, leaving
-the temporary file on disk.
+arch/arm/tools/syscall.tbl:
+  # <num>	<abi>	<name>			[<entry point>			[<oabi compat entry point>]]
+  #
+  # Where abi is:
+  #  common - for system calls shared between oabi and eabi (may have compa=
+t)
+  #  oabi   - for oabi-only system calls (may have compat)
+  #  eabi   - for eabi-only system calls
+  #
+  # For each syscall number, "common" is mutually exclusive with oabi and e=
+abi
 
-gen_tbl() in scripts/syscalltbl.sh has the same issue and also calls exit 1
-on table validation errors without removing the file.  In both scripts,
-done < $tmpfile and rm $tmpfile also leave $tmpfile unquoted, which breaks
-if the temporary directory path contains whitespace.
-
-Installing a trap on exit to remove "$tmpfile" would cover all error exits
-and signals.
+It still documents the fifth compat column and omits oabic from the ABI
+list and mutual-exclusivity note.  Because sys_oabi_call_table now ignores
+the compat argument of __SYSCALL_WITH_COMPAT(), any future entry placed in
+that fifth column would be silently ignored in favor of the native handler.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-tonyk-sysc=
-all_table-v11-0-6785839ca190@igalia.com?part=3D12
+all_table-v11-0-6785839ca190@igalia.com?part=3D13
