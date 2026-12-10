@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796931414;
-	b=eutvFe+R2iWCkRt2FWmdxRUH9chXqBDMJ4JJesDNT8PFzGGR3+yLhuJJjRsTH17V9Pdv
-	 tikgqUjg5Twav/PN6xllWer8SksDEC/ukHqMNVvgQRG1YQDhYuA5MxBSvTEsb+cnWGf9p
-	 VOJq9idsp+wfrTtGC0UJmRCO1y7y8yqXOEi+PqZLswvflplty7v/KyAhn6Hibv7bToyBN
-	 Xjrq9qTXgxyOWCxNAut9uc04MhrDlp1hiR7DHv/eKQVRm7MX8LBDWsQSbh52b4ro42xt5
-	 W8aPkGWUiwVk5ZgMk0wBI1/SiiUk1Q26igAhymppIY0hMTpg7iB3JTc9ycMhoykA3XA==
+	t=1796931839;
+	b=SSng7davtoH2tZD4+48OE4t0sqUdUfmqhW5HxmA+4ckRimDV7cgxFhjilnP9nYBvboo4
+	 LBEfmvsOJ92mJVt1/dzi/HsZFvgUKG6LTg6Ozf7/Ureir+1eDwjY2NGezQozP494jeieo
+	 2iV/SVWfQDHRAOI4vCBRaQADiI/CQwd8dPUD7k1BUdH8Gq2AzFiTRFblbtKXYu3ammWQI
+	 x4b7mntPBPgHkjhdQOusntr2z4mNSHaWTL9bN6D69uIG/MJmXF2iahl+53z+zm4g8LISm
+	 JAKk69/Ov9bVLuw8/nYPxFIGCRjBirGM5aZ8OEd5yXz5hGSaG/Wojn+4CR0ijRe+GKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796931414;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796931839;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=FYuVNEcmi53oBWwuQHFf8JH+MufV+DGuYGj0Ordm6uQ=;
-	b=3q0E0z8ThCbAisSWGjzbWqDW68cII6frE1+ZRCyHB6/qYcjeJ4nlC5lYJS5TFogbJr7V
-	 FGRuU/+oZ8V4aDZzixm19qxAdVQnFe31jVRk8czfTtHCYr3OLtu6JSLb/1sKE+48MIrxc
-	 Fggv3rbTLhQ7RNYxX+lC5X5FllCW+wRdFOeyI6qGG3VvA6LS49LrCHwTFM8OlAtFAKYZq
-	 l0nl8i+/+fb4xcyag4DNqk/mSQrzkh6Bhu4QISLj1iSU8AarWTfQ7qQVkWj0LxD8xwYS9
-	 pX8dxoNir5T6/lB56Qa1rquizbvvlXD6V3eHmFCm9hulcd6DcJl0pxbOObRxtuJiYoA==
+	bh=BVZMerBFOpARqNh2QZIr/M3j7K9uJw3Qqc7CqEPpM9k=;
+	b=ISfgxxivFxZe6pykPx1IvkWUK8xR6k1SFDLDycwrR5UdPjBQHIwVWIKqMEsYSFaif+EJ
+	 PchxRvMR6AHuZGZgpvzbc/72R1gwt2NM4kF442KQs33tTaTfK7u47xncLht8BUNFVEScG
+	 j1edlE1h6vsQlrBWuJ/YOiYn7eo/eu+T7p7QwW2qKCYXtt6NNphmsfMy4su2pC2o7o9WE
+	 2r9Q7V6uUf0jOSB2Qzmk1nKoeQaUq4CETTFqUkqRgEFJGh3kPXhAqp+3fP2LeL+1694+X
+	 Nv2zUUkzZCuIPqn1yukWXjVLwpkeeDvZ4wRQXt9QZFbTNKKn6RCY9LTuVjLK/pysRUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="KhE/cKF3";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=giQUAoP7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68439606A329;
-	Thu, 10 Dec 2026 19:36:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6737E606A32F;
+	Thu, 10 Dec 2026 19:43:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KhE/cKF3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DEF1D1F00A15;
-	Thu, 10 Dec 2026 19:36:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=giQUAoP7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 286AD1F0092B;
+	Thu, 10 Dec 2026 19:43:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796931414;
-	bh=FYuVNEcmi53oBWwuQHFf8JH+MufV+DGuYGj0Ordm6uQ=;
+	s=k20260515; t=1796931839;
+	bh=BVZMerBFOpARqNh2QZIr/M3j7K9uJw3Qqc7CqEPpM9k=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=KhE/cKF3Bm5syvGbTDLVx82uQGC9yxq1kc1r6Z2BvbgV36HqkERtmT7H/alHaojQf
-	 NLHix5AW7fBzyg5t3kJhWrmEStxXgVEET3bPnE+vmjx+6OcKMrUUUyDRuKBtqlO8e8
-	 xUpKGw58u9P7Usq3ujxw+g9/dkAPWQ5Cj0OnUwQH2Et6P11C/QKnhK8THK5j7b3K/w
-	 qgTShlztjBiUEmZTeFHOlmcPs97cAYF/t+VJzkxgQRgy+Zl7je93oKa1wsZZOMsujc
-	 4LQQusu0Ya70VTnlA7XCGlelYPnxP/tKTlQDzaUiUgKzWnjPs63W5HKIgUI4TuSogJ
-	 N1hR8QmsdcB4g==
-Message-ID: <sashiko-outbox-261934@kernel.org>
+	b=giQUAoP7fZa+PD7jfJ/kn+K7xQpun9DcFAq0R5D87/RjfFJTZVL7dTeFKflliqsD8
+	 XfTqxY0JZMSSPmvF+jwY//Y1hk09oKLDim/hXmQrfpw+uBkpL2rO3aDOtYBzeaC2vZ
+	 zvCKamfCGc5TpxPdxfQFBUtA3YRnqfqsyACblAvxyzDFat2IDnHHkGyAkMmwnDR9CO
+	 uoQTDjZCXCn63ZtA8t6xfwDVkYRVgdYnwU5fIJGbSLnw1zPOX24RCu6b8qlJY9/eYI
+	 g2EbWIo0apMRy+bg7l0zPotJvCIL9ZgEDVmQAd1Rgb48CRTmfyy5e/FtsqHnisbGze
+	 SD8UBQ9cnk/ZA==
+Message-ID: <sashiko-outbox-261952@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/8] uapi: serial: define framed transmit message
- ioctls
+Subject: Re: [PATCH v2 4/8] serial: 8250_dw: enable framed transmit on
+ standard ports
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "James Hilliard" <james.hilliard1@gmail.com>
 Cc: linux-serial@vger.kernel.org, sparclinux@vger.kernel.org
-In-Reply-To: <20261210-submit-serial-framed-tx-v1-v2-1-60c1edb6974d@gmail.com>
+In-Reply-To: <20261210-submit-serial-framed-tx-v1-v2-4-60c1edb6974d@gmail.com>
 References: <20261210-submit-serial-framed-tx-v1-v2-0-60c1edb6974d@gmail.com>
- <20261210-submit-serial-framed-tx-v1-v2-1-60c1edb6974d@gmail.com>
+ <20261210-submit-serial-framed-tx-v1-v2-4-60c1edb6974d@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: sparclinux@vger.kernel.org
@@ -61,51 +61,65 @@ List-Unsubscribe: <mailto:sparclinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:sparclinux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 19:36:53 +0000
+Date: Thu, 10 Dec 2026 19:43:58 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] uapi: serial: SERIAL_MSG_CAP_RS485 uses _BITUL(0) for 64-bit
-  flags field
+- [Medium] serial: 8250: early em485 destroy skips RTS release on failed
+  framed TX
 --
 
-commit 928bbbadfa7fdaf702ff504b5af69e69069759ad
+commit c9fec4d2d82a25f99f515389d8df7be4e4591991
 Author: James Hilliard <james.hilliard1@gmail.com>
 
-uapi: serial: define framed transmit message ioctls
+serial: 8250_dw: enable framed transmit on standard ports
 
-This commit adds the TIOCGSERMSGCAPS and TIOCSERWRITEMSG ioctls along with
-their structures and capability flag for framed serial transmit messages.
+This commit opts standard DesignWare UARTs without platform quirks or
+skipped autoconfiguration into framed transmit, capping framed_tx_max at
+256 bytes and the port FIFO size.
 
-> diff --git a/include/uapi/linux/serial.h b/include/uapi/linux/serial.h
-> index e6f61538fc283..309a91ea73c78 100644
-> --- a/include/uapi/linux/serial.h
-> +++ b/include/uapi/linux/serial.h
-> @@ -187,4 +187,46 @@ struct serial_iso7816 {
->  	__u32	reserved[5];
->  };
+> diff --git a/drivers/tty/serial/8250/8250_dw.c b/drivers/tty/serial/8250/=
+8250_dw.c
+> index a5e893e459593..79c4cbe264ff8 100644
+> --- a/drivers/tty/serial/8250/8250_dw.c
+> +++ b/drivers/tty/serial/8250/8250_dw.c
+
+[ ... ]
+
+> @@ -765,8 +767,11 @@ static int dw8250_probe(struct platform_device *pdev)
 > =20
-> +/*
-> + * Serial framed transmit message interface.
-> + *
-> + * A transfer describes one complete, opaque frame.  Drivers advertising=
- this
-> + * interface guarantee that the frame can be queued to hardware without =
-an
-> + * additional idle gap between its characters.  Timing values are in
-> + * nanoseconds.
-> + */
-> +/* serial_ioc_message_caps.flags */
-> +#define SERIAL_MSG_CAP_RS485	_BITUL(0)
+>  	dw8250_setup_dma_filter(p, data);
+> =20
+> -	if (!data->skip_autocfg)
+> +	if (!data->skip_autocfg) {
+>  		dw8250_setup_port(p);
+> +		if (!data->pdata || !data->pdata->quirks)
+> +			p->framed_tx_max =3D min(p->fifosize, DW_UART_FRAMED_TX_MAX);
+> +	}
 
-[Severity: Low]
-Should SERIAL_MSG_CAP_RS485 use _BITULL(0) instead of _BITUL(0)?
+[Severity: Medium]
+Can unbinding a DesignWare UART without hardware RS-485 support leave RTS
+stuck asserted after a failed framed transmit?
 
-struct serial_ioc_message_caps.flags is __aligned_u64, while _BITUL(0)
-is a 32-bit unsigned long on 32-bit architectures.  A mask like
-caps.flags & ~SERIAL_MSG_CAP_RS485 zero-extends the 32-bit complement
-and silently drops bits 32..63.
+On ports using software-emulated RS-485, a failed TIOCSERWRITEMSG leaves
+port->framed_tx_failed set and RTS asserted until shutdown.  If the device
+is removed before last close via dw8250_remove(),
+serial8250_unregister_port() frees uart->em485 without deasserting RTS:
+
+drivers/tty/serial/8250/8250_core.c:serial8250_unregister_port() {
+	...
+	scoped_guard(uart_port_lock_irqsave, &uart->port)
+		serial8250_em485_destroy(uart);
+
+	uart_remove_one_port(&serial8250_reg, &uart->port);
+	...
+}
+
+When uart_remove_one_port() then triggers serial8250_do_shutdown(),
+up->em485 is NULL and the framed_tx_failed call to up->rs485_stop_tx() is
+skipped.  Because serial8250_set_mctrl() returns early with
+SER_RS485_ENABLED set, RTS stays asserted and jams the RS-485 bus.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-submit-ser=
-ial-framed-tx-v1-v2-0-60c1edb6974d@gmail.com?part=3D1
+ial-framed-tx-v1-v2-0-60c1edb6974d@gmail.com?part=3D4
