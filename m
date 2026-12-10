@@ -1,63 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796844835;
-	b=vDHAH3mBLBO39A0uwZnFHztjg5uVwNCWi/0cYG1zYQjdxAMTGwgAA7rgXsSwKl7Ggw1n
-	 oQ0e7mrkpL1YW2woSL3ath2gE402aa+UCjmuYP+qxT655aLXeNlVvd6fIpTpCyDZp9iWc
-	 qkNYBOlHt/XwhjogqcD5OZkPVOfi8Hg8DI9BKJKQCQRs0gbFmgm4QgLRlQ/kXLvoselDZ
-	 3DusW+5x6L1gbWWOqgQFuuHPvqBjUCxEU+HQCas4YElBsWFSWKATNT+6Nt2yBPBGfw7kQ
-	 BCJeDigfx5PsIeyZr02P4190+vuur5ebKBFAAZ1rUyncqc9NPBZWlQn2n6eGQknuKXw==
+	t=1796884150;
+	b=IKzC6+GRwDfpz4VdTi7mCU6im7pQyNyCIpbtRY4hpUne6FymGqmek0mNkiisEiLT5LMR
+	 4Anul2hMv9DlcNv+LbNoCx9s+NE24xSQPMFiXSNBife5Dh714lj46uiyo06N2xj/6Y1/F
+	 PlF/2ayFPCf+Es6Nll/lQLbuxhCVPOmTjdi5lZvHuDm24kHLlLX5RJl2X0lU5F9AVE94H
+	 pGplt+NQVCThBpWpg3aG+rciMv9Q+49hDGD6ng7+zrz0I1jBcyahMLbJsbcn7i1f9qCG9
+	 TtWj3SMNzE2aEffYX2itF+leMZtR/xgLM1ylYdJZ/dphqITfx5D9j5O8ZuiWXQODCtw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796844835;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=t7qdYZfjX/Si3Yp9MQ2mr+Am6SDkKYBGZ1MMBXodxK4=;
-	b=G5dI9Dt9kvZsXUKipfcftlmT0RjERingfdO4AirAqNDxM7nTyDm6pE6R3UdJmpCEIEFx
-	 YNNoK+kGrd0TCSbieYjTIrFreCsv0YoT61tDO9Bo6ITX73ZRzkjUcdjoLl3tNNxvI/UfW
-	 uQ9k4H2OwucYN85e56dtAvTmgdM1sve7Sf9C3Cg30igjc0y13Pvn53RU/h9Rgh3NZrn0P
-	 6p5s+Kf9P73ll/E/ZRIB3RHGtQwj7VcENREy2UwgW1tcsFHCVAaF39L4PEaf+KHcfZ5Z2
-	 YsA13ggXtsUu8izUT+qE7YT4470ZBgtwiYZLzYb7LH/PFGZ41TIAU9QjRhSTBP3bmug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796884150;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=kyNmpMzOKqdiiC0MZ4JmD75yrVaQn4QxeknW6RtvvRs=;
+	b=wGJIFndsGkPelsn6ho9oRiwlc2XgPLZiZgM6bylgMTnS8vcS9YIlHIfvus6nwbwFV0W3
+	 KtZfT79dqpSs9cr3jwT6tdH6hpTgtt2PVtWqott/+obmEaBL50olwBLGa5EfJ1ROKN99n
+	 9nlgEccOJYB8jF/UnJ0KOmtOwpmZERi9yclx4J1vj0NU+xvkORnwpQqQAYjfV+MPFpTsm
+	 8fJVrQXLeHrLdd4LDfm4yqY879p9/QjdvBWKK5vCyo+8jy8WT7YyAS16IxQAaB51jaBWs
+	 fHgyqGa/wRbSIxLCXQbc40eZD/BmwCifDE0s+Ql9QInXImK9ARNlpNLlRbpad+/Eg0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eDk9YhdF;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=mVYIS+5i;
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90DAB606A31D;
-	Wed,  9 Dec 2026 19:33:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27453606A31A;
+	Thu, 10 Dec 2026 06:29:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27453606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eDk9YhdF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 797DF1F00A07;
-	Wed,  9 Dec 2026 19:33:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796844835;
-	bh=t7qdYZfjX/Si3Yp9MQ2mr+Am6SDkKYBGZ1MMBXodxK4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=eDk9YhdFLGQcjYrB6UxgKRU3oOtX27MOU45nDtBbUVK7lbMCUxma5qH65rBEz4rLJ
-	 hPhWXnlS2PmlqWQGmcevklHmuF8a3fw3UTGL75RFCdmI1dMsGVXOyNnAIUahqVqIyo
-	 pLs2aR79Ds+IyrRFJnuM6inI+jzzCSCuCCzZch83W4IbmQOoIb+29eD0Dt+CTYH6Eg
-	 Yht1eRG0tzF2hPv7bDhS9Bmscd/lc+H6lB5T4Wl654HxAXTNojN0nnZwen0PvSYbGD
-	 Ofz8c91jq3vVHO6ld+wNo+cfMkicgRIQfP3EvPEy74C2c9f8vRYMALtIG7vshhWdmy
-	 l+zZic8gxfElA==
-Message-ID: <sashiko-outbox-259503@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v11 16/16] perf: Synchronize syscall tables with shared
- table
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?QW5kcsOpIEFsbWVpZGE=?= <andrealmeid@igalia.com>, "Masami
- Hiramatsu" <mhiramat@kernel.org>, "Arnd Bergmanon" <arnd@arndb.de>
-Cc: "Christian Brauner" <brauner@kernel.org>, linux-kbuild@vger.kernel.org, kernel-dev@igalia.com, "Thomas
- Bogendoerfer" <tsbogend@alpha.franken.de>, linux-s390@vger.kernel.org, sparclinux@vger.kernel.org, "Arnaldo
- Carvalho de Melo" <acme@kernel.org>, linux-perf-users@vger.kernel.org, "Ingo
- Molnar" <mingo@redhat.com>, "Magnus Lindholm" <linmag7@gmail.com>, nathan@kernel.org, nsc@kernel.org, "Heiko
- Carstens" <hca@linux.ibm.com>, "Vasily Gorbik" <gor@linux.ibm.com>, "Alexander
- Gordeev" <agordeev@linux.ibm.com>, "Christian Borntraeger" <borntraeger@linux.ibm.com>
-In-Reply-To: <20261208-tonyk-syscall_table-v11-16-6785839ca190@igalia.com>
-References: <20261208-tonyk-syscall_table-v11-0-6785839ca190@igalia.com>
- <20261208-tonyk-syscall_table-v11-16-6785839ca190@igalia.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=mVYIS+5i
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=ky
+	NmpMzOKqdiiC0MZ4JmD75yrVaQn4QxeknW6RtvvRs=; b=mVYIS+5i38/8vs7P2G
+	sXQTN5Cq5n0m1TufsU+GwD1ii5FpaLBs7lvG6EAWp9Nw9vjhyTzKmXrbQmOjfmR0
+	qyzExDmZ9hoY2s61uku8uRuXnlFIEjvqgxqH/LYEs9I5AKQdo99KkpLGSgAbupgl
+	ZHsa6tLpYFu9QoiKEsGTL8Oks=
+Received: from ubuntu.. (unknown [])
+	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wDHDyh9Rhpr2an5Ng--.26054S4;
+	Thu, 10 Dec 2026 14:28:21 +0800 (CST)
+From: Ma Ke <make_ruc2021@163.com>
+To: davem@davemloft.net,
+	andreas@gaisler.com,
+	u.kleine-koenig@baylibre.com,
+	bhelgaas@google.com,
+	make_ruc2021@163.com,
+	o-takashi@sakamocchi.jp,
+	dakr@kernel.org
+Cc: sparclinux@vger.kernel.org,
+	akpm@linux-foundation.org,
+	stable@vger.kernel.org
+Subject: [PATCH v4] sparc: Fix leaked platform_device references from of_find_device_by_node()
+Date: Thu, 10 Dec 2026 14:28:12 +0800
+Message-ID: <20261210062812.1983872-1-make_ruc2021@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: sparclinux@vger.kernel.org
 List-Id: <sparclinux.vger.kernel.org>
 List-Post: <mailto:sparclinux@vger.kernel.org>
@@ -67,86 +66,161 @@ List-Unsubscribe: <mailto:sparclinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:sparclinux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 19:33:54 +0000
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wDHDyh9Rhpr2an5Ng--.26054S4
+X-Coremail-Antispam: 1Uf129KBjvJXoWxtrWUCryUAr17Ww4DZrWUArb_yoW7Wr45pr
+	ZrCayftrW8Wr109w4kX3WkZF1Skr12yws5Ww13GF1S934fJryYvr1rta4vga45JrWjkayj
+	yFs8tFW8GFWqvFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0piJGYdUUUUU=
+X-CM-SenderInfo: 5pdnvshuxfjiisr6il2tof0z/xtbC9gUUH2saRoXocwAA3R
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] perf: alpha and arm64 compat syscall tables not synced to
-  common table
-- [Low] perf: tools/scripts/syscall_common.tbl line 8 mismatch fails
-  check-headers.sh
---
+of_find_device_by_node() is documented in drivers/of/platform.c:
 
-commit 7664685c49df04b6070e768b31be2ebb1269d712
-Author: Andr=C3=A9 Almeida <andrealmeid@igalia.com>
+ * Takes a reference to the embedded struct device which needs to be
+ * dropped after use.
 
-perf: Synchronize syscall tables with shared table
+Several functions in arch/sparc/kernel/of_device_common.c look a
+device up that way and never drop the reference:
+irq_of_parse_and_map(), of_address_to_resource(), of_iomap() and
+of_propagate_archdata(). On sparc these are the arch overrides of the
+generic OF helpers, so a reference leaks on every interrupt mapping,
+address translation and ioremap, and of_propagate_archdata()
+additionally leaks one per child node because it recurses.
 
-This commit updates perf's copies of the syscall tables and syscalltbl.sh to
-use a shared tools/scripts/syscall_common.tbl, and adds
-scripts/syscall_common.tbl to tools/perf/check-headers.sh.
+Release the reference on every path out of the function, including the
+one taken when the index is out of range, which returned while still
+holding it.
 
-> diff --git a/tools/perf/trace/beauty/syscalltbl.sh b/tools/perf/trace/bea=
-uty/syscalltbl.sh
-> index 241ca2447a0ab..17fa3c9eb9cb4 100755
-> --- a/tools/perf/trace/beauty/syscalltbl.sh
-> +++ b/tools/perf/trace/beauty/syscalltbl.sh
-> @@ -104,20 +104,20 @@ cat >> "$outfile" <<EOF
-> =20
->  #if defined(ALL_SYSCALLTBL) || defined(__arm__) || defined(__aarch64__)
->  EOF
-> -build_tables "$tools_dir/perf/arch/arm/entry/syscalls/syscall.tbl" "$out=
-file" common,32,oabi EM_ARM
-> -build_tables "$tools_dir/perf/arch/arm64/entry/syscalls/syscall_64.tbl" =
-"$outfile" common,64,renameat,rlimit,memfd_secret EM_AARCH64
-> +build_tables "$tools_dir/perf/arch/arm/entry/syscalls/syscall.tbl" "$out=
-file" common,32,oabi,clone3 EM_ARM "$tools_dir/scripts/syscall_common.tbl"
-> +build_tables "$tools_dir/perf/arch/arm64/entry/syscalls/syscall_64.tbl" =
-"$outfile" common,64,renameat,rlimit,memfd_secret,clone3 EM_AARCH64 "$tools=
-_dir/scripts/syscall_common.tbl"
+of_propagate_archdata() also dereferences the device without checking
+that the lookup succeeded, so a child node that has no platform device
+takes the boot down.  Skip such children.
 
-[Severity: Medium]
-Should the alpha and arm64 compat syscall tables also be synchronized with
-the common table?
+Found by code review.
 
-Earlier patches in this series migrated arch/alpha/kernel/syscalls/syscall.=
-tbl
-(with --common-offset 110) and arch/arm64/tools/syscall_32.tbl to
-scripts/syscall_common.tbl, but perf's alpha table still keeps syscalls
-534-572 inline (missing 573-582) and its arm64 compat copy keeps 403-462.
+Fixes: 44266215e3c8 ("sparc: Implement irq_of_parse_and_map() and irq_dispose_mapping().")
+Fixes: 930952af15f8 ("sparc: Implement of_address_to_resource().")
+Fixes: 9889376ab91f ("sparc: Implement of_iomap().")
+Fixes: 5059625ed886 ("sparc: Add OF archdata propagation helper.")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ma Ke <make_ruc2021@163.com>
+---
+Changes in v4:
+- Drop the claim about of_address_count() and of_device_alloc().  On
+  sparc of_device_alloc() is not built, because it sits inside 
+  CONFIG_OF_ADDRESS in drivers/of/platform.c, and that option depends
+  on !SPARC. sparc builds its platform devices with scan_of_devices()
+  instead. The out-of-range path is still worth fixing for any caller
+  that queries an index past the end, so only the paragraph goes, not
+  the change. Pointed out by Sashiko.
+Changes in v3:
+- Do not return from irq_of_parse_and_map(), of_address_to_resource() or
+  of_iomap() while still holding the reference.  The out-of-bounds path
+  returned early and leaked it.  Reported by Sashiko.
+- Skip child nodes that have no platform device in
+  of_propagate_archdata() instead of dereferencing a NULL pointer.
+  Reported by Sashiko.
+Changes in v2:
+- Cover irq_of_parse_and_map(), of_address_to_resource() and of_iomap()
+  as well. They are in the same file and leaked the reference in the same
+  way, so the subject was widened from "in archdata propagation" to match,
+  and the Fixes tags are now one per function.
+- of_create_pci_dev() in arch/sparc/kernel/pci.c looks similar but is
+  not. It hands the device to pci_init_dev_archdata(), which stores it in
+  sd->op, and keeps using it afterwards, so the reference is deliberately
+  held there.
+---
+ arch/sparc/kernel/of_device_common.c | 40 ++++++++++++++++++++++------
+ 1 file changed, 32 insertions(+), 8 deletions(-)
 
-In addition, syscalltbl.sh still builds EM_ALPHA without
-tools/scripts/syscall_common.tbl and build_tables() has no offset support.
-Syncing perf's alpha table with the kernel copy will silently drop alpha
-syscalls 534 and above unless build_tables() supports an offset.
+diff --git a/arch/sparc/kernel/of_device_common.c b/arch/sparc/kernel/of_device_common.c
+index 7f2f9972b59b..9351e9634974 100644
+--- a/arch/sparc/kernel/of_device_common.c
++++ b/arch/sparc/kernel/of_device_common.c
+@@ -15,11 +15,17 @@
+ unsigned int irq_of_parse_and_map(struct device_node *node, int index)
+ {
+ 	struct platform_device *op = of_find_device_by_node(node);
++	unsigned int irq = 0;
+ 
+-	if (!op || index >= op->archdata.num_irqs)
++	if (!op)
+ 		return 0;
+ 
+-	return op->archdata.irqs[index];
++	if (index < op->archdata.num_irqs)
++		irq = op->archdata.irqs[index];
++
++	platform_device_put(op);
++
++	return irq;
+ }
+ EXPORT_SYMBOL(irq_of_parse_and_map);
+ 
+@@ -27,12 +33,19 @@ int of_address_to_resource(struct device_node *node, int index,
+ 			   struct resource *r)
+ {
+ 	struct platform_device *op = of_find_device_by_node(node);
++	int ret = -EINVAL;
+ 
+-	if (!op || index >= op->num_resources)
++	if (!op)
+ 		return -EINVAL;
+ 
+-	memcpy(r, &op->archdata.resource[index], sizeof(*r));
+-	return 0;
++	if (index < op->num_resources) {
++		memcpy(r, &op->archdata.resource[index], sizeof(*r));
++		ret = 0;
++	}
++
++	platform_device_put(op);
++
++	return ret;
+ }
+ EXPORT_SYMBOL_GPL(of_address_to_resource);
+ 
+@@ -40,13 +53,19 @@ void __iomem *of_iomap(struct device_node *node, int index)
+ {
+ 	struct platform_device *op = of_find_device_by_node(node);
+ 	struct resource *r;
++	void __iomem *ret = NULL;
+ 
+-	if (!op || index >= op->num_resources)
++	if (!op)
+ 		return NULL;
+ 
+-	r = &op->archdata.resource[index];
++	if (index < op->num_resources) {
++		r = &op->archdata.resource[index];
++		ret = of_ioremap(r, 0, resource_size(r), (char *) r->name);
++	}
++
++	platform_device_put(op);
+ 
+-	return of_ioremap(r, 0, resource_size(r), (char *) r->name);
++	return ret;
+ }
+ EXPORT_SYMBOL(of_iomap);
+ 
+@@ -62,6 +81,9 @@ void of_propagate_archdata(struct platform_device *bus)
+ 	for (dp = bus_dp->child; dp; dp = dp->sibling) {
+ 		struct platform_device *op = of_find_device_by_node(dp);
+ 
++		if (!op)
++			continue;
++
+ 		op->dev.archdata.iommu = bus_sd->iommu;
+ 		op->dev.archdata.stc = bus_sd->stc;
+ 		op->dev.archdata.host_controller = bus_sd->host_controller;
+@@ -70,6 +92,8 @@ void of_propagate_archdata(struct platform_device *bus)
+ 
+ 		if (dp->child)
+ 			of_propagate_archdata(op);
++
++		platform_device_put(op);
+ 	}
+ }
+ 
+-- 
+2.43.0
 
-[ ... ]
-
-> diff --git a/tools/scripts/syscall_common.tbl b/tools/scripts/syscall_com=
-mon.tbl
-> new file mode 100644
-> index 0000000000000..8085030eb869e
-> --- /dev/null
-> +++ b/tools/scripts/syscall_common.tbl
-> @@ -0,0 +1,84 @@
-> +# SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note
-> +#
-> +# syscall numbers shared by all architectures
-> +#
-> +# The format is:
-> +# <number> <abi> <name> <entry point> [<compat entry point> [noreturn]]
-> +#
-> +# The abi can be "32", "clone3", "__cln3" and "memfd_secret"
-
-[Severity: Low]
-Does this comment mismatch cause tools/perf/check-headers.sh to warn on eve=
-ry
-perf build?
-
-scripts/syscall_common.tbl includes "common" and spells "__clone3" in full,
-so check-headers.sh's diff -B check will report a header sync difference
-between tools/scripts/syscall_common.tbl and scripts/syscall_common.tbl.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-tonyk-sysc=
-all_table-v11-0-6785839ca190@igalia.com?part=3D16
