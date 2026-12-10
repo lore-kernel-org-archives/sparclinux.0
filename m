@@ -1,61 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796895528;
-	b=u7QLz9UioEdnc3orncB5Hh4cJjmPp8ZWUiEXP6fpJGBPzQyeOHCSwfLCYu4+z72PFVp0
-	 KhYTABfJihgjAFgJJaD34uMz3U/Qo8/weKRgKmuOeAFzUcINd2s/NRBZ8PJVovD9u9rYa
-	 05t4a1aS1W+DJtVvqJt9dzevCuKzbjAUxjKpJZ0fmXOZkytcB+LjSsfb/shV/v6BO1Jvb
-	 RTVfz6mey7a4ICNwOJjGpTET5CAB/tDURzWGRP4CEBFq//Ulsdg/BJlBQAQ0L1bhJafSE
-	 9YILSfwK1kb159r7/NUTM70XTHAsuTNkol59eiTJJFnvL+G2v7+jiocOmWEmI9Y/g8w==
+	t=1796896183;
+	b=u8lLvTDfpYKYKxcWuATSYggtVPHSLNFI0IJvVEhQoy29ObfuYvgLDdzQvyE6F33het3z
+	 I2/Y2bpT4m4B5adXxERxDYFji+N0jXMkv2gu4BzmMyc1zgIFmz113sUMyrSFqjnpvnLBJ
+	 FlH1tVj9NFssSdgAriGvYBBPHkZbhFLkbuj8h4wCcfWTsUdhqxaLry1DFwzjCo33YqYds
+	 y66BtifRvbagRgMIZtXPscJkHjzU/K2GOjgoE12oTEcF8MR21Cm53MUJZ5wQFtK3ch1me
+	 WgnqmTT25MbmKHVljWkYVN0MaQscvZBfXj9Ch91ij0oo9rxy5ZULpbRdJ+xVGfBrLiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796895528;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:Sender:X-CM-SenderInfo;
-	bh=dX7m1VlvkdG4x2goPRFqYSXgdC1T3iOkL+MlOauvao0=;
-	b=xDCFGni7ciaH+gY8SULUAb1WbgQb0tTwCnNFU37tkJJ/sh8JX5iKQnbSHLSLvwTBhZbZ
-	 llhR25IWJI8aey1iHNwejVJLe4cCSOocUW+mrAlZt43fFO5Nmuwf/b1Lcf5y7db4SyzGJ
-	 jDHIwEnc5oeuXfLk9DUMWp6yM1PTgX17ZK3oscViLjvununwfiC6Jl3p9KyRvvg3Pet8U
-	 CACEM6GIudoJg8huMnWAZOly8YggpQTpGrGTXP1wKjAZfXiOcrSdYTYbWKFbj0YYhazEj
-	 FMzJHw50u0BTgoGs9vC8QX0xunw8vbUnIValutyLx8n9dnQFqYJOHIgpq5x5QydePoQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796896183;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=eDsLs4Cecfav41rTv0q5QJDkzHEudqYYRrYvoGDmcDs=;
+	b=PMY/QMjksUvkzN1QVY8G0tIU1bKe03+63cCi2NBE+rpvvW6R0GBs8NHDGCFNYyzwlEKt
+	 Djco1x4vxKaZqtNxfrvK39SiuEEmrlf7VEJdWtsJjg1KDr2ITXLd5uUmMkB78N+e5OOKa
+	 6ubmNkdY9YZZV6YxBL+Zf6oGcSwIi3O98WlxuGGqAGx96S2lDFprr4ix9Ah0wpgP6tI9s
+	 MIOmCgVdxEWfrlI7PXDsqPsHAZ/LbxbTOOTupmiHMLaR4nkeHj6SPPg6d3qTb6w3OtvOZ
+	 opOi/S9PLtu+8pLatgn0pFrVXXmtOA+Wq+4CIz67mnkMG0krlNytP6ujuycbT5t3Agw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=F+qRUhhe;
-	arc=none smtp.remote-ip=220.197.31.5
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xb7EFTx8;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADC95606A31A;
-	Thu, 10 Dec 2026 09:38:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADC95606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74CE4606A31D
+	for <sparclinux@vger.kernel.org>; Thu, 10 Dec 2026 09:49:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=F+qRUhhe
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=dX
-	7m1VlvkdG4x2goPRFqYSXgdC1T3iOkL+MlOauvao0=; b=F+qRUhheknAPcacGTT
-	OWjehNJPerQ6uItsW2PeVzIwZwbQaUTEoLD6SvstqA/UKvL0i84r1phrfwzhIlyi
-	+FT4BA0zA65Gg+/djNpEuM/YR04eQCrTVkQ0Dw1ZdWJgrG0lDJcJRxUiy0bnyCDT
-	xSs4hwBnZos0AxncBTOgCNvJ4=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-1 (Coremail) with SMTP id _____wDX_7wDcxpr85LuNA--.33186S2;
-	Thu, 10 Dec 2026 17:38:12 +0800 (CST)
-From: Jiahao Li <lijiahao1@kylinos.cn>
-To: davem@davemloft.net,
-	andreas@gaisler.com,
-	viro@zeniv.linux.org.uk,
-	brauner@kernel.org,
-	jack@suse.cz,
-	linux-fsdevel@vger.kernel.org
-Cc: sparclinux@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Jiahao Li <lijiahao1@kylinos.cn>
-Subject: [PATCH v1] openpromfs: fix out-of-bounds read in property_show
-Date: Thu, 10 Dec 2026 17:37:45 +0800
-Message-Id: <20261210093745.2895044-1-lijiahao1@kylinos.cn>
-X-Mailer: git-send-email 2.25.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xb7EFTx8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E8CE1F00936;
+	Thu, 10 Dec 2026 09:49:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796896183;
+	bh=eDsLs4Cecfav41rTv0q5QJDkzHEudqYYRrYvoGDmcDs=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Xb7EFTx8QswuVfGA0KLG2q6v1tRGNnmi50KnGarnSrPoYFzbveYOdr7mZ3O3PWzul
+	 j8JYta/d1kbvyoMxyHWfy1Gxh4jUrqYPSv8U/IULW/gNzdIqkwP9x7VF1O+v/44KiT
+	 Dp2gBK4p2MXHEs9uuX591GXcNLDra0NiuagSMI0qm1oUQ1rpP16FEOgtWdI7kB1A9B
+	 CMPf7G3hDyAaeW7tA6R6k4tk0p+c387VBbL4rGSco+JVw+myKihmYPXbdgZ1yGXzAk
+	 qaCnDH6voayaeOIsmo0J9kCIOJhaslq8OrVwb4mmERPa6NVJUWmyYXA35sH1e6o2wY
+	 dcNEFOe8QxGtQ==
+Message-ID: <sashiko-outbox-260721@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v1] openpromfs: fix out-of-bounds read in property_show
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jiahao Li" <lijiahao1@kylinos.cn>
+Cc: sparclinux@vger.kernel.org
+In-Reply-To: <20261210093745.2895044-1-lijiahao1@kylinos.cn>
+References: <20261210093745.2895044-1-lijiahao1@kylinos.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: sparclinux@vger.kernel.org
 List-Id: <sparclinux.vger.kernel.org>
 List-Post: <mailto:sparclinux@vger.kernel.org>
@@ -65,51 +59,54 @@ List-Unsubscribe: <mailto:sparclinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:sparclinux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDX_7wDcxpr85LuNA--.33186S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxJrykJrW5Wr1fuF4rXFW7twb_yoW8XF18pF
-	Z3KFyjgr4DCF1ktF4kZF1v93sYka92yF4DCF1kJw1UXa13Wryjqr17tryjv3WI9FW8KrWY
-	vw4Y9FyxCw47CaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j86pPUUUUU=
-Sender: lijiahao202609@163.com
-X-CM-SenderInfo: 5olmxthkdrjiiswqmqqrwthudrp/xtbC6QQ-HGsacwQ6HgAA3s
+Date: Thu, 10 Dec 2026 09:49:42 +0000
 
-is_string() only checks that each byte within prop->length is printable
-ASCII or an internal NUL; it does not require the buffer to be
-NUL-terminated.  When a device tree property value is not
-NUL-terminated, strlen(pval) and the following "%s" in seq_printf()
-scan past the end of prop->value, leaking kernel heap data to
-userspace via read() on /proc/openprom/<node>/<property> (or oopsing
-if the walk crosses into an unmapped page).
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] openpromfs: %.*s precision cap in property_show() truncates
+  and warns
+--
 
-Fix it by bounding the string walk: use strnlen(pval, len) instead of
-strlen(), and replace "%s" with "%.*s" plus the resulting length so
-that neither operation can read beyond prop->length.  NUL-terminated
-properties are printed exactly as before; a non-terminated buffer is
-printed up to its last byte and the loop then terminates.
+commit b4f13c6da9f85f07b5e87d8609fd281f10afa12b
+Author: Jiahao Li <lijiahao1@kylinos.cn>
 
-Fixes: 3d824a46b721 ("[OPENPROMFS]: Rewrite using in-kernel device tree and seq_file.")
-Signed-off-by: Jiahao Li <lijiahao1@kylinos.cn>
----
- fs/openpromfs/inode.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+openpromfs: fix out-of-bounds read in property_show
 
-diff --git a/fs/openpromfs/inode.c b/fs/openpromfs/inode.c
-index fb8d84bdedfb..bb8b28c28425 100644
---- a/fs/openpromfs/inode.c
-+++ b/fs/openpromfs/inode.c
-@@ -75,9 +75,9 @@ static int property_show(struct seq_file *f, void *v)
- 
- 	if (is_string(pval, len)) {
- 		while (len > 0) {
--			int n = strlen(pval);
-+			int n = strnlen(pval, len);
- 
--			seq_printf(f, "%s", (char *) pval);
-+			seq_printf(f, "%.*s", n, (char *) pval);
- 
- 			/* Skip over the NULL byte too.  */
- 			pval += n + 1;
--- 
-2.25.1
+This commit bounds string printing in property_show() by replacing
+strlen() with strnlen() and formatting each component with "%.*s" instead
+of "%s".
 
+> diff --git a/fs/openpromfs/inode.c b/fs/openpromfs/inode.c
+> index 6cd02d456bac9..df4c04eea823d 100644
+> --- a/fs/openpromfs/inode.c
+> +++ b/fs/openpromfs/inode.c
+> @@ -76,9 +76,9 @@ static int property_show(struct seq_file *f, void *v)
+> =20
+>  	if (is_string(pval, len)) {
+>  		while (len > 0) {
+> -			int n =3D strlen(pval);
+> +			int n =3D strnlen(pval, len);
+> =20
+> -			seq_printf(f, "%s", (char *) pval);
+> +			seq_printf(f, "%.*s", n, (char *) pval);
+> =20
+>  			/* Skip over the NULL byte too.  */
+>  			pval +=3D n + 1;
+
+[Severity: Medium]
+Can passing n as the precision to "%.*s" truncate long string properties
+and trigger a warning?
+
+In lib/vsprintf.c, set_precision() clamps printf precision to 32767 and
+calls WARN_ONCE() if the argument is larger.  Properties populated by
+of_pdt_build_one_prop() are not capped at 32767 bytes, so a longer string
+is truncated while pval still advances by n + 1.
+
+Previously, "%s" printed long NUL-terminated properties in full, so this
+is a regression that truncates /proc/openprom output and can panic systems
+with panic_on_warn=3D1.  Using seq_write(f, pval, n) instead avoids the
+precision limit while still bounding reads to n bytes.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210093745.2895=
+044-1-lijiahao1@kylinos.cn?part=3D1
