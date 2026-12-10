@@ -1,58 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796893813;
-	b=MFzVYbx//SnhRNsEPDDUsm6hYwkkr+v9YXie6vL8dxqLZoaAkW7ERO6Hihs6CYyDpbtE
-	 GT7jqaVKua6Wf+EAP+qjqvTiHMwcQ2T5GWTixzSAhK/Vjza3ebKbBBrRV9w+78nHsrSoZ
-	 1KPENDOaqWvr+4if+W3Pmh6ttx7aeIGA9btT9dW/60ZmlN6T/XFqDjA1b+G0VSIfwvgIs
-	 exxK4xhH/mDP+nRRXgLlxBqClwUNEOlaSOu4lf6+/etEkSturOKWslUglhrwgrQGDUTDM
-	 ZQ2icOXXGu911d1dOoB2cgCe4DQ0wJ7O4BU2JrmnRm/t8iDEum8rACTbepcRbPkMO5g==
+	t=1796895528;
+	b=u7QLz9UioEdnc3orncB5Hh4cJjmPp8ZWUiEXP6fpJGBPzQyeOHCSwfLCYu4+z72PFVp0
+	 KhYTABfJihgjAFgJJaD34uMz3U/Qo8/weKRgKmuOeAFzUcINd2s/NRBZ8PJVovD9u9rYa
+	 05t4a1aS1W+DJtVvqJt9dzevCuKzbjAUxjKpJZ0fmXOZkytcB+LjSsfb/shV/v6BO1Jvb
+	 RTVfz6mey7a4ICNwOJjGpTET5CAB/tDURzWGRP4CEBFq//Ulsdg/BJlBQAQ0L1bhJafSE
+	 9YILSfwK1kb159r7/NUTM70XTHAsuTNkol59eiTJJFnvL+G2v7+jiocOmWEmI9Y/g8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796893813;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796895528;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=GzFThjrrqN36iB1kdRMrKIi2Xw5u+6XRt2DurhMkaBU=;
-	b=qGJNhUN0lgWdWShjPJHAn7i+9FfeYohnNsRkDHBtc0AbnpLsfBxHiCn0k9CY2TVuXUyz
-	 nCPGYfjZdnVH153J+b1cQwEaE7gD7KkouvqWcbYkMrgThD7mE+0yNi+vgGRAXgLpEY4YT
-	 GLg8TYvdo77/qfv2gjEJQkbQvIbuzCAivZu0m5035yocwt2NEts5pR13Yk7DpwOmaeidL
-	 U57g5/lrO5o2yU5eGcIaf3lsuOhS8Jo+r1KQjlEnIHO0OoopIg8xkGo6B2kw9DxAoAGUg
-	 mjdAo/p9uhIQS3AlxFPe/LswlfJGzpVorWD8ZrS2jffNKYTxXvMeRRTaDsnobvci4hg==
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:Sender:X-CM-SenderInfo;
+	bh=dX7m1VlvkdG4x2goPRFqYSXgdC1T3iOkL+MlOauvao0=;
+	b=xDCFGni7ciaH+gY8SULUAb1WbgQb0tTwCnNFU37tkJJ/sh8JX5iKQnbSHLSLvwTBhZbZ
+	 llhR25IWJI8aey1iHNwejVJLe4cCSOocUW+mrAlZt43fFO5Nmuwf/b1Lcf5y7db4SyzGJ
+	 jDHIwEnc5oeuXfLk9DUMWp6yM1PTgX17ZK3oscViLjvununwfiC6Jl3p9KyRvvg3Pet8U
+	 CACEM6GIudoJg8huMnWAZOly8YggpQTpGrGTXP1wKjAZfXiOcrSdYTYbWKFbj0YYhazEj
+	 FMzJHw50u0BTgoGs9vC8QX0xunw8vbUnIValutyLx8n9dnQFqYJOHIgpq5x5QydePoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
+	dmarc=none header.from=kylinos.cn;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="S/6Bh4Gt";
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=F+qRUhhe;
+	arc=none smtp.remote-ip=220.197.31.5
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2C09606A31A;
-	Thu, 10 Dec 2026 09:10:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2C09606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADC95606A31A;
+	Thu, 10 Dec 2026 09:38:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADC95606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=S/6Bh4Gt
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=F+qRUhhe
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Gz
-	FThjrrqN36iB1kdRMrKIi2Xw5u+6XRt2DurhMkaBU=; b=S/6Bh4GtcqXG4OHZG2
-	l1dWLUl/M/qVQBU7JWySgEb2uEEzdvdlmk9S+1vUL9AIkx/oXRkuBaIltY0ctxzc
-	HXK0FgJ5rHIojpHQ7pVpzenScEVQPnZDnsviobyHBBEnfA6DZ9tjpMOnL7DM1OTa
-	q0ymeeDTzmxFn7tktQSN2oKko=
-Received: from ubuntu.. (unknown [])
-	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wDnb6pRbBprYJ7mNw--.13240S4;
-	Thu, 10 Dec 2026 17:09:45 +0800 (CST)
-From: Ma Ke <make_ruc2021@163.com>
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=dX
+	7m1VlvkdG4x2goPRFqYSXgdC1T3iOkL+MlOauvao0=; b=F+qRUhheknAPcacGTT
+	OWjehNJPerQ6uItsW2PeVzIwZwbQaUTEoLD6SvstqA/UKvL0i84r1phrfwzhIlyi
+	+FT4BA0zA65Gg+/djNpEuM/YR04eQCrTVkQ0Dw1ZdWJgrG0lDJcJRxUiy0bnyCDT
+	xSs4hwBnZos0AxncBTOgCNvJ4=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-1 (Coremail) with SMTP id _____wDX_7wDcxpr85LuNA--.33186S2;
+	Thu, 10 Dec 2026 17:38:12 +0800 (CST)
+From: Jiahao Li <lijiahao1@kylinos.cn>
 To: davem@davemloft.net,
 	andreas@gaisler.com,
-	make_ruc2021@163.com
+	viro@zeniv.linux.org.uk,
+	brauner@kernel.org,
+	jack@suse.cz,
+	linux-fsdevel@vger.kernel.org
 Cc: sparclinux@vger.kernel.org,
-	akpm@linux-foundation.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2] sparc64: Fix leaked platform_device references in schizo error handlers
-Date: Thu, 10 Dec 2026 17:09:36 +0800
-Message-ID: <20261210090936.2015332-1-make_ruc2021@163.com>
-X-Mailer: git-send-email 2.43.0
+	linux-kernel@vger.kernel.org,
+	Jiahao Li <lijiahao1@kylinos.cn>
+Subject: [PATCH v1] openpromfs: fix out-of-bounds read in property_show
+Date: Thu, 10 Dec 2026 17:37:45 +0800
+Message-Id: <20261210093745.2895044-1-lijiahao1@kylinos.cn>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: sparclinux@vger.kernel.org
 List-Id: <sparclinux.vger.kernel.org>
 List-Post: <mailto:sparclinux@vger.kernel.org>
@@ -63,69 +66,50 @@ List-Owner: <mailto:sparclinux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDnb6pRbBprYJ7mNw--.13240S4
-X-Coremail-Antispam: 1Uf129KBjvJXoW7tFW5Kw48Xw1xtr1rGFy7GFg_yoW8KFy3pF
-	yDWas8JrW8WFWj9a1DZFy0vF1qkanF939Y9ryrKa4xKw1YqryrtrWDGw1jkrn5JFWvy3WY
-	vr1vqr4FvaykAw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pE8nYUUUUUU=
-X-CM-SenderInfo: 5pdnvshuxfjiisr6il2tof0z/xtbC9RmSnWsabFkJgQAA3v
+X-CM-TRANSID:_____wDX_7wDcxpr85LuNA--.33186S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxJrykJrW5Wr1fuF4rXFW7twb_yoW8XF18pF
+	Z3KFyjgr4DCF1ktF4kZF1v93sYka92yF4DCF1kJw1UXa13Wryjqr17tryjv3WI9FW8KrWY
+	vw4Y9FyxCw47CaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j86pPUUUUU=
+Sender: lijiahao202609@163.com
+X-CM-SenderInfo: 5olmxthkdrjiiswqmqqrwthudrp/xtbC6QQ-HGsacwQ6HgAA3s
 
-schizo_register_error_handlers(), tomatillo_register_error_handlers()
-look the PBM's platform device up with of_find_device_by_node(), which
-returns it with a reference held, and never drop that reference:
+is_string() only checks that each byte within prop->length is printable
+ASCII or an internal NUL; it does not require the buffer to be
+NUL-terminated.  When a device tree property value is not
+NUL-terminated, strlen(pval) and the following "%s" in seq_printf()
+scan past the end of prop->value, leaking kernel heap data to
+userspace via read() on /proc/openprom/<node>/<property> (or oopsing
+if the walk crosses into an unmapped page).
 
-  op = of_find_device_by_node(pbm->op->dev.of_node);
+Fix it by bounding the string walk: use strnlen(pval, len) instead of
+strlen(), and replace "%s" with "%.*s" plus the resulting length so
+that neither operation can read beyond prop->length.  NUL-terminated
+properties are printed exactly as before; a non-terminated buffer is
+printed up to its last byte and the loop then terminates.
 
-The device is already known.  schizo_pbm_init() stores it in pbm->op
-before it calls schizo_scan_bus(), and schizo_scan_bus() is what
-dispatches to these two functions, so pbm->op is the very device the
-lookup returns.
-
-Use pbm->op directly. That removes the unreleased reference and with
-it the need to drop one, and the handlers no longer depend on a lookup
-that can return NULL.
-
-Found by code review.
-
-Fixes: 2b1e59787198 ("[SPARC64]: of_device layer IRQ resolution")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ma Ke <make_ruc2021@163.com>
+Fixes: 3d824a46b721 ("[OPENPROMFS]: Rewrite using in-kernel device tree and seq_file.")
+Signed-off-by: Jiahao Li <lijiahao1@kylinos.cn>
 ---
-Changes in v2:
-- Cover tomatillo_register_error_handlers() as well. It has the same
-  leak, and schizo_scan_bus() calls it instead of
-  schizo_register_error_handlers() for PBM_CHIP_TYPE_TOMATILLO.
-- Use pbm->op instead of looking device up again. schizo_pbm_init() 
-  sets pbm->op before schizo_scan_bus() runs, so the lookup was 
-  redundant and its result cannot be NULL here.
-- Point Fixes: at 2b1e59787198, which introduced the lookups, rather 
-  than at 22fecbae4446, which only changed their argument.
----
- arch/sparc/kernel/pci_schizo.c | 4 ++--
+ fs/openpromfs/inode.c | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/arch/sparc/kernel/pci_schizo.c b/arch/sparc/kernel/pci_schizo.c
-index 4348ca2c4a3f..0f6e7000dc34 100644
---- a/arch/sparc/kernel/pci_schizo.c
-+++ b/arch/sparc/kernel/pci_schizo.c
-@@ -850,7 +850,7 @@ static int pbm_routes_this_ino(struct pci_pbm_info *pbm, u32 ino)
-  */
- static void tomatillo_register_error_handlers(struct pci_pbm_info *pbm)
- {
--	struct platform_device *op = of_find_device_by_node(pbm->op->dev.of_node);
-+	struct platform_device *op = pbm->op;
- 	u64 tmp, err_mask, err_no_mask;
- 	int err;
+diff --git a/fs/openpromfs/inode.c b/fs/openpromfs/inode.c
+index fb8d84bdedfb..bb8b28c28425 100644
+--- a/fs/openpromfs/inode.c
++++ b/fs/openpromfs/inode.c
+@@ -75,9 +75,9 @@ static int property_show(struct seq_file *f, void *v)
  
-@@ -945,7 +945,7 @@ static void tomatillo_register_error_handlers(struct pci_pbm_info *pbm)
+ 	if (is_string(pval, len)) {
+ 		while (len > 0) {
+-			int n = strlen(pval);
++			int n = strnlen(pval, len);
  
- static void schizo_register_error_handlers(struct pci_pbm_info *pbm)
- {
--	struct platform_device *op = of_find_device_by_node(pbm->op->dev.of_node);
-+	struct platform_device *op = pbm->op;
- 	u64 tmp, err_mask, err_no_mask;
- 	int err;
+-			seq_printf(f, "%s", (char *) pval);
++			seq_printf(f, "%.*s", n, (char *) pval);
  
+ 			/* Skip over the NULL byte too.  */
+ 			pval += n + 1;
 -- 
-2.43.0
+2.25.1
 
