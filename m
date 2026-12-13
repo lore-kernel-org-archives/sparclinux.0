@@ -1,60 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=206.189.79.184
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797092518;
-	b=p4VqYJ4mGWFu5bNU+4XpyFjNwyiUKM9ujjXTbpzIoPGJ7J0VjRWQIPBVb7AFavN2/K6z
-	 MMcNHUck1T2wwzHrfNY9J5J2jkRHori/bHtvda2kuaOLox7A/bcIwFfMn014GUWZZ7GRy
-	 yDyIXG7q92R58tOBnDFkJSgbFHKO8Jw1FJzY5041xHJfpEvYsTj84GOlYp8PVuvJLr6H1
-	 INgtjOb3mJEltoy54FSmPPpiJFejTDZToQhlNYcOTyVC8QMquaSu9zMee0HhE8ZnOy9cr
-	 OWgPsXN2fW8mAsQDb5ewwdnGyZ2g+8ULktg1MrtE4Q81DTBPmtfpquxzCCYCsdEb3zA==
+	t=1797164496;
+	b=teyQQnnA3kBBZcNFwCDQZXF8dW4XvoX9F84VeK5T/RWE3gwy+g2VkitIDiLUKwj6kKWj
+	 +M1E17bOC6fR4XBdJnA8m3+a8LKY7rXaDHTzwfjjmyfzUvyXemgSzpX9MSdhVbomSGT4P
+	 5ybf4nnZqHoY6Ge/k3Vtl2BLVocWiaEvAIVrq2X/v1x+ZsC5R3EoagI+3RpjozB3NW8yF
+	 FkNi0zAGdXhYpJt/KE7geQRi7GkLGHwxZJcAMeEHzoZBtnYGaDIHFYG11AGV9UsraBhHY
+	 HfC/NsE3Hgc8CJWqXcI2EfNW3WlSxP5E42YjK3nIHpFnT+ZqAdPcY8ujSkckx/bUgMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797092518;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=+pL3DFJNYiiGwpjcocpHzWuVJJX17NYvZRO8HKuobGE=;
-	b=HI/s4zNYziQ70XmM7Bh/+W/XaJJk1uiYZ0Yr5sT9DZFtBfJ7OWXHAbC9LMb+uct45DHC
-	 UIplo+2WCZ1RJ9/jJfsI8Lu7CcPobBayQhBaQlfTH966XSbeEwhA8Y2AmiMkqEVbmDJ5Q
-	 2z9bW09vUP3Vkdqmq7hEtKEJBmXcENiAQ0EbJb6wszgdCyODSsL8I/TiMPkqHwf+jnSyR
-	 GrdiaNZztUgIw9RZzChGq9aOp47eaBTANbdPQesrQsWLfMrVqdtQqdUt9u0sxmqLRnQx7
-	 xPPQN99RJ/JYn3UNpM6DS7gqEOoOP9G/LZsjt5GlZxmEhMKcw7DZOUwResKk9i39z8g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797164496;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=yCFXGEuhsI+I+FEr/fE3vtFXwLZ7N/WA+h6TbxkOgOw=;
+	b=JfKkZBviwhmfTwIBypOE1bYkdD8CDW67qqC2YpzUeX4fTh5KWjqMCM8XvMKOcL8/wn6b
+	 OZGwZTZcnjyIVKt00nzCnuzWlvIgC78OdU58fqEUTtzJ3dTMrIFCEeKjOMRfTUAzgmuca
+	 40qh5NLGjZcfLsv2jLXCRIYbFXAXxP+p+/zzD0NIYGxuwGRYTPhDQiEfSDPr7B4LPw+wF
+	 3BljWY4aXGHHMMBzXbZ1EF/0HTluqdWoD/0ffAgiGa3loLCPdG9YzMfwj7F0QifbliT+7
+	 YyKNHDlheVTAxeEvrhACsYWhFYCvhG9ri2CqlGRUmTut6ZTNCse7INFLq8rM4OYD7Rw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mails.tsinghua.edu.cn;
-	spf=pass smtp.mailfrom=mails.tsinghua.edu.cn;
-	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=PaHPSbh8;
-	arc=none smtp.remote-ip=206.189.79.184
-Received: from zg8tmja2lje4os43os4xodqa.icoremail.net (zg8tmja2lje4os43os4xodqa.icoremail.net [206.189.79.184])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 237FD606A31A;
-	Sat, 12 Dec 2026 16:21:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 237FD606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mails.tsinghua.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mails.tsinghua.edu.cn
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k6fMoGSW;
+	arc=none smtp.remote-ip=209.85.208.42
+Received: from mail-ed1-f42.google.com (mail-ed1-f42.google.com [209.85.208.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD034606A699
+	for <sparclinux@vger.kernel.org>; Sun, 13 Dec 2026 12:21:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD034606A699
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=PaHPSbh8
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k6fMoGSW
+Received: by mail-ed1-f42.google.com with SMTP id 4fb4d7f45d1cf-6c3755fe72aso1007065a12.2
+        for <sparclinux@vger.kernel.org>; Sun, 13 Dec 2026 04:21:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
-	Date:Message-ID:MIME-Version:Content-Transfer-Encoding; bh=+pL3D
-	FJNYiiGwpjcocpHzWuVJJX17NYvZRO8HKuobGE=; b=PaHPSbh85JbnRxsVfzMDL
-	76VVUfXxG+K5SkQWbIi/auaO1Dvhw/bt/MSaDQ4jidMY7lp2Z4s33U5/AXgxHyoD
-	7m0fwRjOjQpts1j9EE1ll2kAl4q/1HCo44DLy4kIMvcKbCuisbOKIa+Wnw1wtcuS
-	5fgbqgI633AUCeww2DQUhM=
-Received: from jbt.. (unknown [59.66.219.171])
-	by web1 (Coremail) with SMTP id yAQGZQAnnj6KdB1rz+tuAw--.5675S2;
-	Sun, 13 Dec 2026 00:21:35 +0800 (CST)
-From: Baiting Jiang <jbt24@mails.tsinghua.edu.cn>
-To: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org,
-	Andreas Larsson <andreas@gaisler.com>,
+        d=gmail.com; s=20260707; t=1797164494; x=1797769294; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=yCFXGEuhsI+I+FEr/fE3vtFXwLZ7N/WA+h6TbxkOgOw=;
+        b=k6fMoGSW01UcLhOUXNvVC9fxtTAUZhhyvJWvHkKbE8dg2D9tMr9JMpIs+he8xpZpIv
+         gcyhZa5hzhGLmmnVnGWctmScKty6ECIx9M3Qb4W/TtslWdYrc6PTlNcLSuNIBt+rbn4/
+         PAefM1rrgSC6UKippDatgvZ+d0UuP8Mw0Xncnjtfn2l+uXxD8lQZEpp+pf8R6lOLCfpC
+         bU6Ce4BL1WOHd7DPbwwd0IYrFULCWunyf2TMVbj3ONMlw93Cku4mqn2ATnWIFjDpDQKO
+         qw/L8IejLBu2L7iylWUBxyqz32za2DgGzG5WyyyWEuHIUQDMIGrECjCK4Q25r45PCyX+
+         qoYA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797164494; x=1797769294;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=yCFXGEuhsI+I+FEr/fE3vtFXwLZ7N/WA+h6TbxkOgOw=;
+        b=mkeJd71NnY+Z4O9E/5EV0WKY0t6EXnK1uwjaIPT5PGaNvSiOztANjQKvvBAFHDiB2r
+         e5JPkCj7MCFHQJ2lsNRAWLNfdxOIwhRBVdHW1owTGm9i11F2pmY4omm/PyWnlQpfthMe
+         4TdCYPeFLYUAjPi2loPlptMJ8WxaMcULBfY4n2TTPgI1HV19/8CqK0+NjbUSRLf40VvR
+         32/Ry1WeY8LWVke9RRV8xT5wVVnGZxylOeU2IdZYfl0+uLOJD/kxboyMQ7HoCzm4Q6rj
+         1uUkZ8VMaPaqB31Wbc4qgvLTh2QHEdGWnzyLono2VpqbvIaukKpj6vjDoyydqJ5Q1KFG
+         4jGw==
+X-Forwarded-Encrypted: i=1; AL+hErG4ACOAXzYVMf4GMoFBCIoZYQZ3g4tS7WyWy+g8RLUtb4pvZyN3jgWlKZmLVP+feo5PLHWk/PJBD5Zr@vger.kernel.org
+X-Gm-Message-State: AB4q+uGcd7yYG4JceDT+4B/qeFp+V6X+GxbIMTE6410rV72/GvObfwee
+	6IiG6dc5KIEn6L/Xp/YgOW7rWY6cQk+/9EWURXkgwZH1fbiqh8on6fxR
+X-Gm-Gg: AZFdTZcU6RR+Q7hKLYFsCKvNmmSkeRKTLTPOyrNPoyXFdMXON907GsU3BMb4BhMbVm4
+	YEXEJIVqcPzcj7KcI4fPxN7kyFxixavEUenOEh1wh2Fz0J/o0GkNdAg1CHM1zrL6RzzsEs8Ejx8
+	zkqvFPt0n4hZ4e0sYnCzkJ2T9WKXXc4tAFEjlcyUZJ9d1MVnHe8jTH6hn+AYBXF08XpLq+PVrmh
+	j8+oGuHe3A4tKZ9KHN7Cym6yNMfz3eUxRjVNHCCb5V4svOCyxrogA5ln8Wd1mvqmctUuDXWdusD
+	KS3aAbeyZed9jKAf+cr9kpYWyfXlzCbqtP7q+927W/tgghz4Djn7Wndr9+ZvxmkKctAT5v7h2Qa
+	C5wv4VTAHJjsltv+vFvKAb2qq6mri4Zeqb84c+2095LScejda/Fulw7yWiY+6wQ1feLIGUPmiiC
+	0CIQSFwyPwLpB2g0pr+8aAGfwFmQyqWgJskzjCk/asvDtEcpQA9ANGsSJbqTmLPGnqpHp9l1KgO
+	rAErmbf+UvM55uV0i9PzICtjbCn9HGR4GrwE43U10dxqcL0D7nZS7DQkCkH+EHKbkWv9Oetp5Uv
+	BPCNSF+7r2I7lwAeOb97NDYuKwdH32veBHR+qJpGfLZ2YCYi3J8+QeLkiO87lhsBrWdndFXrQ8b
+	oDFMztLz1sJkh59iqlg==
+X-Received: by 2002:a05:6402:274c:b0:6bc:ab23:9866 with SMTP id 4fb4d7f45d1cf-6c3c75110e9mr1756670a12.41.1797164494039;
+        Sun, 13 Dec 2026 04:21:34 -0800 (PST)
+Received: from buildhost.darklands.se ([2001:9b1:ff:d701:51eb:176f:63d9:53f8])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c40db0f6d5sm958279a12.24.2026.12.13.04.21.33
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 04:21:33 -0800 (PST)
+From: Magnus Lindholm <linmag7@gmail.com>
+To: davem@davemloft.net,
+	andreas@gaisler.com
+Cc: sam@ravnborg.org,
 	sparclinux@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Baiting Jiang <jbt24@mails.tsinghua.edu.cn>
-Subject: [PATCH net] net: sunqe: fix TX_BUFFS_AVAIL() wraparound causing DMA buffer overwrite
-Date: Sun, 13 Dec 2026 00:21:29 +0800
-Message-ID: <20261212162129.788304-1-jbt24@mails.tsinghua.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	linmag7@gmail.com
+Subject: [PATCH] sparc32: pass the trap registers to sun4m_nmi()
+Date: Sun, 13 Dec 2026 13:21:23 +0100
+Message-ID: <20261213122129.2744904-1-linmag7@gmail.com>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: sparclinux@vger.kernel.org
 List-Id: <sparclinux.vger.kernel.org>
 List-Post: <mailto:sparclinux@vger.kernel.org>
@@ -65,86 +99,36 @@ List-Owner: <mailto:sparclinux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:yAQGZQAnnj6KdB1rz+tuAw--.5675S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxWr17uF1kuw13Kw4rAFy8uFg_yoW5Aw13pa
-	yYqayFvws3XrWUKan7Jw48CFy3Zan7t3yUWF48t34Fvr1fJr1UuF17KrW3KFnrAr48Wa4Y
-	9r4jv398C3WDA37anT9S1TB71UUUUUJqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUPK14x267AKxVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
-	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
-	1l84ACjcxK6xIIjxv20xvE14v26ryj6F1UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26F4j
-	6r4UJwA2z4x0Y4vEx4A2jsIE14v26F4j6r4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gr
-	0_Gr1UM2kKe7AKxVWUXVWUAwAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY
-	62kv0487Mc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUGVWUXwAv7V
-	C2z280aVAFwI0_Jr0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JM4x0
-	x7Aq67IIx4CEVc8vx2IErcIFxwACI402YVCY1x02628vn2kIc2xKxwCY1x0262kKe7AKxV
-	WUtVW8ZwCY02Avz4vE14v_JwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8
-	JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1V
-	AFwI0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xII
-	jxv20xvEc7CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4
-	A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU
-	0xZFpf9x0JUeyIUUUUUU=
-X-CM-SenderInfo: hmewjko6pdxz3vow2x5qjk3toohg3hdfq/1tbiAQATDGsceZqxFgACsv
 
-In sunqe, the hardware TX descriptor ring has TX_RING_MAXSIZE (256)
-entries indexed modulo 256 via NEXT_TX(), while only TX_RING_SIZE (16)
-TX packet buffers (tx_buf[]) are allocated and indexed via
-entry & (TX_RING_SIZE - 1). In TX_BUFFS_AVAIL(), the wrapped branch
-(tx_old > tx_new) computes tx_old - tx_new - 1, which assumes
-TX_RING_MAXSIZE == TX_RING_SIZE and overestimates free buffers by 240.
-
-Once tx_new wraps past 255 with tx_old > tx_new (e.g., tx_old = 250,
-tx_new = 9 with 15 descriptors in flight), TX_BUFFS_AVAIL() returns
-240 instead of 0. qe_start_xmit() fails to stop the queue and unmask
-TX interrupts; subsequent packets alias entry & 15 and
-skb_copy_from_linear_data() races with QEC DMA on live tx_buf[] slots
-(TXD_OWN set), silently corrupting in-flight frames and potentially
-leaking later packet payload onto the wire under an earlier frame's
-destination (e.g., entry 10 overwrites tx_buf[10] while qe_txd[250]
-is still in flight). The queue is not stopped until 255 descriptors
-are in flight; reclaiming even one descriptor then causes
-qec_interrupt() to wake the still-full queue and qe_tx_timeout() to
-skip the qe_init() reset on a TX hang.
-
-Fix the wrapped branch to subtract TX_RING_MAXSIZE and add
-(TX_RING_SIZE - 1), keeping signed arithmetic and preserving
-in_flight < TX_RING_SIZE across wraparound.
-
-Found by a formal verification tool under development and confirmed by
-code inspection. Validated against unmodified sunqe.c/sunqe.h via an
-out-of-tree ARCH=um KUnit test with minimal SBus register shims
-reproducing the wraparound overwrite, premature queue wakeup, and
-skipped timeout reset. Built sunqe.o with W=1 for ARCH=sparc and
-ARCH=sparc64 (CONFIG_SUNQE=m) using GCC 13.3 without warnings; no
-physical SPARC SBus hardware is available for runtime testing.
+The trap entry calls sun4m_nmi() with a stale %o0 on UP and the CPU
+number times four on SMP. Pass the saved pt_regs in the call's delay
+slot so show_regs() can report the original asynchronous memory error.
 
 Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Cc: stable@vger.kernel.org
-Signed-off-by: Baiting Jiang <jbt24@mails.tsinghua.edu.cn>
+Signed-off-by: Magnus Lindholm <linmag7@gmail.com>
 ---
-Checked sibling drivers in drivers/net/ethernet/sun/ (sunbmac, sunhme,
-sungem, cassini): all wrap TX descriptor indices modulo their TX
-buffer/skb ring size, so none have this mismatch.
+Build-tested on sun4m UP and SMP and on LEON SMP. On sun4m, the
+disassembly shows the trap-frame address being passed in the delay
+slot on both UP and SMP. I have not triggered a sun4m memory-error NMI.
 
-AI tools assisted in writing the local KUnit reproducer and
-polishing the English commit message; I verified the bug, the
-fix, and all test builds myself.
-
- drivers/net/ethernet/sun/sunqe.h | 2 +-
+ arch/sparc/kernel/entry.S | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/net/ethernet/sun/sunqe.h b/drivers/net/ethernet/sun/sunqe.h
-index 300631e8ac..6e7e9dc5aa 100644
---- a/drivers/net/ethernet/sun/sunqe.h
-+++ b/drivers/net/ethernet/sun/sunqe.h
-@@ -299,7 +299,7 @@ struct qe_txd {
- #define TX_BUFFS_AVAIL(qp)                                    \
-         (((qp)->tx_old <= (qp)->tx_new) ?                     \
- 	  (qp)->tx_old + (TX_RING_SIZE - 1) - (qp)->tx_new :  \
--			    (qp)->tx_old - (qp)->tx_new - 1)
-+	  (qp)->tx_old + (TX_RING_SIZE - 1) - TX_RING_MAXSIZE - (qp)->tx_new)
- 
- struct qe_init_block {
- 	struct qe_rxd qe_rxd[RX_RING_MAXSIZE];
+diff --git a/arch/sparc/kernel/entry.S b/arch/sparc/kernel/entry.S
+index a0c444ea1107..5844e1093ce6 100644
+--- a/arch/sparc/kernel/entry.S
++++ b/arch/sparc/kernel/entry.S
+@@ -749,7 +749,7 @@ sun4m_nmi_error:
+ 	wr	%l4, PSR_ET, %psr
+ 	WRITE_PAUSE
+ 	call	sun4m_nmi
+-	 nop
++	 add	%sp, STACKFRAME_SZ, %o0
+ 	st	%l4, [%l5 + 0x08]	! sun4m_irq_global->mask_clear=0x80000000
+ 	WRITE_PAUSE
+ 	ld	[%l5 + 0x00], %g0	! sun4m_irq_global->pending
+
+base-commit: c95443b98771a74c6689f5e7bbc56794fe95f550
 -- 
 2.43.0
 
