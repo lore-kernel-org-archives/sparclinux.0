@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797456677;
-	b=XCAcTPK95nw4GfHQWE/eMk010OXPRy50m2rrn6DEwhfEevzJwganWhBOjPiQObbNlV62
-	 poc+fAfhSjfixZem3UIKuRydXqJrsmqYyg2YnSLwekicchRQKxMzTWVYa2cObcZvBMWHN
-	 1CdoCZVuzoR2lybRHpgcCTv/oz9geqf8m7m3na8nG5QF0Ry6SZ5b42+eTA+LgmgQGc0VN
-	 b67yYwgtuF0dACTu4N1M+UZoVABI/WQVnSpufZEql4gkW+ctVhajsey/0iCD4zdRF3HGz
-	 7q7mHVp+Goc8mk3wFkev9jCmBDkUE71MUcGG6teF//1duahYuqHEYMq8W28iMlPCHlQ==
+	t=1797456680;
+	b=n2RBipXru8N/DmoAeNRDZ8PScsAixn2bg+BavindLqdJv38eW7Xppazt6n7xO6q+7E4L
+	 KPUsHmOPk5JauSkWCcT2xVlQmHHo3HAD7j7G/57AqMVWiqULP3qlEMEusdIMx9dgE8WGd
+	 H+tTbwiVSB9/52jcE3k06T+POA++XcIMhYFd5MY1izeH2GfD0ZfAlftalqa5EuIEY0L+4
+	 rPeGHen0hiWnTWXfnepONOCH3K3IApKBTpgI3OSaK6dE6qlJ7yF4BjwF9Eara24s6yaMu
+	 q9YqwqqXQfaan1aNt7zWfgrzar+wjcC97snBtJq5rk6qGMQSmpAU5uNsEUrvES5SQEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797456677;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797456680;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=urBSxc49Q14xykU0d1fEqyu9MKULznI6Aq2bokn2auQ=;
-	b=LGoKLEOH52c94xuzC3ibADyquLrxYKoCPWckXLmth9gNXvCtfIO8sqet1OXxK4oPeosV
-	 E3GjOzyWoxdoMTHDPlNnJ0xXnDavc+j611yz2Lnh9Ni9XvCWJ4Y8ErI6/PEVUaFWtqxbG
-	 jSFhWCXxnaqxFhLEWwClzU8cAtoVU94PHHwuNGP4skl5SKmBwV3BzbzN9OnGBhIt2TrRn
-	 Rzo3CYsloxdw0ieLITQfcrqvzUzKfpw94lPX43jwp6uPfdGTFzl/cR7kx61LZ7Q0oomO6
-	 vvRXP7mL4esCkkr9nnVR38LZEJwTirw/8IU4SvLv/mJ6wNBjTvSYhOqQEKiHkTGjlug==
+	bh=krqpnsaF3wGQZHT0aCekd+SRg0ychUa3bhdUrhrFjyE=;
+	b=WxzoXXj+5KA022358OphLd6CmfeZLMprfPo14H3kiFONRjluUaQFSn6L7yDdhrR+0guE
+	 i34E+8tfHYlgNUZcGhZdxL+4ajuzBKoFX7py2PZb06qQTt+J8HGvIKrHeGUk0gNBI4RWN
+	 TNAs6gaewo0aimPWKs5STAnuZr2gx59cewNde3fDGmx5gO/58H3ROue4jTOW8GSn8Y98M
+	 Z29Pg4A/GhnN2EuBuyczkvn7ch0y8t0K9V3GZaV8SaLrszlXIIh2pcp3tEGTKJolnh2xv
+	 7e92DbY9UhmjZ8Jy/yjnHcTsqiR3gHkVvGFIQfVIjU3XfoZYU3MMYlKTwKbyR0SI/0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aL5E9llU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pp+PDofz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68651606A32C;
-	Wed, 16 Dec 2026 21:31:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A178606A33C;
+	Wed, 16 Dec 2026 21:31:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aL5E9llU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4ACBF1F00936;
-	Wed, 16 Dec 2026 21:31:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pp+PDofz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 801151F01569;
+	Wed, 16 Dec 2026 21:31:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797456677;
-	bh=urBSxc49Q14xykU0d1fEqyu9MKULznI6Aq2bokn2auQ=;
+	s=k20260515; t=1797456680;
+	bh=krqpnsaF3wGQZHT0aCekd+SRg0ychUa3bhdUrhrFjyE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=aL5E9llU2r2u1a+xe5ubGYudQwmQdSwiQgutBPFNpC0rCCYdByhtQO/arShTy02lQ
-	 nEAesm1wwqElo/ygNr6oYd6YXqWrRnwB7PfljjznAZOEGRaJ1izHBPaqGiFejmODEP
-	 UCklTBr/yvX4g4sZDpObapmjqqsrfUSWJo0jlrLgpyOso41YM153x7eMx2KCcC9E2x
-	 SVMxlggn5Lmxtfy29srpO+ghL1zz4AWyZH5JempwzNQER+jgaj58LYB3vvod2LnZRS
-	 Iz4UqR5p4712Q3LBsO0S1M35d1O/NMjACY6cLrCTvTQ8Kr2NXKzMh1Mwd3PU0zgbdm
-	 n4dxJSraYnXcg==
+	b=Pp+PDofzpbSi9k3ida6K3BR3AqQYxR7/WZDe2nU5mouFFwNIQBnG1CSCSPonAWNYX
+	 d2VNTkLvNG0DIZ5NsJcCIBL+PO34NreLxj+/hyUz8DISOIjqOLQMPWWf8U6lfkf3zo
+	 8u8eTcd7r9BvIdp+uQLsoL5mL59P3sFiQOXpm+IB4S0sLiAwgJzaQqufo0jGlrIj1Y
+	 kbWacA68q5/PoyFGGJLrzBK/AAfW/P+V/wxywJWHsN6fcIa328cNnlFLfrEJjCHF3c
+	 69H18tMKnlHJXcZI4BF6/Of697jau2m15HNvmnY2PjzrdkF4Z6q1eVwsjMbj/eG16p
+	 FOgokSP+ZoxwQ==
 From: Helge Deller <deller@kernel.org>
 To: sparclinux@vger.kernel.org,
 	Geert Uytterhoeven <geert@linux-m68k.org>,
@@ -52,9 +52,9 @@ To: sparclinux@vger.kernel.org,
 	TAKANO Mitsuhiro <takano32@gmail.com>,
 	linux-mips@vger.kernel.org
 Cc: deller@gmx.de
-Subject: [PATCH v2 4/6] sparc: Use generic uapi/asm/msgbuf.h header file
-Date: Wed, 16 Dec 2026 22:30:57 +0100
-Message-ID: <20261216213059.23508-5-deller@kernel.org>
+Subject: [PATCH v2 5/6] powerpc: Use generic uapi/asm/msgbuf.h header file
+Date: Wed, 16 Dec 2026 22:30:58 +0100
+Message-ID: <20261216213059.23508-6-deller@kernel.org>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261216213059.23508-1-deller@kernel.org>
 References: <20261216213059.23508-1-deller@kernel.org>
@@ -74,55 +74,54 @@ From: Helge Deller <deller@gmx.de>
 Switch to the generic header which now supports big-endian targets too.
 
 Signed-off-by: Helge Deller <deller@gmx.de>
-Cc: sparclinux@vger.kernel.org
+Cc: linuxppc-dev@lists.ozlabs.org
 ---
- arch/sparc/include/uapi/asm/msgbuf.h | 37 ----------------------------
- 1 file changed, 37 deletions(-)
- delete mode 100644 arch/sparc/include/uapi/asm/msgbuf.h
+ arch/powerpc/include/uapi/asm/msgbuf.h | 36 --------------------------
+ 1 file changed, 36 deletions(-)
+ delete mode 100644 arch/powerpc/include/uapi/asm/msgbuf.h
 
-diff --git a/arch/sparc/include/uapi/asm/msgbuf.h b/arch/sparc/include/uapi/asm/msgbuf.h
+diff --git a/arch/powerpc/include/uapi/asm/msgbuf.h b/arch/powerpc/include/uapi/asm/msgbuf.h
 deleted file mode 100644
-index 0954552da188..000000000000
---- a/arch/sparc/include/uapi/asm/msgbuf.h
+index 7919b2ba41b5..000000000000
+--- a/arch/powerpc/include/uapi/asm/msgbuf.h
 +++ /dev/null
-@@ -1,37 +0,0 @@
+@@ -1,36 +0,0 @@
 -/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
--#ifndef _SPARC_MSGBUF_H
--#define _SPARC_MSGBUF_H
+-#ifndef _ASM_POWERPC_MSGBUF_H
+-#define _ASM_POWERPC_MSGBUF_H
 -
 -#include <asm/ipcbuf.h>
 -
 -/*
-- * The msqid64_ds structure for sparc64 architecture.
+- * The msqid64_ds structure for the PowerPC architecture.
 - * Note extra padding because this structure is passed back and forth
 - * between kernel and user space.
-- *
-- * Pad space is left for:
-- * - 2 miscellaneous 32-bit values
 - */
+-
 -struct msqid64_ds {
 -	struct ipc64_perm msg_perm;
--#if defined(__sparc__) && defined(__arch64__)
--	long msg_stime;			/* last msgsnd time */
--	long msg_rtime;			/* last msgrcv time */
--	long msg_ctime;			/* last change time */
+-#ifdef __powerpc64__
+-	long		 msg_stime;	/* last msgsnd time */
+-	long		 msg_rtime;	/* last msgrcv time */
+-	long		 msg_ctime;	/* last change time */
 -#else
--	unsigned long msg_stime_high;
--	unsigned long msg_stime;	/* last msgsnd time */
--	unsigned long msg_rtime_high;
--	unsigned long msg_rtime;	/* last msgrcv time */
--	unsigned long msg_ctime_high;
--	unsigned long msg_ctime;	/* last change time */
+-	unsigned long  msg_stime_high;
+-	unsigned long  msg_stime;	/* last msgsnd time */
+-	unsigned long  msg_rtime_high;
+-	unsigned long  msg_rtime;	/* last msgrcv time */
+-	unsigned long  msg_ctime_high;
+-	unsigned long  msg_ctime;	/* last change time */
 -#endif
 -	unsigned long  msg_cbytes;	/* current number of bytes on queue */
 -	unsigned long  msg_qnum;	/* number of messages in queue */
 -	unsigned long  msg_qbytes;	/* max number of bytes on queue */
 -	__kernel_pid_t msg_lspid;	/* pid of last msgsnd */
 -	__kernel_pid_t msg_lrpid;	/* last receive pid */
--	unsigned long  __unused1;
--	unsigned long  __unused2;
+-	unsigned long  __unused4;
+-	unsigned long  __unused5;
 -};
--#endif /* _SPARC_MSGBUF_H */
+-
+-#endif	/* _ASM_POWERPC_MSGBUF_H */
 -- 
 2.54.0
 
