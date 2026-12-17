@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797540009;
-	b=FKzuk68cX00ewuIUrqQblUWVQ+tr/ekkcd2krqemVYizwGpf2EIituxnu1reOjPuZ6k6
-	 AqY6bf3rdP3rOEi59y1Wo5PGLZ/pm1kWMYZxmtAxtyN1YapQYNJKmsKiA14wXc9uw/nI2
-	 TGQDyumC9s6WidUp92aSfVHnaZMvJnkyBbG9RyIqAh/hiTP10AvbQD8MGvsO2BrhkItwo
-	 Isnz13QGaGyrvOVs88wSfTXcS/otVOyq5+rQs1ud5YB7oxjqy4xoGWTLmccfGc3FRGFQ4
-	 OsYaN+zsw/SxfummN9yqGB8bQtmzRuMwXDAN3w6FwIVvYVgrKjyi779v+q69Y+om/Fw==
+	t=1797540012;
+	b=NjIRF4bE3m/S7iKYMJPLS1p+uGR/hWFajIFfruhT7b0UoBXacedaE6tOmeA/8QTLVeGh
+	 r5CaV+jSDxyJVZUONcHXOW4dy/HRqRoZ1SKPZkZyYWVq7E6N7wg1eLvZJ4caOLsTvMBZW
+	 6d1HiMGP3CTSxqVwv0wXtNyPajPXxJ5Ktc3WQUC4ct+DEnEY5UgIfTN91vGfBjNNeWMwh
+	 V1SLDC4rsZgiNlAhdBow6YkKNX2ArWRXwA9PPGW2rsoQAJekFHAc83fNEdaXQ/5F/3SV2
+	 r9oRSydyWBK9rCPrcOVag6Vo+2T7QGrxZCHpRHkKXiFu3VHxw4jWvyNBItM4nIxyHcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797540009;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797540012;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=+WU5qxzaFapFC+iko0EkcTuDcTK8m7nRP7RVmNVzBSM=;
-	b=4byp+ycV2yPVEKZcqccWHhx50MWRp1Ml1TG2cckBfc03M+5urbQYGdRF8W8Jd49GL3X8
-	 duc4ytXoPFjQ9pkrlVuWqefjndd1UGZG4pVQKbjXzYYc6ycyyAJoCEdqX7FpA5wcDJiXb
-	 5NslKlpGz1CryfZczfcPl503N0hK8kWfNKD7RtaSEnEUlAGXTsW3Fin0+mqnypwrcyD4t
-	 CRVCujIqU8G/xI/QXBr3sNvMQozcEOimp+E68N8i7zo9aG11drDRTs655hMlSJWhGQzuh
-	 wvl0OpPKFpK02dl9y+3685p7Porsq/71kC9ngLrPqJnAbruaxsrUM+lvvzW+l34h/OA==
+	bh=+hu7yOxGbwgmBbxK2FO0V5a5PNqGOioy9v34cO94Wlw=;
+	b=tK2KDY1AoAgttZ+b+TffHuWU+/HBYFgT6EQdPrgHVYfRav24PoJXKNZmnDLWgeRYhE+O
+	 +BUynqAp1uUJtopJYa6zMdYCa1hdgfASm3iv2MKUnMUO0zNriAuKahJ2dcelrONiAjrWC
+	 uZJ5Cy552/tfa17bpYSu7vr4szVxrkkyqfbejxfzAyMzn7JQmA4JrHmeottVmHjeLPWux
+	 Nf4znoXyxbivFPZtv43MHZeBPQkWoN7EqT1yHqgHv3so1h9JSgCn9Jj1ZudSdnL7BVaiz
+	 LaZi5DhCrbdIa1p8xtAu3Wa1GKH6mSIuCdws89Pb0K786COZVLxam+WQP2RifUwktFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XZvRo0Av;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OGy5YWE0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE5EC606A32C;
-	Thu, 17 Dec 2026 20:40:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D46FA606A32C;
+	Thu, 17 Dec 2026 20:40:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XZvRo0Av
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09CA61F000D9;
-	Thu, 17 Dec 2026 20:40:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OGy5YWE0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1B0591F000D9;
+	Thu, 17 Dec 2026 20:40:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797540009;
-	bh=+WU5qxzaFapFC+iko0EkcTuDcTK8m7nRP7RVmNVzBSM=;
+	s=k20260515; t=1797540012;
+	bh=+hu7yOxGbwgmBbxK2FO0V5a5PNqGOioy9v34cO94Wlw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XZvRo0AvZCnwINaxJOil3FxPY0LkYcLmc4NKv1LRoeF0BjhdJhF3LGO2Fc12KhVxO
-	 3EwcIKAE8HuKcUsH5C7E4lUXj1cyoilY8/i/CTQ/gK4i0pBfjqv27RBCK6ao3ltMN0
-	 Dw85orUovgjcAqmCWzxqMWvCAnsPfr1RDRwjb7PIe53cdiMn1WLC1SOKJV8MRcQ5c+
-	 kKhiJ/TwjBPlpFgJ1c7O+UioKPqYoIidSYQjnLJE4XNGOt8ymj77/78JpLk2LsuRpq
-	 8DsBOFM34T/QWuDGcSLzpqdOhnk88wK13NCAbXGsNet4nCwiiFb/wBnXasZMY/CRS4
-	 3wASHtgr0+Zuw==
+	b=OGy5YWE0xvHtjtQHQhactWgxR+aZGB8Df2OCtD9Pu9CtqiCrhrz22Ku/mqyTJeicD
+	 ebBgvWPbFVYXKknuxaLI2kmm6n5YnNVsvEOrZSfkeN4Zc+pJTE3/evHH4fbSvDSHhF
+	 sVV6heN3Dkxpg+WJK0LMV8jPzntfoY36Qk8BzpF6RHmllcgkWhF8rTkutfxaZI/OCu
+	 SW6cl7SSy+KERGFxRw7KAWgLn+U08Upx0BGc3yd4omS+VXS7Q/2SLNzM3/08zlRZfT
+	 Z29bam0zbC9cmvOgunb4NUni+NWF03RNfMEAzwixgAvMZ0WXE8h+9qvBG204JREszM
+	 9EL5wgkpulluA==
 From: Helge Deller <deller@kernel.org>
 To: Max Filippov <jcmvbkbc@gmail.com>,
 	linux-kernel@vger.kernel.org,
@@ -53,9 +53,9 @@ To: Max Filippov <jcmvbkbc@gmail.com>,
 	=?UTF-8?q?Thomas=20Wei=C3=9Fschuh?= <linux@weissschuh.net>,
 	Andreas Schwab <schwab@linux-m68k.org>
 Cc: Helge Deller <deller@gmx.de>
-Subject: [PATCH v4 6/7] mips: Use generic uapi/asm/msgbuf.h header file
-Date: Thu, 17 Dec 2026 21:39:45 +0100
-Message-ID: <20261217203946.4540-7-deller@kernel.org>
+Subject: [PATCH v4 7/7] x86: Use generic uapi/asm/msgbuf.h header file
+Date: Thu, 17 Dec 2026 21:39:46 +0100
+Message-ID: <20261217203946.4540-8-deller@kernel.org>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261217203946.4540-1-deller@kernel.org>
 References: <20261217203946.4540-1-deller@kernel.org>
@@ -72,89 +72,55 @@ Content-Transfer-Encoding: 8bit
 
 From: Helge Deller <deller@gmx.de>
 
-The generic header now handles the big-endian case correctly.
+The generic header can handle x86-32, x86-64 and x32 targets now.
 
 Signed-off-by: Helge Deller <deller@gmx.de>
-Cc: linux-mips@vger.kernel.org
 ---
- arch/mips/include/uapi/asm/msgbuf.h | 68 -----------------------------
- 1 file changed, 68 deletions(-)
- delete mode 100644 arch/mips/include/uapi/asm/msgbuf.h
+ arch/x86/include/uapi/asm/msgbuf.h | 35 ------------------------------
+ 1 file changed, 35 deletions(-)
+ delete mode 100644 arch/x86/include/uapi/asm/msgbuf.h
 
-diff --git a/arch/mips/include/uapi/asm/msgbuf.h b/arch/mips/include/uapi/asm/msgbuf.h
+diff --git a/arch/x86/include/uapi/asm/msgbuf.h b/arch/x86/include/uapi/asm/msgbuf.h
 deleted file mode 100644
-index d546642fc67e..000000000000
---- a/arch/mips/include/uapi/asm/msgbuf.h
+index ac83e25bbf37..000000000000
+--- a/arch/x86/include/uapi/asm/msgbuf.h
 +++ /dev/null
-@@ -1,68 +0,0 @@
+@@ -1,35 +0,0 @@
 -/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
--#ifndef _ASM_MSGBUF_H
--#define _ASM_MSGBUF_H
+-#ifndef __ASM_X64_MSGBUF_H
+-#define __ASM_X64_MSGBUF_H
+-
+-#if !defined(__x86_64__) || !defined(__ILP32__)
+-#include <asm-generic/msgbuf.h>
+-#else
 -
 -#include <asm/ipcbuf.h>
 -
 -/*
-- * The msqid64_ds structure for the MIPS architecture.
-- * Note extra padding because this structure is passed back and forth
-- * between kernel and user space.
+- * The msqid64_ds structure for x86 architecture with x32 ABI.
 - *
-- * Pad space is left for:
-- * - 2 miscellaneous unsigned long values
+- * On x86-32 and x86-64 we can just use the generic definition, but
+- * x32 uses the same binary layout as x86_64, which is different
+- * from other 32-bit architectures.
 - */
 -
--#if defined(__mips64)
 -struct msqid64_ds {
 -	struct ipc64_perm msg_perm;
--	long msg_stime;			/* last msgsnd time */
--	long msg_rtime;			/* last msgrcv time */
--	long msg_ctime;			/* last change time */
--	unsigned long  msg_cbytes;	/* current number of bytes on queue */
--	unsigned long  msg_qnum;	/* number of messages in queue */
--	unsigned long  msg_qbytes;	/* max number of bytes on queue */
+-	__kernel_long_t msg_stime;	/* last msgsnd time */
+-	__kernel_long_t msg_rtime;	/* last msgrcv time */
+-	__kernel_long_t msg_ctime;	/* last change time */
+-	__kernel_ulong_t msg_cbytes;	/* current number of bytes on queue */
+-	__kernel_ulong_t msg_qnum;	/* number of messages in queue */
+-	__kernel_ulong_t msg_qbytes;	/* max number of bytes on queue */
 -	__kernel_pid_t msg_lspid;	/* pid of last msgsnd */
 -	__kernel_pid_t msg_lrpid;	/* last receive pid */
--	unsigned long  __unused4;
--	unsigned long  __unused5;
+-	__kernel_ulong_t __unused4;
+-	__kernel_ulong_t __unused5;
 -};
--#elif defined (__MIPSEB__)
--struct msqid64_ds {
--	struct ipc64_perm msg_perm;
--	unsigned long  msg_stime_high;
--	unsigned long  msg_stime;	/* last msgsnd time */
--	unsigned long  msg_rtime_high;
--	unsigned long  msg_rtime;	/* last msgrcv time */
--	unsigned long  msg_ctime_high;
--	unsigned long  msg_ctime;	/* last change time */
--	unsigned long  msg_cbytes;	/* current number of bytes on queue */
--	unsigned long  msg_qnum;	/* number of messages in queue */
--	unsigned long  msg_qbytes;	/* max number of bytes on queue */
--	__kernel_pid_t msg_lspid;	/* pid of last msgsnd */
--	__kernel_pid_t msg_lrpid;	/* last receive pid */
--	unsigned long  __unused4;
--	unsigned long  __unused5;
--};
--#elif defined (__MIPSEL__)
--struct msqid64_ds {
--	struct ipc64_perm msg_perm;
--	unsigned long  msg_stime;	/* last msgsnd time */
--	unsigned long  msg_stime_high;
--	unsigned long  msg_rtime;	/* last msgrcv time */
--	unsigned long  msg_rtime_high;
--	unsigned long  msg_ctime;	/* last change time */
--	unsigned long  msg_ctime_high;
--	unsigned long  msg_cbytes;	/* current number of bytes on queue */
--	unsigned long  msg_qnum;	/* number of messages in queue */
--	unsigned long  msg_qbytes;	/* max number of bytes on queue */
--	__kernel_pid_t msg_lspid;	/* pid of last msgsnd */
--	__kernel_pid_t msg_lrpid;	/* last receive pid */
--	unsigned long  __unused4;
--	unsigned long  __unused5;
--};
--#else
--#warning no endianness set
+-
 -#endif
 -
--#endif /* _ASM_MSGBUF_H */
+-#endif /* __ASM_GENERIC_MSGBUF_H */
 -- 
 2.54.0
 
