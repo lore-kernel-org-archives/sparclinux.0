@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797539991;
-	b=pXkegTbOdLXUpi80/y97gglkSfp4QI6m1dYmsESdMiuEX8Zrz08xlTRecYrGMFCrQmnj
-	 i3TUZioVTQ3xtgjIxxEH9FdiQCWhQTBnlnZLCBRh47l/A2mMYl+QfYfsmwXG7Us83xO3c
-	 Ku0nDZ7ahk4fRsAlCVrn2O7yTRc1K1yaxnjU/5lkv2PcA2O4KYnHYqbbazzeegHzhtfaO
-	 XKYw9YZKM/NSUd8UlYEF/QUQNDiMMyAddakTILT+8rVy7/HoRjHYE8tAcPONGIxz0eio/
-	 MP3J8OGMMf5tRkiBERH5FJrcmwjmGQqL/uaJBaZP+FuYohtzzd5nzf0RJYNZE1Thrsw==
+	t=1797539994;
+	b=xqIeSA6fZzuXdcLtrksW3I2rS5/j/smh3u6p4YxMDsdt7pvXEKA6X/hhqNaQkXqYHjdl
+	 fMQItheADMkrvvk7aPw87ADIoqvw2jeuubuIFj9k9IQmIojDWgDlvgAoLHKwxauDLqtqM
+	 +4kRwR3pIShATUzzc4p/CDJqWpsqTS5ikaYTZUBM87aI56pj+NsO7MgoAHK1Z2EZaMPhH
+	 57pf58uBdLZJnLtP/0WhnXqmiEULEwv9nL+fPbSNjosS3LIcrqEzCBuJ6GGOMovx/ng77
+	 3HhM71dzjPgWyN1fmYndqwti4aCmKC9uzGzpevUTyigXJQCoEWDcLdg44ftuc+MTRBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797539991;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797539994;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 Content-Type:MIME-Version:Content-Transfer-Encoding;
-	bh=VFEXc8H03VVgvXBzugQuXirWW8HLvjFK4eRienzAruE=;
-	b=h+BeIeAyq5sTo6iVwcS9VNtN+oRM/05qL8WsEBA0Trftj7eNJECE3DTSfNH0e23MI1Iu
-	 Uo0PbxNA2c/gCKWDP8jYl6pfFq6HDmHO1e9tpaCFM0ZmahGYExfjvuGSjMbGKL0W5alQf
-	 YNNJEB6oCs8ErQw3/Db5MQML7lJhjAREckylAV5DOybGocaE7/2q1G6PMDJgAtLSmEyWA
-	 dHhM6dbwsRDSiAwLWrVGKSJeBAbur392M8/bo4/mGtr1S2QcZb26hYSsva5+wZarkw25T
-	 EwHGDLwKqHQbV1XcOIOJU+9VRDcehwKulnVR7LR392q/P2VJ+zHrYGSZcTNJmb50Gfg==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=H6BSnDug7GW/VbGwLRP/ry/wYwXO+aUSQyA6swP9m+E=;
+	b=PtHsx5Jh7/SB5x9atCN57NuZqvB5drXsa85PBxrMjoqq+fn6QliYRLnVZEJ2NL75N/XY
+	 KEnokhhqw/ORJZUC5PCQAWWuvMDfKwKa87XzPCDYPJ1DDThN9qyZiI6anaZ+wTOfe11R3
+	 eR6q0g803PLVReYNPJ44SWStCWKcMHZisUozyqGW0+oYhSGzSUPuy78wCN7YyG6J3H9Rl
+	 p0fXsu3/o4/kR1Yttaf8pSCcTEoG7LrOPrCuKQXPkCNw/DARZWAuOqyuZHxUmEfN5zQIk
+	 ortg63yvBYZyCkQOT7z/NqZvZkk1IcqI8+fW79DahUPEiU3ou9nM8K7ml1mHhg4Yxtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="lRtYR/SI";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c0AuR98t;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DE0A606A31D;
-	Thu, 17 Dec 2026 20:39:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9B5E606A31D;
+	Thu, 17 Dec 2026 20:39:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lRtYR/SI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 919101F000D9;
-	Thu, 17 Dec 2026 20:39:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c0AuR98t
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A59CE1F000D9;
+	Thu, 17 Dec 2026 20:39:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797539991;
-	bh=VFEXc8H03VVgvXBzugQuXirWW8HLvjFK4eRienzAruE=;
-	h=From:To:Cc:Subject:Date;
-	b=lRtYR/SIIpeey8rtSviZ38n7pK/5fVLQOEsBnq97yfdpEbcSUwyZAcUAP9VT5JkgW
-	 qDzXzxGovO9sZukGNpzRlI5S0crhshiATpGUSRB0mNXu434PNlWUz6sl/P/L52/tSq
-	 KN8M08to31JX9h/4/Dc7bNoA8mkPMifA0wMRvnVPgsEpEl1Rjrb0bfEa97z1Wz5PuY
-	 icWpTsssWIfDk7sKGGky0w2BDCTpNOaGLxrxJYX+s7GrU6Xph/dy7m3y2wVdd6O2J8
-	 kTBJ3FF2/1U5Pxi1CzxR0yTS0O3dYyF+ytYl+ML1b7hsURHO2Gu6Xr+7M9m9aDd56E
-	 JLxn8T1Nbr/3g==
+	s=k20260515; t=1797539994;
+	bh=H6BSnDug7GW/VbGwLRP/ry/wYwXO+aUSQyA6swP9m+E=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=c0AuR98tzD9dX6nfFMULL55Fz9xmFigYPwAPENfDme1o/scMShS/ejGNdqGW/9dV9
+	 rBg2mMkuv/Vf+RpetNUZUkA7hlbgRkXJy94p14ilJHjhoLeGsgBKoR2t4YLBn/aLCA
+	 Zu8xGq/IPpopcmlsQV6tfbE7lRDu0xejTWx4VEzxul537MT86e5FSnF39FCBTjr1yj
+	 B4GwzwyTmGIwhOqTpdBsgThHSdbTJV8vBaKa3A6PaP0b8SBxVi8qYetwgnz/i6PzAC
+	 2Vq1H2HwgTb50vN6bIRVAl11Wi/a7T90ncfHSs+5KjQrLGaOr8nfN1CekK1IkZQeA2
+	 21EVIQ+CYbj9A==
 From: Helge Deller <deller@kernel.org>
 To: Max Filippov <jcmvbkbc@gmail.com>,
 	linux-kernel@vger.kernel.org,
@@ -53,11 +53,12 @@ To: Max Filippov <jcmvbkbc@gmail.com>,
 	=?UTF-8?q?Thomas=20Wei=C3=9Fschuh?= <linux@weissschuh.net>,
 	Andreas Schwab <schwab@linux-m68k.org>
 Cc: Helge Deller <deller@gmx.de>
-Subject: [PATCH v4 0/7] Drop architecture-specific msgbuf.h header files
-Date: Thu, 17 Dec 2026 21:39:39 +0100
-Message-ID: <20261217203946.4540-1-deller@kernel.org>
+Subject: [PATCH v4 1/7] uapi: Fix struct msqid64_ds for big-endian architectures
+Date: Thu, 17 Dec 2026 21:39:40 +0100
+Message-ID: <20261217203946.4540-2-deller@kernel.org>
 X-Mailer: git-send-email 2.54.0
-Content-Type: text/plain; charset="utf-8"
+In-Reply-To: <20261217203946.4540-1-deller@kernel.org>
+References: <20261217203946.4540-1-deller@kernel.org>
 X-Mailing-List: sparclinux@vger.kernel.org
 List-Id: <sparclinux.vger.kernel.org>
 List-Post: <mailto:sparclinux@vger.kernel.org>
@@ -71,50 +72,114 @@ Content-Transfer-Encoding: 8bit
 
 From: Helge Deller <deller@gmx.de>
 
-The msgbuf.h header file holds the msqid64_ds struct.
-Fix the generic header to support 32-bit big endian architectures
-which then allows to drop the architecture-specifc headers.
+The comment for the msqid64_ds states that:
+"On big-endian systems, the lower half [of the 64-bit time entries] is
+in the wrong place."
 
-v4: (feedback by Thomas Weißschuh <linux@weissschuh.net>)
-- integrate all x86 variants, specifically x32 which uses
-  the same 64-bit layout as x86-64. Drop x86 header.
+This is wrong for some big-endian architectures which have an own copy of this
+struct and store the 64-bit value at the correct place in high/low layout.
 
-v3: (feedback by sashiko-bot)
-- add defined(__mips64) to handle MIPS n32 target
-- mention big-endian 32-bit targets m68k, openrisc, armeb, microblaze-be,
-  sh-be, and arc-be which use the low/high layout
+Drop this statement and add an implementation for 32-bit big-endian targets,
+so that upcoming patches can drop the architecture-specific headers and switch
+to this generic header instead.
 
-v2: (feedback by Arnd Bergmann <arnd@arndb.de>)
-- drop "defined(__BIG_ENDIAN)" as it breaks existing BE targets that use the
-  low/high layout
-- add comment that powerpc uses high/low layout for both big-endian and
-  little-endian userland
-- rephrase commit message in patch #1
+Note that this patch does not affect 64-bit architectures since they continue
+to use the 64-bit "long" entries.
 
-Helge Deller (7):
-  uapi: Fix struct msqid64_ds for big-endian architectures
-  parisc: Use generic uapi/asm/msgbuf.h header file
-  xtensa: Use generic uapi/asm/msgbuf.h header file
-  sparc: Use generic uapi/asm/msgbuf.h header file
-  powerpc: Use generic uapi/asm/msgbuf.h header file
-  mips: Use generic uapi/asm/msgbuf.h header file
-  x86: Use generic uapi/asm/msgbuf.h header file
+Signed-off-by: Helge Deller <deller@gmx.de>
+Cc: Arnd Bergmann <arnd@arndb.de>
+Cc: TAKANO Mitsuhiro <takano32@gmail.com>
+Cc: Andreas Schwab <schwab@linux-m68k.org>
+Cc: Geert Uytterhoeven <geert@linux-m68k.org>
+Cc: linux-mips@vger.kernel.org
+Cc: linuxppc-dev@lists.ozlabs.org
+Cc: linux-parisc@vger.kernel.org
+Cc: sparclinux@vger.kernel.org
+Cc: Chris Zankel <chris@zankel.net>
+Cc: Max Filippov <jcmvbkbc@gmail.com>
+---
+ include/uapi/asm-generic/msgbuf.h | 57 +++++++++++++++++++------------
+ 1 file changed, 35 insertions(+), 22 deletions(-)
 
- arch/mips/include/uapi/asm/msgbuf.h    | 68 --------------------------
- arch/parisc/include/uapi/asm/msgbuf.h  | 40 ---------------
- arch/powerpc/include/uapi/asm/msgbuf.h | 36 --------------
- arch/sparc/include/uapi/asm/msgbuf.h   | 37 --------------
- arch/x86/include/uapi/asm/msgbuf.h     | 35 -------------
- arch/xtensa/include/uapi/asm/msgbuf.h  | 50 -------------------
- include/uapi/asm-generic/msgbuf.h      | 57 ++++++++++++---------
- 7 files changed, 35 insertions(+), 288 deletions(-)
- delete mode 100644 arch/mips/include/uapi/asm/msgbuf.h
- delete mode 100644 arch/parisc/include/uapi/asm/msgbuf.h
- delete mode 100644 arch/powerpc/include/uapi/asm/msgbuf.h
- delete mode 100644 arch/sparc/include/uapi/asm/msgbuf.h
- delete mode 100644 arch/x86/include/uapi/asm/msgbuf.h
- delete mode 100644 arch/xtensa/include/uapi/asm/msgbuf.h
-
+diff --git a/include/uapi/asm-generic/msgbuf.h b/include/uapi/asm-generic/msgbuf.h
+index 6504d7b741ce..fedbce3e6737 100644
+--- a/include/uapi/asm-generic/msgbuf.h
++++ b/include/uapi/asm-generic/msgbuf.h
+@@ -11,13 +11,17 @@
+  * Note extra padding because this structure is passed back and forth
+  * between kernel and user space.
+  *
+- * msqid64_ds was originally meant to be architecture specific, but
+- * everyone just ended up making identical copies without specific
+- * optimizations, so we may just as well all use the same one.
+- *
+  * 64 bit architectures use a 64-bit long time field here, while
+  * 32 bit architectures have a pair of unsigned long values.
+- * On big-endian systems, the lower half is in the wrong place.
++ *
++ * Note that
++ * - powerpc uses the high/low layout for both big-endian and little-endian
++ *   userland
++ * - MIPS n32 defines __mips64 and uses the 64-bit long types, even though
++ *   __BITS_PER_LONG == 32
++ * - the big-endian 32-bit targets m68k, openrisc, armeb, microblaze-be,
++ *   sh-be, and arc-be use the low/high layout
++ * - x32 uses the same binary layout as 64-bit x86_64
+  *
+  * Pad space is left for:
+  * - 2 miscellaneous 32-bit values
+@@ -25,25 +29,34 @@
+ 
+ struct msqid64_ds {
+ 	struct ipc64_perm msg_perm;
+-#if __BITS_PER_LONG == 64
+-	long		 msg_stime;	/* last msgsnd time */
+-	long		 msg_rtime;	/* last msgrcv time */
+-	long		 msg_ctime;	/* last change time */
++#if (__BITS_PER_LONG == 64) || defined(__mips64) || defined(__x86_64__)
++	__kernel_long_t msg_stime;	/* last msgsnd time */
++	__kernel_long_t msg_rtime;	/* last msgrcv time */
++	__kernel_long_t msg_ctime;	/* last change time */
++#elif defined(__MIPSEB__)   || defined(__XTENSA_EB__)	|| \
++      defined(__PPC__)      || defined(__powerpc__)	|| \
++      defined(__sparc__)    || defined(__hppa__)
++	__kernel_ulong_t msg_stime_high; /* last msgsnd time */
++	__kernel_ulong_t msg_stime;
++	__kernel_ulong_t msg_rtime_high; /* last msgrcv time */
++	__kernel_ulong_t msg_rtime;
++	__kernel_ulong_t msg_ctime_high; /* last change time */
++	__kernel_ulong_t msg_ctime;
+ #else
+-	unsigned long	msg_stime;	/* last msgsnd time */
+-	unsigned long	msg_stime_high;
+-	unsigned long	msg_rtime;	/* last msgrcv time */
+-	unsigned long	msg_rtime_high;
+-	unsigned long	msg_ctime;	/* last change time */
+-	unsigned long	msg_ctime_high;
++	__kernel_ulong_t msg_stime;	/* last msgsnd time */
++	__kernel_ulong_t msg_stime_high;
++	__kernel_ulong_t msg_rtime;	/* last msgrcv time */
++	__kernel_ulong_t msg_rtime_high;
++	__kernel_ulong_t msg_ctime;	/* last change time */
++	__kernel_ulong_t msg_ctime_high;
+ #endif
+-	unsigned long	msg_cbytes;	/* current number of bytes on queue */
+-	unsigned long	msg_qnum;	/* number of messages in queue */
+-	unsigned long	 msg_qbytes;	/* max number of bytes on queue */
+-	__kernel_pid_t msg_lspid;	/* pid of last msgsnd */
+-	__kernel_pid_t msg_lrpid;	/* last receive pid */
+-	unsigned long	 __unused4;
+-	unsigned long	 __unused5;
++	__kernel_ulong_t msg_cbytes;	/* current number of bytes on queue */
++	__kernel_ulong_t msg_qnum;	/* number of messages in queue */
++	__kernel_ulong_t msg_qbytes;	/* max number of bytes on queue */
++	__kernel_pid_t	 msg_lspid;	/* pid of last msgsnd */
++	__kernel_pid_t	 msg_lrpid;	/* last receive pid */
++	__kernel_ulong_t __unused4;
++	__kernel_ulong_t __unused5;
+ };
+ 
+ #endif /* __ASM_GENERIC_MSGBUF_H */
 -- 
 2.54.0
 
