@@ -1,56 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=206.189.79.184
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797540727;
-	b=4SYvBnLOR0oNiSAeIoEJJNqEpcFDoOivFocwezHSx71dgTUeYeYhk540hXJBv1KGVuDm
-	 EF0Rv9u6r2HHmlreGPVm1lwEgoSw2XTREXk4IUzJzeH2N82duTlDkHaHggMytwi2if5X5
-	 w6QkUCJk2RoRbmlE65wvdPOWgUEVX2fqNySJIXD6etmILC7BjEiu7mfSHAPAtc0EgzJnJ
-	 mpq3ejUa8CfZ1Sra1L0rviaoEhc7uKz9cFPjeaCCR/6GnZZZ1/2q8BhD6Li9yVbW0FP9N
-	 NoUHDVYIY7LN2JpYVLVirc3HsHeMOzc2WzT7+FsXInwBDo0gTAN91Qi9vZ+EBm3eg+A==
+	t=1797584843;
+	b=rWNdurzG+f+g7auPukG6gcd2C3MGrMX+DkYvsJxa9pGue06Dyguf5Gbl/fYfmc3qri87
+	 Pv0yY9jr7E9bp2RKkH8njG1055NUFxcakx9imArCNz7gNFCyMsZLEKJs+5ziXNcTfZaRI
+	 yVR7sML21VgujMksZOQW7MMLWJO66iYm9jXMtteEKTDXfWwEY06/ZSYHvTvq0Toqlgy0l
+	 hE8KbGwUaYjFb+F8eYvHYlua+3heRRIqS8iOr494jFxM/86ruBIui172AKj6gQ3+iIsPm
+	 aVUavFHUd9Vaw89FKrA+b+qQTum7dtPXNozpASEfcJOE4clmoyLNFGXWhTkTQ9z1KhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797540727;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=Jr7qkmQkPngIP7mo3g0VxLHXPCuKFYhOt7aZ5dO01gU=;
-	b=Dw4obDvKj2HY/N5JsICbhty/BD8m46MK+f70tTVroboUhIwPjdq2REw/hkHh9zJBPUyX
-	 kYoOsfa89M18+4ugASorlFLSi9rsJLe6Z9tOOp+MNxDEvYLQjALEmjdWJ+4Cow1KJJD1s
-	 ZlpTPqWBEqMlSOkahCEfmxbqVWUtGpKqbe+xN97JznNWwgIFlh4NkklCs870RJrojdy+H
-	 m62eP228YJiJ24sxFP2QqjVDVoXjrLJscOIkzMnBVB4DGe0g/6GPLR8wtX3Tn/ibxZVn9
-	 MLgShsg3fh+0Drn71L3SMhhajigi8iG+gvjphaj/xFwt6HE9LGuw8U9EPcrktum8KqQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797584843;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=3aBTved8mxlLRfJcus4/q0/6giqpg8nc1zBAqHlo87I=;
+	b=ZboZ3Ic58TwaZXqvPfdQ/zx04XAF5z/aA5fGX6RNJCTjNXoUsD3TW4VqAqj8AK0es6I3
+	 m+a0F5k0r+d527YCytCmski5kq1ZwUUxZ0hTp4eWY8lkILmYHApzVfgJ/GVsUkEk2Yzs8
+	 PxZlgesB5tZln3k5ssmxsATBOmtx6KEda+Zk+PUeZ58WQU62W+cA+WeWxF8+XJ2xwZTTR
+	 HEAvCB9To7fU2+9lRWkMQrqI+AH9mNaYGxKGTyca8l0ZqMZMscrON4MgqujNP+33dgVz2
+	 vUfat4vXmS8dPKNJVCHFRWsHQD/wXWdU3fxc/xXsKZhR3HltIYGjQ3leZ4P3XNay0lQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AtkPWasp;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F11A1606A31D
-	for <sparclinux@vger.kernel.org>; Thu, 17 Dec 2026 20:52:06 +0000 (UTC)
+	dmarc=pass header.from=mails.tsinghua.edu.cn;
+	spf=pass smtp.mailfrom=mails.tsinghua.edu.cn;
+	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=IfW7bPEj;
+	arc=none smtp.remote-ip=206.189.79.184
+Received: from zg8tmja2lje4os43os4xodqa.icoremail.net (zg8tmja2lje4os43os4xodqa.icoremail.net [206.189.79.184])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 383F8606A32D;
+	Fri, 18 Dec 2026 09:07:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 383F8606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mails.tsinghua.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mails.tsinghua.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AtkPWasp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B776F1F000D9;
-	Thu, 17 Dec 2026 20:52:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797540726;
-	bh=Jr7qkmQkPngIP7mo3g0VxLHXPCuKFYhOt7aZ5dO01gU=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=AtkPWaspTI8B5RQOqZGITpSBPIejlYO2eESgIQP9Zz1t5bZmZIkbnn/UvuGoSMc/D
-	 wXOZYWMwuofsk1jMIvc8EDWp0hIDl/8e2iPVNoNu3lkKUMbG2u1MJoouuG681RqJRq
-	 1sAJf/eCs1KT63zlL8RaSplkj3l97Vgez7FkrQact6LCT7hetWzwA9Fn6EdWazsBbF
-	 YvrUagkIIId7oGMRkehsY1WZfcO2/gHzoUoKDWyiJ+TxI0VxTetpkkn8aL+nxShUY/
-	 jUouRQZFtsAa1lnhMnUGJ+R3u0z+2IuMhXvK5KD8Vkf2CXZKgvnXdVMQwYVcy0DHIq
-	 DkDH39RQgm8Ew==
-Message-ID: <sashiko-outbox-276204@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 1/7] uapi: Fix struct msqid64_ds for big-endian
- architectures
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Helge Deller" <deller@kernel.org>, sparclinux@vger.kernel.org
-In-Reply-To: <20261217203946.4540-2-deller@kernel.org>
-References: <20261217203946.4540-1-deller@kernel.org>
- <20261217203946.4540-2-deller@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=IfW7bPEj
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
+	Date:Message-ID:In-Reply-To:References:MIME-Version:
+	Content-Transfer-Encoding; bh=3aBTved8mxlLRfJcus4/q0/6giqpg8nc1z
+	BAqHlo87I=; b=IfW7bPEjhAx43cfXGPPj6g2xVyx9X/isalDIm3TUboe9jhbrTA
+	BZ1zH7uacDRWNqrH28/87MKjhVI2s+a7gzqNiVVJT2TXN916oqA2uJIxSWjsuKOX
+	nd+DpLhmgQW0LQrbfr69wsVZ1mRAotj2GAoV7e9M0L4wzlGRKj7pQLMiY=
+Received: from jbt.. (unknown [59.66.217.140])
+	by web2 (Coremail) with SMTP id yQQGZQA3Zmqe9yRrx5e+AQ--.59122S2;
+	Fri, 18 Dec 2026 17:06:53 +0800 (CST)
+From: Baiting Jiang <jbt24@mails.tsinghua.edu.cn>
+To: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: netdev@vger.kernel.org,
+	Andreas Larsson <andreas@gaisler.com>,
+	sparclinux@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Baiting Jiang <jbt24@mails.tsinghua.edu.cn>
+Subject: Re: [PATCH net-next v2] net: sunqe: fix TX_BUFFS_AVAIL() wraparound causing DMA buffer overwrite
+Date: Fri, 18 Dec 2026 17:06:33 +0800
+Message-ID: <20261218090633.205751-1-jbt24@mails.tsinghua.edu.cn>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261215003634.725555-1-jbt24@mails.tsinghua.edu.cn>
+References: <20261215003634.725555-1-jbt24@mails.tsinghua.edu.cn>
 X-Mailing-List: sparclinux@vger.kernel.org
 List-Id: <sparclinux.vger.kernel.org>
 List-Post: <mailto:sparclinux@vger.kernel.org>
@@ -60,90 +67,41 @@ List-Unsubscribe: <mailto:sparclinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:sparclinux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 20:52:06 +0000
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:yQQGZQA3Zmqe9yRrx5e+AQ--.59122S2
+X-Coremail-Antispam: 1UD129KBjvdXoWrtryrZF1fCr47GryfGr43trb_yoW3WrcE9r
+	Z3tr42k3ZrXw4rKw1Ikan3Zw4qq3yDAr95Gw4rtF1fKFy8Jr93Grn3uwnIyFWS93y8ua1D
+	Jw13Zrs8ZryqvjkaLaAFLSUrUUUUbb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUIcSsGvfJTRUUUbDxFF20E14v26r4j6ryUM7CY07I20VC2zVCF04k26cxKx2IYs7xG
+	6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8w
+	A2z4x0Y4vE2Ix0cI8IcVAFwI0_tr0E3s1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Gr1j
+	6F4UJwA2z4x0Y4vEx4A2jsIE14v26rxl6s0DM28EF7xvwVC2z280aVCY1x0267AKxVW0oV
+	Cq3wAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC
+	0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUGVWUXwAv7VC2z280aVAFwI0_Jr0_Gr
+	1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JM4x0x7Aq67IIx4CEVc8vx2IE
+	rcIFxwACI402YVCY1x02628vn2kIc2xKxwCY1x0262kKe7AKxVWUtVW8ZwCY02Avz4vE14
+	v_GFWl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AK
+	xVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrx
+	kI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v2
+	6r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8Jw
+	CI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjfUYPEfUUUU
+	U
+X-CM-SenderInfo: hmewjko6pdxz3vow2x5qjk3toohg3hdfq/1tbiAgEFDGskY1L63AAAsS
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] uapi: defined(__mips64) in asm-generic/msgbuf.h breaks MIPS n32
-  ABI
-- [Low] uapi: asm-generic/msgbuf.h renames parisc and sparc __unused1/2
-  fields
---
+Sorry for the noise, please ignore and drop this patch.
 
-commit f478a166be09abfb35275b0f050f84469fe2acff
-Author: Helge Deller <deller@gmx.de>
+As the netdev Sashiko review on v1 [1] pointed out, qe_set_multicast()
+also wakes the TX queue unconditionally without checking
+TX_BUFFS_AVAIL(), so live tx_buf[] slots can still be overwritten even
+with the macro fix alone. More importantly, echoing Andrew's point on
+v1 [2], there are no real-world reports for this legacy 1990s SPARC
+driver, and I should not be churning such an old driver without real
+hardware for runtime testing or an actual user hitting the issue.
 
-uapi: Fix struct msqid64_ds for big-endian architectures
+I am withdrawing this patch.
 
-This commit updates struct msqid64_ds in include/uapi/asm-generic/msgbuf.h
-to add the high/low 32-bit timestamp layout used by several big-endian
-architectures and switches the struct fields to __kernel_long_t and
-__kernel_ulong_t.
+[1] https://lore.kernel.org/r/179744013201.3136.5890978672062863039@kernel.org
+[2] https://lore.kernel.org/r/1aac3007-b399-410e-b9be-5c95685dc31a@lunn.ch
 
-> diff --git a/include/uapi/asm-generic/msgbuf.h b/include/uapi/asm-generic=
-/msgbuf.h
-> index 6504d7b741cea..fedbce3e6737a 100644
-> --- a/include/uapi/asm-generic/msgbuf.h
-> +++ b/include/uapi/asm-generic/msgbuf.h
-> @@ -11,13 +11,17 @@
-[ ... ]
-> + * - MIPS n32 defines __mips64 and uses the 64-bit long types, even thou=
-gh
-> + *   __BITS_PER_LONG =3D=3D 32
-[ ... ]
-> @@ -25,25 +29,34 @@
-> =20
->  struct msqid64_ds {
->  	struct ipc64_perm msg_perm;
-> -#if __BITS_PER_LONG =3D=3D 64
-> -	long		 msg_stime;	/* last msgsnd time */
-> -	long		 msg_rtime;	/* last msgrcv time */
-> -	long		 msg_ctime;	/* last change time */
-> +#if (__BITS_PER_LONG =3D=3D 64) || defined(__mips64) || defined(__x86_64=
-__)
-> +	__kernel_long_t msg_stime;	/* last msgsnd time */
-> +	__kernel_long_t msg_rtime;	/* last msgrcv time */
-> +	__kernel_long_t msg_ctime;	/* last change time */
+pw-bot: rejected
 
-[Severity: High]
-Does checking defined(__mips64) break the MIPS n32 ABI once MIPS switches
-to this generic header?
-
-Unlike x86 x32, arch/mips/include/uapi/asm/posix_types.h does not override
-__kernel_long_t, so MIPS n32 inherits 32-bit long from
-asm-generic/posix_types.h.  The new MIPS n32 comment is therefore
-inaccurate, and this branch produces a 76-byte struct without *_high fields.
-
-On MIPS n32, msgctl() calls compat_sys_old_msgctl(), which uses the
-88-byte struct compat_msqid64_ds with six 32-bit timestamp words.
-copy_compat_msqid_to_user() then overflows the caller's 76-byte buffer by
-12 bytes on IPC_STAT, and IPC_SET reads msg_qbytes from __unused4.
-
-Dropping || defined(__mips64) and updating the comment lets MIPS n64 use
-__BITS_PER_LONG =3D=3D 64 while MIPS n32 falls through to the paired 32-bit
-branches that match struct compat_msqid64_ds.
-
-> +#elif defined(__MIPSEB__)   || defined(__XTENSA_EB__)	|| \
-> +      defined(__PPC__)      || defined(__powerpc__)	|| \
-> +      defined(__sparc__)    || defined(__hppa__)
-[ ... ]
-> -	unsigned long	 __unused4;
-> -	unsigned long	 __unused5;
-> +	__kernel_ulong_t __unused4;
-> +	__kernel_ulong_t __unused5;
-
-[Severity: Low]
-Will switching parisc and sparc to this generic header break UAPI source
-compatibility by renaming __unused1 and __unused2?
-
-Both arch/parisc/include/uapi/asm/msgbuf.h and
-arch/sparc/include/uapi/asm/msgbuf.h export those trailing padding fields
-as __unused1 and __unused2 on both 32-bit and 64-bit targets.
-
-Renaming them to __unused4 and __unused5 breaks compilation of userspace
-code referencing those names, and affects 64-bit parisc and sparc despite
-the commit message stating 64-bit architectures are unaffected.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217203946.4540=
--1-deller@kernel.org?part=3D1
