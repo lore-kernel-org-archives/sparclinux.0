@@ -1,111 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.155
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797613762;
-	b=g8+u69M9uqGjHZfFr6nCgPqWcSTn0sm+UPWlAOVLIMO84KQq6PbpflOL5reW2nH5sQPX
-	 +EkvwXuCQJangqdfe/0zUWTBIbjh6AUO5T8LcDGMlSfJ9a7oL/g5mNxB+LpP8bNbAWlgO
-	 a4IWur8uGLTfmxsP2+c+pAilDmpopdf0+Qm/aIkKgIGAPADMHoMPyFkDUqh5JAU6NTket
-	 hI9LhL8p9gpuOYhMIFPBQqZrTL8G0D4M0ARu/Q2SsXhW0YwpBMf/N+JEWN9Sqd3+WL/7e
-	 mKfxJ2Wa0ikhbnkShyl63zYDuoYMe+sGwGJHmCkXyfJ4gF/wfrIExuUgBh5C+IPW5cA==
+	t=1797662938;
+	b=jFcvQ0kcne2YK05dQdvN+6PLeTPjUIGMUunZt3ePdZl98TirGTG5579uuM2L/ob4NzpU
+	 mAauZtA5wWUWcOuyxJkIGcVwbNcjCpIe5nUbMxRBmZpXeDgnxasWyWAGCnbX2uQ6G9/x+
+	 oB56Lxy+CQInxIz1yK1uqX33QgQ9IciXMA2OJ12L9gs4MtUdZt+qqBdNx8EbCU+cs6qKq
+	 sE37k70d6UgJWeJ1+COaUrvfy1a50WHCECobr/e3FnXFPjuq9n3Nv9x0iJJW02gXShfFI
+	 p1NBaskOoQOl8sEPPs8tC7zRxWU4ntjT1VDhtPMV2y2kv1iz3ihafS7jlezo9FS6c9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797613762;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=V4GjlQpo86DvAIBtS7+iWxy2LsV5J0aIMTCSKu4CNYY=;
-	b=X3mZR5kMURUx4BqcgwflhoX5+q/ADdZ5wAP5qTTzDA+ZjuOJKeQI6SOFcv80NdxhDPYP
-	 fMLqmjcyF+6MB/jJsTSjZe3K6JQcwT87VK0xgDz0JufDyPacoj6Mc6p25A6elwbWwKrpk
-	 dXmmoXWGWpT9nBHk785MjhXvmfrefNI+bFrFkJ2XaTl7/n+BUDtNj+g+shn1JMOsUR1y2
-	 0NckqVg9th9/X5ysGFMoQn9IvtYzSA5awW5xI2c38gV2a4gePfTpm3+2RuLCMApmWidoY
-	 o8o+vEhDEBfyCbmcVsf0m+zYPENKnm7U8mfaXZ5dhBTRJcxTLBsfTt8z1U4n+b3NtiA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797662938;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=9wWzBjqUOYIHaup4e0ic4dO3PfL8NuEXswiT/5tMuyc=;
+	b=CeoeXNJoZJ09K4r0TpWxh92LC0H9zC4QWz3sooumwhBZO5oTnmDJvULgUmGxY+XdYy0e
+	 B9CXfDdgyoI72UrSzra9AcmEdD+KdJW3bU6mZxKNzA4BZqubARzSzzB0Rt9qOrCNGz0BH
+	 u8ZADgrV/MU+OXjOxsS7CK3h9TV+y5qgTw3HO+dflrOm+s+Sm5hoLXaSx1wS+uNDige9/
+	 5ObNu4bHM7xsk9oatJt/5/JVQbrnhgp1scPd/F8XPW5ZNI35SphmIcpdxSI13jo58U3C4
+	 lpY2z9OnYdow8i12qdDT46Q5D7vfWDvPEdkEZOVIRR4sgqln6763o5iJfPFE8BmcG8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arndb.de;
-	spf=pass smtp.mailfrom=arndb.de;
-	dkim=pass header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=rIujCGzg;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=RT4Ssyxm;
-	arc=none smtp.remote-ip=103.168.172.155
-Received: from fhigh-a4-smtp.messagingengine.com (fhigh-a4-smtp.messagingengine.com [103.168.172.155])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mmyYmCAE;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CE75606A680
-	for <sparclinux@vger.kernel.org>; Fri, 18 Dec 2026 17:09:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CE75606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arndb.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arndb.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9D0E606A32D;
+	Sat, 19 Dec 2026 06:48:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=rIujCGzg;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=RT4Ssyxm
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 7F91D14001EF
-	for <sparclinux@vger.kernel.org>; Fri, 18 Dec 2026 12:09:21 -0500 (EST)
-Received: from ams-imap-03 ([10.64.2.23])
-  by ams-compute-02.internal (MEProxy); Fri, 18 Dec 2026 12:09:21 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1797613756;
-	 x=1797700156; bh=V4GjlQpo86DvAIBtS7+iWxy2LsV5J0aIMTCSKu4CNYY=; b=
-	rIujCGzgagssIT8GX7VdrpNZWmUUx45Ce5MTYF/2Yd3tO3neYwsh1tLSBX6PDtbC
-	1J0ZRbIdIbaZ/zBFHgqDZBHGm9rGTVSXT7/SNT+uEI+DpUmWrq+B9waQ6S7r5UV9
-	n7So/irRJAi2F7LKNIx1neR5H58/6r75zlhVul6OvLzxgQN1fE1gFsQFIVTwAEEY
-	XfZqWaRqzAN90YCtudRgYvmJYgbe7qVbXku/5zug+B/yUNzJ6TN8ptqjJkU9ykfY
-	fkBj5Dakz12VtYHnbnas7ETe3EKSTUWZU25aLL034/vlC/R0/1DH51S3s1cQLu6E
-	MLynQlZdOmCZ1G6U0npm3g==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797613756; x=
-	1797700156; bh=V4GjlQpo86DvAIBtS7+iWxy2LsV5J0aIMTCSKu4CNYY=; b=R
-	T4SsyxmpBofy5GcjDQH91r/7ZFbRH/Arzmu90K2vA0gJS2hV+En+9q9LjUfB+g+q
-	swouZLh9tKBPKmxX6ysu5DNtWTgFe36Scd631VZEgcJwyFH1VwYTgzspKWiKCA5I
-	h/cOGHF5Dla8cxpeoo1iomB2VrIRsroYndlmExilq5qEGThWtXHulgamH6igXQjW
-	5d67Gz6Gm4cXM78xyWJTCte1ufkQpkrP/8iGlOuW4J+XqsLppVw9ehO0IQdoqpqd
-	0nciAB71COVJOKyLysnTDMcqzrhFeVOp//WUcgAtzKQ4wx6yPZFcnJhe/gsOTJJW
-	5PFVRn2OSr8FQQGO+JFlQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=arndb.de a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797613756; d=arndb.de;
-	mf=PGFybmRAYXJuZGIuZGU+;
-	rt=PHNwYXJjbGludXhAdmdlci5rZXJuZWwub3JnPg==;
-	s=fm3:rsa-sha256:lx+40H8uNKfr0bXaiWD0XnVvlB0C2tYeyIZ9vDDHl9WueM1
-	qYcxhcDTStLJY0zjTtzkubj2w52iqnm7slKDhONugDOTF7db6UkA/neVfcnqHmJp
-	h0Evu/9QAQZk1J3PN4RViNQ90y6orqmF1Rk+NaYJVAjYp3UpATk7duxXdXMztEnr
-	/VQGdAI4Bc2d1UGh60JdTRoOUjIE81ZEKo9xMbmcHHIU1y5tWD7lRDOOHUBH978U
-	cX4firpmmH5lewndfusnFY9U/p41+EGbI0gDS6LbFhm9d7mPwWo8wDdSxmj7Qp+P
-	pLZQ+i9ffpUvcvg9TkHWT4i4qKlyeu4BU7GMXmg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:99YZjzrNpHvZIe3XGuKG80hNKK5P1IpK28TuB7k84os=:g3P4+Kd3+yE1Epr1OAjp5JgENwAmkLUlxKjFxlWPf7w=;
-X-ME-Sender: <xms:t2gla4xSNvzuGlgyh1cEQHP8ovsiM2OvBo96KPUFx_QN-O8mwnV55A>
-    <xme:t2gla3HB6Y0GRU8RSl2wdVtB4x60FHUfnHOW3zZlEAOWt9Y7Sr4QuptG6E_ImVJP9
-    eXxU913xAJMgXvUcM2x0IEQhm9M-8JGGXvnuPvHbb0FwEvP3iSOKPE>
-X-ME-Proxy-Cause: dmFkZTGilCshAPEgHxHL+NzHzEQhenMf4NtdNLjlyOPg31R2CVqb3VdWUVgVZEhhqUbnLE
-    3crtzoOY4rTHSuHTI9uQ3vWTEVAhV+tXxsDlYxImIEQfvYHNsLkMoCj6Ba4egqkvsuuLkl
-    yD+cZHMygrOUKheE3s77q1+NPXNposIUJ6NQQu9N+d5hzDFf+n6lo5klUPhfeY+HCrv5py
-    swut2DwTeIhE9T+VcKd3xKDXj2ihD0+cgloUlBRKQdGpaBnOZVsBckDjD37W+fboJlmUcf
-    DUZJ3s+FLspp+so2LbEyTJ34V6NRQRuCI7hmzWMJX6sHCGq/wdnExreuuotwVUvj2CbXGC
-    Xuh5FwyOJ+WOR7AzgSY3wiZPZmCqp40Rt0BLKD+JX4G1Yb5HdweMGryKWo9O7qFcfAZRv4
-    xQMRRDcUC424laMjYn8HqI5bzMszWTT/187ytMwSjoWvnrfeddITSrz6GHAX9Dq2L4gU/m
-    +sXHY5GjKbVeVtaCaP1Xe68aB9zqgBj9RvhcpCmdqc05ZZRgQNVvshy2v+wh5USoGRyPv+
-    G7Ngl/mZJ9d7Ol7nJ/WSFNHM64EV0J9uo8IcSZ3xV0OnJcik3ZOfWmvi5GWO0JLmE3aaYr
-    PkGG3Kj4ho/2REFRxMpATgwCayDLikuE7HBJT3fUO4oVoKM3Foe9fXfz2FZA
-X-ME-Proxy: <xmx:uWgla-IYt1MZVK-IgbZIe_M9Em2jZpXbk0DwyEHI4MW-laWeIYgpKw>
-    <xmx:uWgla1vjxq8KDRCf3djsqpozuH1ewfQdVMNctyNLQBc6sHY92-qu7w>
-    <xmx:uWglazAjUuzzSyKDSqMbWn_9vdDPDpkn1Y_p6w-nlrmL0qiTmATCmg>
-    <xmx:uWgla16btrt9YUmpnahN37xuk_vgihb45zXH5oT2etXNZAEn3TP40A>
-    <xmx:vGglay-qu2R-HreSTXME_AfZrq7P9ANg330eYZYb1ZvBYzPaQ1zvSsLs>
-Feedback-ID: i56a14606:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 716C032A009C; Fri, 18 Dec 2026 12:09:11 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mmyYmCAE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F4B81F000D9;
+	Sat, 19 Dec 2026 06:48:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797662938;
+	bh=9wWzBjqUOYIHaup4e0ic4dO3PfL8NuEXswiT/5tMuyc=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=mmyYmCAEpkzzcVRzGErIGoKEY/S6/UFEWfwosHRws/RkhmPZW0TdTCIvzWMI2zVzb
+	 YO2rbRlWovQx4Ns194T4oRxw9jjtrzzEY8dSjmXJaka0umr8e9+Ztmm0UiP1PWqvu7
+	 mpjZ85k/jkfJ/k3xZS2pko6SsO3SQCq7B3AuEYkIf5Mg+itK5VjrK3pTebsnB8T+lV
+	 AFFGgrnnYcUlW/RnlbZhTiWSqevxIx5/zRby4gNlPGzhowfW5kJtSfZk1bHTOWHZXW
+	 C6yauj8H7KzUIOqbf5XVoL6TQae1t0rscFYeeXPaDMZrHRyFAAe17sZQmjSjmz+5D8
+	 +UBVh+K3JgDPQ==
+Subject: Re: [PATCH net-next v2] net: sunqe: fix TX_BUFFS_AVAIL() wraparound
+ causing DMA buffer overwrite
+From: netdev-bot+sashiko@kernel.org
+To: jbt24@mails.tsinghua.edu.cn
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org,
+ andreas@gaisler.com, sparclinux@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Sat, 19 Dec 2026 06:48:57 +0000
+Message-ID: <179766293757.3147.14051044531537545325@kernel.org>
+In-Reply-To: <20261215003634.725555-1-jbt24@mails.tsinghua.edu.cn>
+References: <20261215003634.725555-1-jbt24@mails.tsinghua.edu.cn>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: sparclinux@vger.kernel.org
 List-Id: <sparclinux.vger.kernel.org>
 List-Post: <mailto:sparclinux@vger.kernel.org>
@@ -115,49 +63,130 @@ List-Unsubscribe: <mailto:sparclinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:sparclinux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AXFcaBhkz6YF
-Date: Fri, 18 Dec 2026 18:08:51 +0100
-From: "Arnd Bergmann" <arnd@arndb.de>
-To: "Helge Deller" <deller@kernel.org>,
- "Geert Uytterhoeven" <geert@linux-m68k.org>, linux-mips@vger.kernel.org,
- "Andreas Schwab" <schwab@linux-m68k.org>, linux-kernel@vger.kernel.org,
- linuxppc-dev@lists.ozlabs.org,
- =?UTF-8?Q?Thomas_Wei=C3=9Fschuh?= <linux@weissschuh.net>,
- "TAKANO Mitsuhiro" <takano32@gmail.com>, "Chris Zankel" <chris@zankel.net>,
- sparclinux@vger.kernel.org, linux-parisc@vger.kernel.org,
- "Max Filippov" <jcmvbkbc@gmail.com>
-Cc: "Helge Deller" <deller@gmx.de>
-Message-Id: <7d3f7bef-9d4e-40ff-83b3-3fee523c7644@app.fastmail.com>
-In-Reply-To: <20261218130054.3105-2-deller@kernel.org>
-References: <20261218130054.3105-1-deller@kernel.org>
- <20261218130054.3105-2-deller@kernel.org>
-Subject: Re: [PATCH v5 1/7] uapi: Fix struct msqid64_ds for big-endian architectures
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
 
-On Fri, Dec 18, 2026, at 14:00, Helge Deller wrote:
->  struct msqid64_ds {
->  	struct ipc64_perm msg_perm;
-> -#if __BITS_PER_LONG == 64
-> -	long		 msg_stime;	/* last msgsnd time */
-> -	long		 msg_rtime;	/* last msgrcv time */
-> -	long		 msg_ctime;	/* last change time */
-> +#if (__BITS_PER_LONG == 64) || defined(__x86_64__)
-> +	__kernel_long_t msg_stime;	/* last msgsnd time */
-> +	__kernel_long_t msg_rtime;	/* last msgrcv time */
-> +	__kernel_long_t msg_ctime;	/* last change time */
-> +#elif defined(__MIPSEB__)   || defined(__XTENSA_EB__)	|| \
-> +      defined(__PPC__)      || defined(__powerpc__)	|| \
-> +      defined(__sparc__)    || defined(__hppa__)
-> +	__kernel_ulong_t msg_stime_high; /* last msgsnd time */
-> +	__kernel_ulong_t msg_stime;
-> +	__kernel_ulong_t msg_rtime_high; /* last msgrcv time */
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Just to summarize what I commented on v4 before I saw this:
+Critical: 0 · High: 1 · Medium: 0 · Low: 1
 
-I would prefer to keep 'long' instead of '__kernel_long_t' here
-and keep the x32 case out of it by leaving the '#if
-(__BITS_PER_LONG == 64)' change. This basically is what
-you had in v2.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-    Arnd
+- [High] A live tx_buf[] can still be overwritten after this patch.
+- [Low] v2 removed the Fixes: and Cc: stable tags and retargeted net-
+  next, even though the commit message describes TX data corruption and…
+
+--
+
+net: sunqe: fix TX_BUFFS_AVAIL() wraparound causing DMA buffer overwrite
+
+This patch fixes the wrapped branch of TX_BUFFS_AVAIL() in sunqe.h. The
+256-entry descriptor ring is backed by only 16 TX buffers, and the old
+macro did not account for that. Once tx_new wrapped, it overestimated
+free buffers by 240, so qe_start_xmit() could overwrite tx_buf[] slots
+that the QEC still owned.
+
+> Changes in v2:
+> - Drop Fixes: and Cc: stable tags and target net-next.
+
+[Severity: Low]
+The commit message describes in-flight TX frames being corrupted and
+later packet payload going out under an earlier frame's destination.
+
+TX_BUFFS_AVAIL(), NEXT_TX() and TX_RING_SIZE all appear to date back to
+the initial import, which would make the tag:
+
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+
+Was it intended that stable and backport tooling will not pick this up
+without the Fixes: tag? If a maintainer asked for net-next routing,
+please disregard this.
+
+> diff --git a/drivers/net/ethernet/sun/sunqe.h b/drivers/net/ethernet/sun/sunqe.h
+> index 300631e8ac0db..6e7e9dc5aa616 100644
+> --- a/drivers/net/ethernet/sun/sunqe.h
+> +++ b/drivers/net/ethernet/sun/sunqe.h
+> @@ -299,7 +299,7 @@ struct qe_txd {
+>  #define TX_BUFFS_AVAIL(qp)                                    \
+>          (((qp)->tx_old <= (qp)->tx_new) ?                     \
+>  	  (qp)->tx_old + (TX_RING_SIZE - 1) - (qp)->tx_new :  \
+> -			    (qp)->tx_old - (qp)->tx_new - 1)
+> +	  (qp)->tx_old + (TX_RING_SIZE - 1) - TX_RING_MAXSIZE - (qp)->tx_new)
+
+[Severity: High]
+With this fix, qe_start_xmit() stops the queue once 15 frames are in
+flight. Can the queue still be woken while the ring is full?
+
+qe_set_multicast() is the .ndo_set_rx_mode callback, and it always ends
+by waking the queue:
+
+drivers/net/ethernet/sun/sunqe.c:qe_set_multicast() {
+    ...
+	/* Let us get going again. */
+	netif_wake_queue(dev);
+}
+
+qe_start_xmit() copies into the buffer before it checks
+TX_BUFFS_AVAIL():
+
+drivers/net/ethernet/sun/sunqe.c:qe_start_xmit() {
+    ...
+	entry = qep->tx_new;
+
+	txbuf = &qbufs->tx_buf[entry & (TX_RING_SIZE - 1)][0];
+    ...
+	skb_copy_from_linear_data(skb, txbuf, len);
+    ...
+	if (TX_BUFFS_AVAIL(qep) <= 0) {
+		...
+		netif_stop_queue(dev);
+    ...
+}
+
+Consider this sequence while the QEC still owns every posted
+descriptor:
+
+1. qe_start_xmit() posts the 15th frame. avail == 0 and the queue
+   stops.
+
+2. An rx-mode change (multicast join/leave, promisc or allmulti) runs
+   __dev_set_rx_mode()->qe_set_multicast() and wakes the queue.
+
+3. qe_start_xmit() reclaims nothing because TXD_OWN is still set. It
+   posts a 16th frame into slot (tx_old - 1) & 15 and stops the queue
+   at avail == -1.
+
+4. A second rx-mode change wakes the queue again.
+
+5. The 17th frame uses entry tx_old + 16, whose buffer slot is
+   tx_old & 15. qe_txd[tx_old] still has TXD_OWN set and points at that
+   buffer, so skb_copy_from_linear_data() overwrites it.
+
+Each further wake adds another in-flight frame. Once tx_new laps
+tx_old, the ring accounting is lost completely.
+
+Joining a multicast group with IP_ADD_MEMBERSHIP or IPV6_JOIN_GROUP
+does not need any capability, so a local user can trigger these wakes.
+
+The unconditional wake in qe_set_multicast() predates this patch.
+However, the commit message says the fix keeps "in_flight <
+TX_RING_SIZE across wraparound". Does that still hold when
+qe_set_multicast() wakes a full queue?
+
+Should qe_start_xmit() check for free buffers before touching
+tx_buf[]? For example:
+
+	if (TX_BUFFS_AVAIL(qep) <= 0) {
+		netif_stop_queue(dev);
+		spin_unlock_irq(&qep->lock);
+		return NETDEV_TX_BUSY;
+	}
+
+Or should qe_set_multicast() wake the queue only when TX_BUFFS_AVAIL()
+shows free buffers?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261215003634.725555-1-jbt24%40mails.tsinghua.edu.cn
