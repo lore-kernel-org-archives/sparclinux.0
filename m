@@ -1,90 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.76.100
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797853172;
-	b=N5H9Atg7qSpVQuDpY2pkXA2SSKUmQg/2BUFbu8eYSEutBaEuyhPraTz0U8G7DAEDJ7sV
-	 uC/zmeIBwu/q0hTvPdv2ZRlBsfAjpSqwAWo5rnc44QHoAEAS4axRgUsd5ZkcDwED4v+6B
-	 Gqgcc1QxKALxJP7vPjUBx3aK4k2TxdVxKqhSpOveKUXYvfgztH/cFFpF5v1bRbztsIhVj
-	 5pCZWKoTgRELNWra2QFG4Jziv/rjfUFWn9cvPh1pBQK9/hxL8NWgHA5cftG123tXV+dNT
-	 HcLCetnJHbcPmf1k0kFF1AdlPJ94ju44FJLya6uc9bF+cW/mYqzbQbmwgaB1I5uIzUA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797853172;
-	h=DKIM-Signature:Received:Received:Message-ID:Date:User-Agent:
-	 Content-Language:From:Subject:To:Cc:Content-Type:
-	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=TtYrTfyLSlByUgNRmDp7xAoq3N/q4I7wgGsWh6fQ7xI=;
-	b=vy/X+mrHdvM8IS9sx2vk+l/flpZzx+dPPubbBmjSwvGHlruEPUhpqWsdJ1+gyhMy9r17
-	 uEFF5+QIfutdZ5oUfyqT1q4fGBZP/j8IoDMEsv5b/bT6+D+zt1IVofFxJuzhbB5SzEtIG
-	 Ii33e80mWXVmlNiZ/qsPBzMjmeyAjoUC1yDmF2xfhVTT5cGAmu6Ss+OPQtN/sQvyd69fp
-	 hu0V+zp2bSUr0kQGpzaBTpaF0d6zKFN6rrVqYC/vGO7zE4B757k1r1hDHdjf4ecwmqOLa
-	 m7T0HefMVnPG2MoFHQrZVuvvQRMRfai6UxxpBUzXQjNBNSVFCbGuafkKDn02ClZZPPQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=permerror header.from=gaisler.com;
-	spf=pass smtp.mailfrom=gaisler.com;
-	dkim=pass header.d=gaisler.com header.i=@gaisler.com header.a=rsa-sha256 header.s=selector1 header.b=O0PAsJSm;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.76.100
-Received: from MM0P280CU009.outbound.protection.outlook.com (mail-swedensouthazon11021100.outbound.protection.outlook.com [52.101.76.100])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.212.145
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797867427;
+	b=sYSWK+M6WR1X4HrLK9BM+b1pVCDm+3deq2MmGxNMHRSH4yQ4djJixCIc3VUCch+QhMRg
+	 uRnXJmhpJTMj/FMQ+Qs9ABzy9n1gRpSyC08aA9oHgSm9M9ycNUsirBHbOFHH/d063KfHz
+	 aSGbSscqQEyrxPNa98InUjO91BSx/ZqowAl5uFIj6rOpANRlmIP4p8bom1ZWpZ+QSPEWs
+	 rfWBc9SrypZHsylO8P+/UZg9ryxa7WsOY81y9s1x39gDJo/frYZB+Qt4+Uka1ey96HjpN
+	 oQCkfaRVFjXht0PGQwyiyCNE/hHWKoZf7s6eWnR9yepkV/3gXFyaAwz69RoGp9Ub6aA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797867427;
+	h=DMARC-Filter:Received:X-Spam-Checker-Version:X-Spam-Level:
+	 X-Spam-Status:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=9kfPx7Pm+ophPXTHZROZdeOyaecRqyqD/vVPV1BJX5k=;
+	b=tFkFSbUxTKd9a/q6vJXrwRAtt3E0eAaajypWZhkeONobwaTJHJGo5jv9lh341cQgB4B/
+	 v8/jxuVRFs8sIlYXdibUfsTeFFvFUr8tboTxf9Pj2JL+Ido/g7el0E3ts3zCnStwrqRpk
+	 Hjo500fR1KtzBkpTqnrr7QoFm+3bwe9mIy54XCuMKw3e1O7yvKvhqq3wG5puQJvEnh+zN
+	 QqF896gKVlW1AifMYxTNtVZ+bKpBm1eamb1JTsDNHdzNYZX9cjLOZBznlvLtZy4whSIgD
+	 stOnBTC1f0Wf19Qby9TJORO1yfie/KRkRnXTtV8nhICFzX7/zwF/n5zQTGNDRnVVJbg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=inai.de;
+	spf=pass smtp.mailfrom=inai.de;
+	arc=none smtp.remote-ip=144.76.212.145
+Received: from a3.inai.de (a3.inai.de [144.76.212.145])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2BC8606A31A;
-	Mon, 21 Dec 2026 11:39:30 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org; dmarc=permerror header.from=gaisler.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gaisler.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gaisler.com header.i=@gaisler.com header.a=rsa-sha256 header.s=selector1 header.b=O0PAsJSm
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=hbFqVgMeeDTrxQXBKCSk4lCcEnHk/NsDZaQhuu002XuBgre8alQkvpPna5wmz8jqSuG1EtRcJii82QP1pb6U6UgSR4EY15kgjytkvu+nKneFeQ5ys2gToaZnuKkm5sWOVNLQ/e593UkmLScepagVVkzfaG3//NsoTxOrNxoeIfbG0ylA//JIUMlc3RVaEzV7EN4fS4/hAaU3EX97LDx77lUly+nCJK1nOg8TKgBKVKVLiX1OXR33NAzgcsPk6kxilKa57uTpmVHNmNrHl+PmfPNTxC1sDBfc1v85m51jRvM7l8WCmVhUYpHTXAT+fn57+fcClmvUH6t8CxriD+jX/w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=TtYrTfyLSlByUgNRmDp7xAoq3N/q4I7wgGsWh6fQ7xI=;
- b=Yd70iIsn/XNJuB6TeiJIdIrmiBaaiDthJ0Ur9ouK1sJB61S5zVwymsfFPIUFenC+6pp5RUkh/KyYAEXjechnmvZRV+1VYYfKArUvrws3C+MmJzm7HYgnKFT9of7ZUpnwGM0UTxxXnMqpHTD2CzpRuzieayyEIcV49Qd4TqJhsZo9qpCTKyvUSlC5XKSGlkxuYApSa10FTz0hxVMKcRwKr7E8DpZLJlFVfr/llt/EGBriiIYEY+P5FENUeQi1TDVpsKz5RR6IIKwznCgt7jSnTDa3INrzNoxE6MgvRfh38AzOYSoUb0AJzkOI70Vq1nqdKCoxoTJXQSxl1XrLAzTUAA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=gaisler.com; dmarc=pass action=none header.from=gaisler.com;
- dkim=pass header.d=gaisler.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gaisler.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=TtYrTfyLSlByUgNRmDp7xAoq3N/q4I7wgGsWh6fQ7xI=;
- b=O0PAsJSm+SVlH+5zCgJ2KnVJ35rc6Wi32PBd443osvBYOtY1+OHHXdSj0C4AUeuynCDAHVkFZuAJ7ekY/guloMM5PuOF7D5zO0w/rg/OpoBcMHYf9mw9k3goO+aDY645TQE0XLBZefgNGJ+5kyPo7Cz3EhJd11diLznJcC7FfaFM+nIRCG8zkyvi1KZw1ObxNKpVudnGh+OoxZTHF3HYBtTDDfa2JyJB6Gr6fbgmC+xNEYLLxY6aRJ9owjLmPjw38kbMXHk2Bttco9A1/quAh4cxCDZ4KyQweCQ95n5d17InJtfXkKImqV1SUkGrcYkoXePITYe9NcCTqNo9fq6Kyw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=gaisler.com;
-Received: from MM0P280MB495062.SWEP280.PROD.OUTLOOK.COM (2603:10a6:190:2f::5)
- by GVZP280MB0728.SWEP280.PROD.OUTLOOK.COM (2603:10a6:150:f6::20) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Mon, 21 Dec
- 2026 11:39:25 +0000
-Received: from MM0P280MB495062.SWEP280.PROD.OUTLOOK.COM
- ([fe80::1f13:f10:e16b:7939]) by MM0P280MB495062.SWEP280.PROD.OUTLOOK.COM
- ([fe80::1f13:f10:e16b:7939%4]) with mapi id 15.21.0731.011; Mon, 21 Dec 2026
- 11:39:25 +0000
-Message-ID: <a3d6f90c-c6b1-4e6e-a112-9853387110e6@gaisler.com>
-Date: Mon, 21 Dec 2026 12:39:24 +0100
-User-Agent: Mozilla Thunderbird
-Content-Language: en-US
-From: Andreas Larsson <andreas@gaisler.com>
-Subject: [GIT PULL] sparc updates for v7.5
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: David Miller <davem@davemloft.net>, sparclinux@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: GVX0EPF0009E2EC.SWEP280.PROD.OUTLOOK.COM
- (2603:10a6:158:401::40f) To MM0P280MB495062.SWEP280.PROD.OUTLOOK.COM
- (2603:10a6:190:2f::5)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3F49606A31A;
+	Mon, 21 Dec 2026 15:37:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3F49606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=inai.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inai.de
+Received: by a3.inai.de (Postfix, from userid 65534)
+	id 3DB851003C54BE; Mon, 21 Dec 2026 16:36:59 +0100 (CET)
+X-Spam-Level: 
+Received: from a4.inai.de (a4.inai.de [IPv6:2a01:4f8:202:600a::a4])
+	by a3.inai.de (Postfix) with ESMTP id AD7371003C54BE;
+	Mon, 21 Dec 2026 16:36:58 +0100 (CET)
+From: Jan Engelhardt <jengelh@inai.de>
+To: sparclinux@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	glaubitz@physik.fu-berlin.de,
+	stian@itx.no,
+	davem@davemloft.net,
+	unixpro1970@gmail.com,
+	andreas@gaisler.com
+Subject: [PATCH v4] sparc: populate sysfs cache topology information on sun4v
+Date: Mon, 21 Dec 2026 16:35:48 +0100
+Message-ID: <20261221153658.13967-1-jengelh@inai.de>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: sparclinux@vger.kernel.org
 List-Id: <sparclinux.vger.kernel.org>
 List-Post: <mailto:sparclinux@vger.kernel.org>
@@ -94,193 +57,425 @@ List-Unsubscribe: <mailto:sparclinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:sparclinux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MM0P280MB495062:EE_|GVZP280MB0728:EE_
-X-MS-Office365-Filtering-Correlation-Id: bfc6de87-a490-48f1-ac23-08df5f571094
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|23010399003|366016|376014|18002099003|10067099003|261028144727099003|261102123227099003|261021123027099003|261022105027099003|261026121527099003|261021121427099003|261026140227099003|261022115727099003|261022075727099003|261009223027099003|6133799003|56012099006|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	cSylY/76d2Dc5yjoVF1+DIno4OAkgtVVohwWBxLMnr81boXZxKgc02CPMtWuaphRCyoEP0ZN4YI9P4UVNcVRKznu5EiifKepXanqHnRHNKCGWObVwaayQprtnHMQV9FRMqNAOsaanu9nubFNJ9W8F09yEzofNdpj+ECLr3f/TOnDVX/zsFpn7qSWCsKWTlZUawfLm208wqx8fxPst/imh7BBFRNArGhNF9uGVsEfb5G/JDJDtTFPU7whlWY9+gCniv2L3p2IvShITGoBbbJRSK45S3LQeE0YzNWOT6fnDOWQS5p/CUc0cIYvIKBlym5xoNKCYghwAzmrJ7Awh+r9JLPplALpy/djnZXsfzO/WVr5Mi+t3EOyVUM6Yuyyv79uuaBHbUmMWUxRlMRaEkaHpgzQPMC33m1ABnBEn12IYHJakAoGGxGtPYDC6EiDtmPpUfN57hDZT2BVzVPtwaHr+8CZOf7Ci2t0dyR5eeRN6S266rE6JTLM+1FpljapkWQHBDNL9HD7vO0XQ8ncKZn9Q+hWTgYy8VvW/WRTThZHA+e53+kxOVbR56hdwX0vrDEQiQ79qJ7xYSIM8A/bRXgZ5CqMTEysyhD/xW+IcQTe+Vatgc9BxyqTWEo6J+Oc+VjTADa4Dw8PgyvtuFuPXfDpJ802t17hskFG/F+uxMVT/zc=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MM0P280MB495062.SWEP280.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(366016)(376014)(18002099003)(10067099003)(261028144727099003)(261102123227099003)(261021123027099003)(261022105027099003)(261026121527099003)(261021121427099003)(261026140227099003)(261022115727099003)(261022075727099003)(261009223027099003)(6133799003)(56012099006)(11063799006);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?Wm5XQmxhU1lqd01RQ3ZiUktMcGVkYjRyUVJ4VmZOZmFjdVJNekUzQ0lTUHh0?=
- =?utf-8?B?QklzVTRsc21DK3FBZ2tyUEpSMUt1d2hiMTZkNkVYcXU1MDlMc0FhWHRVbC9X?=
- =?utf-8?B?K08xWjI2UjVETmhZTnh6M3UrSUtMSEtxektFcEpnWUExZHBJczAyV1docU5k?=
- =?utf-8?B?ZlN1WWRwK3hhODY4TmkyQmFNR1ZwdkFTSXgxN240UzI4NzFNWWdZOGwzZ0Zv?=
- =?utf-8?B?RWt6dTFJNXVsU3c2VnlZTVR5eDRPczM5Y1lUaDhkQ1NwZTA0bXZRQlZrK1dt?=
- =?utf-8?B?TGxzcy9BZnc4Q2ZDdTRKajQzakVPR3I2NW1QMGg0L1Mrc0dBUno1Wk9oUHlD?=
- =?utf-8?B?b3lMVmJKRHBxN0ZDMnozUlMweS9DVEcxWUlPdzUvSzBPR1E1SFdQZGxQa0ZT?=
- =?utf-8?B?N1JwQmZseGowKzlxcVM1QzM4b0FhTzBEYWwwN016MjdCM2ZZWlRvRTZHWlhB?=
- =?utf-8?B?Mm1xaEZ5WldSTkRURVFpS3NTUm8xK0JyQ29zY3BEL3U2bjdGUmxIVWFFV1hv?=
- =?utf-8?B?c1FkOWFnVkNSSFJPT0laa1Z3WERWbFZxWWNKNFFIVGx6Q1JvMkhmMU4vK2Nw?=
- =?utf-8?B?elljbGswYWhuOUhRemNucWNaemZBRE9Fc3lkb050UGE0ZEc0RDkzaTBWMXJR?=
- =?utf-8?B?WXFpbnNNcmJtZDNsdmt4VTFKSXJDaUVoNTNNclNVZ1lBZkNsZzZOK1ZFNTcw?=
- =?utf-8?B?cUhmcEg0aTBxUWJlU21qSXpBNzY5dmVTKzRleHN6S2t3VE1mRFVkNlZLdHBQ?=
- =?utf-8?B?MkFlelVvOHdIbU5vZDNBWm56ZTZQR2RqTEk1bG9QWGlsa1RobWpLdXlMSlB5?=
- =?utf-8?B?clJYSjhEbHpEVG1wOFRubjl3aWJ6SXQ2eUszSlhhbHdnY2ZkcXNlamt1YlV2?=
- =?utf-8?B?WWY3aE5kVk1LdHJWVkR6TjA0WjlqdXQ0VVhVR1JGR0dvbW5UZXFSWEsxV3VX?=
- =?utf-8?B?eWZmNGdYQnVFU09mOUxtN2hweFRkWjRiQjVNTVpkZVF1Q2xBN01YRXJvVDBj?=
- =?utf-8?B?aFRZRGVwYnpJWTFCMFBjampvY1dmYmIyUVRBQUtCdWNmNzExWWg0TExGMDU5?=
- =?utf-8?B?Z1lHeUVDeVM2M2thTzZZWXJhVnJDVUpzcFVxUzVuc21GZ0orNXBIY3RnUGVX?=
- =?utf-8?B?bmM3SDFIcUs5amJ2ZDFHQXRUMFlGSmZEUFpuNWhyZTQ0L2pLbkZOVCtKZklT?=
- =?utf-8?B?S2t5WVV4bUhiQzlQVTRrby9VbFh2Qk5hZHZhSmJOT2R2OEx4NytoMzdtcmF6?=
- =?utf-8?B?eWRHVWd1RFlYaGd1M1dGWXNxQ3A2TXlDclRLSjVpY3lVVUdmVkxVL1A5ZzNV?=
- =?utf-8?B?L0RIMi9Ud1RVYlNNMklUejJCR2g3ZUU1YU5WZ1dJTXppZzIrakNRa25XRFFr?=
- =?utf-8?B?R1grUzlBNGdhS2hnbzFnVW5OWm9BWndxOTdzSGN2VDM1OThnbWpxRUpBQ2ta?=
- =?utf-8?B?YXVEY3FCcVR3RjgzWkhEK1hYVE5zVjlEZ21BL3Q0MExneWpidVJaSlVxKzdU?=
- =?utf-8?B?cGJ2TFJKaVE1R24wVkdOTzNvZ3lPWUlwUXRnTjlQS0k4M08vek9kajg4TGlv?=
- =?utf-8?B?K2VYVU5CcTNUZUE0WC94S2ZLT0trbUhCaTA4aEFaSEpwcDFvdDlYL09QOEpk?=
- =?utf-8?B?WUxCNjZuTk1nQ1pHR0lGcVBqNUkrcFphS1ZtTXg4NWxxb1VoOGNhUnFHb3FQ?=
- =?utf-8?B?SHlTeEZ2YkRVQnRpOEl2bTJJb1FCc0xlLzlxTkEvL2pvTjRSS3UvZUQrRzYz?=
- =?utf-8?B?dWxBZ3pub1pJdmVDL21RbWhrTnM4WlhpZ2tZSHBpMnlnVG5zR2JLcEdyUnZn?=
- =?utf-8?B?akZPeFU1ZlNYZy9GeUhSbTRDbGxIaUxBN1JoOVEvbWVXV2t6TnBLNGNFTG5a?=
- =?utf-8?B?U2pBSWc4Ym1LUDhsbWVVVEJVRHFYeHlYYkFsWTJMSlJVVldnS1FjdTlGeWps?=
- =?utf-8?B?SDlnaC9pV1J3YzVUZE13d0x5K052aWlmY1ZGdFVISGg4VXE5TURrRHdEdExz?=
- =?utf-8?B?bmxpbVExeTBxODFRUDY0NlpSMjdFdG1OWjdneTNHR3JrMisxT0kwdFVFTEMz?=
- =?utf-8?B?N2c3dVRQbVFYdlNDTzIrOGFhQWY3Z3ZwcThQNi9CUHJLazNmOWZxamdTaUJH?=
- =?utf-8?B?MVhjZW94SXZzTVRrYzdxMVRGd2IyamVkSkg0b3RmM3g5b1k5MG9MQVpSR1Ar?=
- =?utf-8?B?RXVxeHZyYlVFSUtqdzdSYXdkQ3pUZ0VwTlA1S2VaU0JHWEJKWm15UXI5T1Nm?=
- =?utf-8?B?NEtvZ3JMQms0WXJQUlMzcXlQeTBhaXJkYXZ6YTJIcUtJUkkwOHVub0xyeG9R?=
- =?utf-8?B?WnBPNnNidnhua2JMMFhqMmptS1cvYjJKVUpkS3FSeHdpenRFWTNhek9qQjBX?=
- =?utf-8?Q?YTb9YgGKtbtDHCoI=3D?=
-X-OriginatorOrg: gaisler.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: bfc6de87-a490-48f1-ac23-08df5f571094
-X-MS-Exchange-CrossTenant-AuthSource: MM0P280MB495062.SWEP280.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 11:39:25.5637
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 91fa4a59-2167-458a-8318-e45d80469d7e
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: Mvcn9Uk222I0nMa7b+wK0PTLjMWB8PaSQi5/QwTZN7Dd5VkIBfjik1d7gjhXhzJL4/oBfsua7SJsrQTuxklKgy96TMkGeH2N4TQ4J8VE+Qg=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GVZP280MB0728
+Content-Transfer-Encoding: 8bit
 
-Hi Linus,
+The SPARC port (arch/sparc/) originally invented its own way of
+reporting cache sizes for Linux version 2.6.22, by providing e.g.
+/sys/devices/system/cpu/cpu0/l1_icache_size. lscpu (util-linux 2.37)
+gained code just to read these SPARC-specific sysfs files.
 
-The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
+The Linux kernel gained a generic cacheinfo reporting mechanism
+(drivers/base/cacheinfo.c) in v3.19, but arch/sparc's sysfs files
+were not unified into it, unfortunately.
 
-  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
+Because the SPARC sysfs files convey no information about the shared
+nature of caches, lscpu (util-linux 2.42) overreports cache numbers.
+For example, on a T5240 machine:
 
-are available in the Git repository at:
+```
+Model name:            UltraSparc T2 (Niagara2)
+  Thread(s) per core:  4
+  Core(s) per socket:  16
+  Socket(s):           2
+  Flags:               sun4v
+Caches (sum of all):
+  L1d:                 1 MiB (128 instances)
+  L1i:                 2 MiB (128 instances)
+  L2:                  512 MiB (128 instances)
+```
 
-  git://git.kernel.org/pub/scm/linux/kernel/git/alarsson/linux-sparc.git tags/sparc-for-7.5-tag1
+The SPARC port also lacked reporting L3 caches, present in the
+Oracle S3 and Fujitsu SPARC64 XII cores (machines: Oracle T4
+onwards and Fujitsu M12, respectively.)
 
-for you to fetch changes up to c95443b98771a74c6689f5e7bbc56794fe95f550:
+On a SPARC S7-2:
 
-  sparc64: flush vmalloc ranges from the D-cache on map and unmap (2026-11-02 08:42:34 +0100)
+```
+Model name:            SPARC-S7 (Sonoma)
+  Thread(s) per core:  8
+  Core(s) per socket:  8
+  Socket(s):           2
+  Flags:               sun4v
+Caches (sum of all):
+  L1d:                 256 KiB (16 instances)
+  L1i:                 256 KiB (16 instances)
+  L2:                  2 MiB (8 instances)
+```
 
-----------------------------------------------------------------
-This includes the following changes related to sparc for v7.5:
+This patch implements population of the sysfs cacheinfo structures
+for sun4v. The proper amount is now reflected in lscpu's output:
 
-- Allow loading sparc32 kernels on Sun machines away from start of RAM
+```
+<<T5240>>
+Caches (sum of all):
+  L1d:                 128 KiB (16 instances)
+  L1i:                 256 KiB (16 instances)
+  L2:                  8 MiB (2 instances)
 
-- Fix timer comparator problem for sparc64 resulting in RCU stalls
+<<S7-2>>
+  L1d:                 256 KiB (16 instances)
+  L1i:                 256 KiB (16 instances)
+  L2d:                 2 MiB (8 instances)
+  L2i:                 1 MiB (4 instances)
+  L3:                  32 MiB (4 instances)
+```
 
-- Increase kernel thread stack size for sparc64
+Signed-off-by: Jan Engelhardt <jengelh@inai.de>
+---
+This is v4:
+* Delete unused cpuinfo_sparc::mdesc_node
+* Delete logic for "boot CPU (logical id 0) might not be cpu0 in firmware",
+  this goes way beyond the scope of this patch
+* Reset cc->num_leaves
 
-- Fix bug in fault handling during window fill for sparc64
+v3:
+//Message-ID: <20261028010100.24792-1-jengelh@inai.de>
+//Lore: https://lore.kernel.org/sparclinux/20261028010100.24792-1-jengelh@inai.de/
+* Resolved the issue that only the first cache of any integer unit
+  was looked at.
+* Resolved the issue that only the first integer unit of any strand
+  was looked at.
+* Resolved the issue that only integer units were considered for caches.
+* No more duplicated cache entries under
+  /sys/devices/system/cpu/cpu0/cache/indexN.
+* No longer keep unstable MDESC node ids around past their lifetime.
 
-- Fix bug in vmalloc fault handling for sparc32
+v2:
+//Message-ID: <20261026193421.20404-1-jengelh@inai.de>
+* Rewalk MDESC rather than sourcing cache info from struct cpuinfo_sparc.
+* Support L3 caches found on SPARC T4 and later machine models.
 
-- Fix fault address reporting bugs for both sparc32 and sparc64
+v1:
+//Message-ID: <20261018222723.43442-1-jengelh@inai.de>
 
-- Use membanks for early memory setup, removing legacy sp_banks construction for
-  sparc32
+ arch/sparc/include/asm/mdesc.h  |   2 +
+ arch/sparc/kernel/mdesc.c       | 215 ++++++++++++++++++++++++++++++++
+ arch/sparc/kernel/prom_common.c |  53 ++++++++
+ 3 files changed, 270 insertions(+)
 
-- Add seccomp filter support for sparc64 and seccomp support for sparc32
+diff --git a/arch/sparc/include/asm/mdesc.h b/arch/sparc/include/asm/mdesc.h
+index ec31a06d04cc..71e77641f158 100644
+--- a/arch/sparc/include/asm/mdesc.h
++++ b/arch/sparc/include/asm/mdesc.h
+@@ -90,6 +90,8 @@ u64 mdesc_get_node(struct mdesc_handle *hp, const char *node_name,
+ int mdesc_get_node_info(struct mdesc_handle *hp, u64 node,
+ 			const char *node_name, union md_node_info *node_info);
+ 
++int mdesc_cache_walk(unsigned int cpuid, bool fill_it);
++
+ void mdesc_fill_in_cpu_data(cpumask_t *mask);
+ void mdesc_populate_present_mask(cpumask_t *mask);
+ void mdesc_get_page_sizes(cpumask_t *mask, unsigned long *pgsz_mask);
+diff --git a/arch/sparc/kernel/mdesc.c b/arch/sparc/kernel/mdesc.c
+index ecd6c8ae49c7..a065e25491ce 100644
+--- a/arch/sparc/kernel/mdesc.c
++++ b/arch/sparc/kernel/mdesc.c
+@@ -11,6 +11,7 @@
+ #include <linux/mm.h>
+ #include <linux/miscdevice.h>
+ #include <linux/memblock.h>
++#include <linux/cacheinfo.h>
+ #include <linux/export.h>
+ #include <linux/refcount.h>
+ 
+@@ -1242,6 +1243,220 @@ void mdesc_fill_in_cpu_data(cpumask_t *mask)
+ 	smp_fill_in_sib_core_maps();
+ }
+ 
++/**
++ * Return the MDESC node for a "cpu" object whose "id" property
++ * matches @cpuid.
++ */
++static u64 mdesc_find_cpu(struct mdesc_handle *mdh, int cpuid)
++{
++	u64 iter;
++	mdesc_for_each_node_by_name(mdh, iter, "cpu") {
++		const u64 *id = mdesc_get_property(mdh, iter, "id", NULL);
++		if (id != NULL && *id == cpuid)
++			return iter;
++	}
++	return MDESC_NODE_NULL;
++}
++
++/**
++ * Obtain the properties of a given MDESC cache object node and fill in the
++ * Linux representation (struct cacheinfo) for it.
++ */
++static void mdesc_cache_fill(struct mdesc_handle *mdh, u64 cache_node,
++			     struct cacheinfo *leaf)
++{
++	int type_len;
++	const u64 *level      = mdesc_get_property(mdh, cache_node, "level", NULL);
++	const u64 *size       = mdesc_get_property(mdh, cache_node, "size", NULL);
++	const u64 *line_size  = mdesc_get_property(mdh, cache_node, "line-size", NULL);
++	const u64 *assoc      = mdesc_get_property(mdh, cache_node, "associativity", NULL);
++	const char *type_list = mdesc_get_property(mdh, cache_node, "type", &type_len);
++
++	/*
++	 * fw_token is only temporary. It will be cleared again before the
++	 * MDESC is unpinned.
++	 */
++	leaf->fw_token = (void *)(uintptr_t)cache_node;
++	leaf->level = *level;
++	if (type_list != NULL) {
++		bool i = of_find_in_proplist(type_list, "instn", type_len);
++		bool d = of_find_in_proplist(type_list, "data", type_len);
++		if (i && d)
++			leaf->type = CACHE_TYPE_UNIFIED;
++		else if (i)
++			leaf->type = CACHE_TYPE_INST;
++		else if (d)
++			leaf->type = CACHE_TYPE_DATA;
++	}
++	if (size != NULL)
++		leaf->size = *size;
++	if (line_size != NULL)
++		leaf->coherency_line_size = *line_size;
++	if (assoc != NULL)
++		leaf->ways_of_associativity = *assoc;
++	if (leaf->coherency_line_size != 0 && leaf->ways_of_associativity != 0)
++		leaf->number_of_sets = leaf->size / leaf->coherency_line_size /
++				       leaf->ways_of_associativity;
++}
++
++/**
++ * Populate the sharedness bitmap of a given struct cacheinfo by walking up the
++ * cache chain again and finding all CPUs.
++ */
++static void mdesc_cache_set_shared(struct mdesc_handle *mdh, u64 cache_node,
++				   struct cacheinfo *leaf)
++{
++	unsigned int maxcpus = num_possible_cpus();
++	u64 sup_iter, cpu_iter;
++
++	mdesc_for_each_arc(sup_iter, mdh, cache_node, MDESC_ARC_TYPE_BACK) {
++		u64 sup_node = mdesc_arc_target(mdh, sup_iter);
++		const char *tg_name = mdesc_node_name(mdh, sup_node);
++
++		if (strcmp(tg_name, "cache") == 0)
++			mdesc_cache_set_shared(mdh, sup_node, leaf);
++		if (strcmp(tg_name, "exec-unit") != 0)
++			continue;
++
++		mdesc_for_each_arc(cpu_iter, mdh, sup_node, MDESC_ARC_TYPE_BACK) {
++			u64 cpu_node = mdesc_arc_target(mdh, cpu_iter);
++			tg_name = mdesc_node_name(mdh, cpu_node);
++
++			if (strcmp(tg_name, "cpu") != 0)
++				continue;
++			const u64 *id = mdesc_get_property(mdh, cpu_node, "id", NULL);
++			if (id == NULL)
++				continue;
++			if (id != NULL && *id < maxcpus)
++				cpumask_set_cpu(*id, &leaf->shared_cpu_map);
++		}
++	}
++}
++
++static bool seen_cache(const struct cacheinfo *leaf, size_t n, u64 node)
++{
++	while (n-- > 0)
++		if ((uintptr_t)leaf[n].fw_token == node)
++			return true;
++	return false;
++}
++
++/**
++ * For a given MDESC "cache" object node, copy properties, and recursively
++ * search for lower-level caches.
++ */
++static int mdesc_cache_record(struct mdesc_handle *mdh, u64 cache_node,
++			      unsigned int cpuid, unsigned int *leaf_count,
++			      bool fill_it)
++{
++	const u64 *level = mdesc_get_property(mdh, cache_node, "level", NULL);
++	struct cpu_cacheinfo *cc;
++	u64 iter;
++
++	if (level == NULL)
++		return -ENOENT;
++	cc = get_cpu_cacheinfo(cpuid);
++	if (fill_it) {
++		if (*leaf_count >= cc->num_leaves) {
++			/*
++			 * 1. Sudden MDESC change between init_cache_level
++			 * and populate_cache_leaves, or 2. programming
++			 * errors.
++			 */
++			pr_err("%s: tried to populate more cacheinfos than "
++			       "allocated.\n", __func__);
++			return -ELOOP;
++		}
++		if (!seen_cache(cc->info_list, *leaf_count, cache_node)) {
++			struct cacheinfo *ci = &cc->info_list[(*leaf_count)++];
++			mdesc_cache_fill(mdh, cache_node, ci);
++			mdesc_cache_set_shared(mdh, cache_node, ci);
++			cc->cpu_map_populated = true;
++		}
++	} else {
++		++cc->num_leaves;
++		if (cc->num_levels < *level)
++			cc->num_levels = *level;
++	}
++
++	mdesc_for_each_arc(iter, mdh, cache_node, MDESC_ARC_TYPE_FWD) {
++		u64 sub_node = mdesc_arc_target(mdh, iter);
++		const char *sub_name = mdesc_node_name(mdh, sub_node);
++		int ret;
++
++		if (strcmp(sub_name, "cache") != 0)
++			continue;
++		ret = mdesc_cache_record(mdh, sub_node, cpuid,
++					 leaf_count, fill_it);
++		if (ret != 0)
++			return ret;
++	}
++	return 0;
++}
++
++static void reset_cacheinfo(unsigned int cpuid)
++{
++	struct cpu_cacheinfo *cc = get_cpu_cacheinfo(cpuid);
++	cc->num_leaves = 0;
++}
++
++/**
++ * For a given Linux CPU @cpuid (hardware strand), find the corresponding "cpu"
++ * object node in the MDESC, and from there follow pointers to "exec-unit"
++ * object nodes and, subsequently, "cache" object nodes.
++ */
++int mdesc_cache_walk(unsigned int cpuid, bool fill_it)
++{
++	unsigned int leaf_count = 0;
++	struct mdesc_handle *mdh = mdesc_grab();
++	u64 cpu_node, eu_arc;
++	int ret = 0;
++
++	if (mdh == NULL)
++		return -ENOENT;
++
++	cpu_node = mdesc_find_cpu(mdh, cpuid);
++	if (cpu_node == MDESC_NODE_NULL) {
++		mdesc_release(mdh);
++		return -ENOENT;
++	}
++
++	reset_cacheinfo(cpuid);
++
++	mdesc_for_each_arc(eu_arc, mdh, cpu_node, MDESC_ARC_TYPE_FWD) {
++		u64 cache_arc;
++		u64 eu_node = mdesc_arc_target(mdh, eu_arc);
++		const char *node_name = mdesc_node_name(mdh, eu_node);
++
++		if (strcmp(node_name, "exec-unit") != 0)
++			continue;
++
++		mdesc_for_each_arc(cache_arc, mdh, eu_node, MDESC_ARC_TYPE_FWD) {
++			u64 cache_node = mdesc_arc_target(mdh, cache_arc);
++			node_name = mdesc_node_name(mdh, cache_node);
++			if (strcmp(node_name, "cache") != 0)
++				continue;
++			ret = mdesc_cache_record(mdh, cache_node, cpuid,
++						 &leaf_count, fill_it);
++			if (ret != 0)
++				goto out;
++		}
++	}
++
++	if (fill_it) {
++		/* Reduce count to actually populated slots. */
++		struct cpu_cacheinfo *cc = get_cpu_cacheinfo(cpuid);
++		cc->num_leaves = leaf_count;
++
++		/* We have the sharedness bitmaps and don't need fw_token. */
++		for (size_t i = 0; i < cc->num_leaves; ++i)
++			cc->info_list[i].fw_token = NULL;
++	}
++ out:
++	mdesc_release(mdh);
++	return ret;
++}
++
+ /* mdesc_open() - Grab a reference to mdesc_handle when /dev/mdesc is
+  * opened. Hold this reference until /dev/mdesc is closed to ensure
+  * mdesc data structure is not released underneath us. Store the
+diff --git a/arch/sparc/kernel/prom_common.c b/arch/sparc/kernel/prom_common.c
+index d258fd10db01..808dc044514f 100644
+--- a/arch/sparc/kernel/prom_common.c
++++ b/arch/sparc/kernel/prom_common.c
+@@ -11,12 +11,15 @@
+  */
+ 
+ #include <linux/kernel.h>
++#include <linux/cacheinfo.h>
+ #include <linux/export.h>
+ #include <linux/errno.h>
+ #include <linux/mutex.h>
+ #include <linux/slab.h>
+ #include <linux/of.h>
+ #include <linux/of_pdt.h>
++#include <linux/sort.h>
++#include <asm/mdesc.h>
+ #include <asm/prom.h>
+ #include <asm/oplib.h>
+ 
+@@ -112,6 +115,56 @@ int of_find_in_proplist(const char *list, const char *match, int len)
+ }
+ EXPORT_SYMBOL(of_find_in_proplist);
+ 
++/**
++ * Called from from drivers/base/cacheinfo.c meant to set
++ * cpu_cacheinfo::num_leaves for allocation purposes.
++ */
++int init_cache_level(unsigned int cpuid)
++{
++#ifdef CONFIG_SPARC64
++	if (tlb_type == hypervisor)
++		return mdesc_cache_walk(cpuid, false);
++#endif
++	return -ENOENT;
++}
++
++static int cache_leaf_compare(const void *va, const void *vb)
++{
++	const struct cacheinfo *a = va, *b = vb;
++	int r = cmp_int(a->level, b->level);
++	return r != 0 ? r : cmp_int(a->type, b->type);
++}
++
++static void cache_leaf_swap(void *va, void *vb, int size)
++{
++	struct cacheinfo c;
++	memcpy(&c, va, size);
++	memcpy(va, vb, size);
++	memcpy(vb, &c, size);
++}
++
++int populate_cache_leaves(unsigned int cpuid)
++{
++	int ret;
++#ifdef CONFIG_SPARC64
++	if (tlb_type == hypervisor) {
++		ret = mdesc_cache_walk(cpuid, true);
++	}
++	else
++#endif
++	{
++		/* Room to put the call for an OF-based cache walk here */
++		ret = -ENOENT;
++	}
++	if (ret == 0) {
++		/* cacheinfo.c wants the last item to be the farthest cache */
++		struct cpu_cacheinfo *ci = get_cpu_cacheinfo(cpuid);
++		sort(ci->info_list, ci->num_leaves, sizeof(struct cacheinfo),
++		     cache_leaf_compare, cache_leaf_swap);
++	}
++	return ret;
++}
++
+ /*
+  * SPARC32 and SPARC64's prom_nextprop() do things differently
+  * here, despite sharing the same interface.  SPARC32 doesn't fill in 'buf',
+-- 
+2.56.1
 
-- Fix problem with nested tick interrupts and IPIs leading to stack overflow for
-  sparc32
-
-- Fix missing cache flushes as well as optimise away redundant cache flushes for
-  sparc64
-
-- Clean up dead/unnecessary code and obsolete comments
-
-----------------------------------------------------------------
-Imre Kaloz (4):
-      sparc32: keep PIL raised on the SMP ticker and LEON IPI exit paths
-      sparc64: skip the trap block in xcall_deliver() when there is no target
-      sparc64: flush only the aliased page, not its whole folio
-      sparc64: flush vmalloc ranges from the D-cache on map and unmap
-
-Ludwig Rydberg (5):
-      sparc32: Split common syscall_trace() to syscall_trace_{enter|leave}()
-      sparc32: add seccomp filter support
-      selftests/seccomp: add sparc32 support
-      sparc32: Avoid NULL pointer dereference in fault handler
-      sparc32: Fix pgd lookup in vmalloc fault handling
-
-Magnus Lindholm (9):
-      sparc32: honour phys_base in the viking cache flush routines
-      sparc32: derive phys_base from the PAGE_OFFSET mapping
-      sparc32: advertise relocatable kernel with HdrS 0x0300
-      sparc32: use memblock when mapping the kernel
-      sparc32: use memblock to find available system memory
-      sparc32: populate memblock from the PROM memory map
-      sparc32: drop unused valid address bitmap
-      sparc32: move early memory setup to setup_arch
-      sparc32: drop sp_banks
-
-Manuel Ebner (1):
-      sparc: NMI: Remove obsolete comment
-
-Sang-Heon Jeon (1):
-      sparc32: remove redundant memset in srmmu_nocache_init()
-
-Stian Halseth (6):
-      sparc64: remove dead THREAD_SIZE branches for non-8K pages
-      sparc64: restore %asi in user_rtt_fill_fixup_common
-      sparc64: use the fault address for si_addr on window fixup faults
-      sparc64: decide the TSB huge-page window fixup before the bank switch
-      sparc64: add seccomp filter support
-      selftests/seccomp: add sparc64 support
-
-Tony Rodriguez (2):
-      sparc64: Fix comparator problem with timer interrupts
-      sparc64: increase kernel thread stack size to 32K
-
- arch/sparc/Kconfig                            |   2 +-
- arch/sparc/include/asm/cacheflush_64.h        |   9 +-
- arch/sparc/include/asm/highmem.h              |   3 -
- arch/sparc/include/asm/leon.h                 |   2 +-
- arch/sparc/include/asm/page_32.h              |  16 ---
- arch/sparc/include/asm/pgtable_32.h           |   3 +-
- arch/sparc/include/asm/pgtable_64.h           |   8 +-
- arch/sparc/include/asm/pgtsrmmu.h             |   1 -
- arch/sparc/include/asm/seccomp.h              |  15 +++
- arch/sparc/include/asm/syscall.h              |  11 +-
- arch/sparc/include/asm/thread_info_32.h       |   2 +
- arch/sparc/include/asm/thread_info_64.h       |  15 +--
- arch/sparc/kernel/entry.S                     |  42 ++++---
- arch/sparc/kernel/entry.h                     |   2 +-
- arch/sparc/kernel/head_32.S                   |   2 +-
- arch/sparc/kernel/kernel.h                    |   3 +-
- arch/sparc/kernel/nmi.c                       |   2 +-
- arch/sparc/kernel/ptrace_32.c                 |  26 ++--
- arch/sparc/kernel/ptrace_64.c                 |  28 +++--
- arch/sparc/kernel/setup_32.c                  |  91 +++++++++++---
- arch/sparc/kernel/smp_64.c                    |  51 ++++++--
- arch/sparc/kernel/syscalls.S                  |  28 ++++-
- arch/sparc/kernel/time_64.c                   |   6 +-
- arch/sparc/kernel/tsb.S                       |  24 +++-
- arch/sparc/kernel/urtt_fill.S                 |  10 ++
- arch/sparc/mm/fault_32.c                      |  32 ++---
- arch/sparc/mm/fault_64.c                      |   9 ++
- arch/sparc/mm/init_32.c                       | 167 +-------------------------
- arch/sparc/mm/init_64.c                       |  65 ++++++++++
- arch/sparc/mm/leon_mm.c                       |   1 +
- arch/sparc/mm/srmmu.c                         |  70 ++++-------
- arch/sparc/mm/tlb.c                           |   2 +-
- arch/sparc/mm/ultra.S                         |  25 ++++
- arch/sparc/mm/viking.S                        |   6 +
- arch/sparc/prom/memory.c                      |  51 ++------
- tools/testing/selftests/seccomp/seccomp_bpf.c |  52 ++++++++
- 36 files changed, 481 insertions(+), 401 deletions(-)
-
-Thanks and Merry Christmas,
-Andreas
