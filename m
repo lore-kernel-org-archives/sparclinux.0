@@ -1,58 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.189.121.228
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797883765;
-	b=KLCWLhOx2OY7Fw6JKcM0cTJI6VvXMa+m3c5w8941/yiU6h8w2ulZceTh4ME6Be1dAzD3
-	 WgW7wKOESjvKK8PTY12+7rk7ZrWsUrJo7S5ds64hhRPJKfX53g19KVQuPdqP9niy5ATQW
-	 Bq+BJ8mBSqXpsqUW5cbh1s+47r6HJa0+/Pml4qCX6juHLKaPN0QSgj151WUqCHJfHRxJA
-	 vRAVWmjy1WitkB7jCuMf2hoZ+YLrocxrSyWyz38rqPGj4bJWGMJDwIkeQJMoYEwwP044j
-	 Zc+K+gbLFRopmgWlKBTGjJo/JLs6zPiMIE0ImGfjsHQNkbZ1EmFg2XRnF5bCIfI3Svw==
+	t=1797885119;
+	b=JCmqiWTOL9F8u85Ro6d28wkg5uDfzt2vteDLC9DBH5sGQUZzahQvhbKsHqqNMza9nNHv
+	 4ADet3VVbIGdd5m1DaZX+mn7c+gwYy5MJ5bH1QkMashoEY6QyJh86W31KyXzrv31jvaYx
+	 t/wXSwuacV0H1uQ3sqkm7WMWodIjkpWblg5Y4P2eu6gMoJ8zHmtOMA2nlyGcdrVBLp+zK
+	 6+ZWFTNVSYRNJ+93cMgK2Mj8Hf/05hHxIlYanQa8J7EVqIfpsHaBNsPsrskWGfvMy0Oy1
+	 hjRCkZrxXwReZQWwiFyiRe3CdkdKnEWEWg63UvBXCBqadpdvn85LmqsmaPrRLRNPdmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797883765;
-	h=DMARC-Filter:From:DKIM-Signature:To:Cc:Subject:Date:Message-ID:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=1wOcgP8f8ItV/GN0TvYTBimsKF3P3TmP55Ew7uu8Mpg=;
-	b=ZQ9oLTLnRYc7cLP2JR99qk6QkdhcisVX1Fz4nYNtS1EF61ajgUGtdDWeKmZ4Ew9qnCU4
-	 C7aorGaz6D68gEOgIBmp9/nzlBNPR8Lj4VCj0nZ0Towklbmi96WYttHAA98g3bmY41NXK
-	 38CoIU3C/iQgwk1mO4mo9wRfTqOpOpGgj/ItkjGAlOUn+zFVnvGqvsUuCVEM8TEQWm5Mr
-	 36sNHiOcoykDlxDO8chopSpiMlLXAMRSaJfSxi1VpXuD9o8DJ5J7OxBsLApgBC1jnGIKH
-	 0rmLcV/D4p9WJGAxfm3OWUXyO1qc8Nh3qBUMCGaXMmZHXKa9vYk22rTNWox5ljKZAeQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797885119;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=1efokF2EQoKuL+V2D/kIDIXv8i+uBXm5Cvap1ElqvnI=;
+	b=Jeg9VqgN4tYzEOo0fERu4nEoVgRk8I+1mtbBjw6YC7SSwdTy7j18NNu/Dtz1y95zD7Ey
+	 5jI9WoWBGVRWxuaWbw5XUCtw4KLpHPNh8ZfWRc87R9+49SWIU9maOmfe0K3kosL+7E1+L
+	 tEPtDg7iJKPVAhrwqWhbvsq5/iJn46PrGYEkp+JeeBLeGBFPiISLC7vca9m82bn5TWUCM
+	 B4p7mo0QQ2QXsbojuhMGqInVRFLoTEd7VbctFZyPAHKg4LUnoOZVB3XlRpz5OjmpIZ7bJ
+	 /FTwd22ZbOBuPxdkpSWCG6sYGvihtBbkYbIZDfcKmPXUkwxAZphNnqEr/1ljDQ0ejZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=itx.no;
-	spf=pass smtp.mailfrom=itx.no;
-	dkim=pass header.d=itx.no header.i=@itx.no header.a=rsa-sha256 header.s=mx.itx.no header.b=maC7kt5K;
-	arc=none smtp.remote-ip=91.189.121.228
-Received: from mx.itxnorge.no (itx-kvm-14.itxnorge.no [91.189.121.228])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iA0Fh2hP;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8564606A31A;
-	Mon, 21 Dec 2026 20:09:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8564606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=itx.no
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=itx.no
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C28D3606A31A
+	for <sparclinux@vger.kernel.org>; Mon, 21 Dec 2026 20:31:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=itx.no header.i=@itx.no header.a=rsa-sha256 header.s=mx.itx.no header.b=maC7kt5K
-From: Stian Halseth <stian@itx.no>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=itx.no; s=mx.itx.no;
-	t=1797883757;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=1wOcgP8f8ItV/GN0TvYTBimsKF3P3TmP55Ew7uu8Mpg=;
-	b=maC7kt5KxDPrBMODpQt7+3gCiIgtWDE2Tjplewcq3ZRqLVGqiAv13STJvD4gieRXO03vYo
-	xZMyXYIgISiuZezrpISVO2S/X5u/KrxtAaRKh12BbW654aeWgKh39xnDJ/Ja1HF7iQXpfZ
-	ZxlDC6WJOPHA1VwLbzzOB64hNQUYxPM=
-To: "David S. Miller" <davem@davemloft.net>,
-	Andreas Larsson <andreas@gaisler.com>
-Cc: =?UTF-8?q?Thomas=20Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Imre Kaloz <kaloz@kernel.org>,
-	sparclinux@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Stian Halseth <stian@itx.no>
-Subject: [PATCH v3] sparc64: vdso: Flush the D-cache after updating the time data
-Date: Mon, 21 Dec 2026 21:09:01 +0100
-Message-ID: <20261221200901.515739-1-stian@itx.no>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iA0Fh2hP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5FF211F000D9;
+	Mon, 21 Dec 2026 20:31:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797885119;
+	bh=1efokF2EQoKuL+V2D/kIDIXv8i+uBXm5Cvap1ElqvnI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=iA0Fh2hPog54lZODfX34kl6uyote0pTy4ZaxuuYhJ97MMt6Wa9vprNavp/QSVcRna
+	 gLBHr/97H/4WS/uCYYxjiEGPn0R8S6xCmHDFbRmeR8o3sL+GCZ+I3QXfJz8iooFflX
+	 kRfVnREkMTehu4P8LoJIjSjhppPJqyropDFN7URMEF7kNsx7HV2vuXss1humW9JuLK
+	 qdnl5EHGRuFXMwsvYrxgj47xl/yUSu0QxSVqImPupWAueNtvKPkIIn6tW0CS3ZWKnh
+	 74hWmsLUjgR4UIz+pTm+Jo+kh4U4o8TOVAXcns87iJdpQrtVzBcvRQXokGDwul299B
+	 AmSbgwKdRResw==
+Message-ID: <sashiko-outbox-283259@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3] sparc64: vdso: Flush the D-cache after updating the
+ time data
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Stian Halseth" <stian@itx.no>
+Cc: sparclinux@vger.kernel.org
+In-Reply-To: <20261221200901.515739-1-stian@itx.no>
+References: <20261221200901.515739-1-stian@itx.no>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: sparclinux@vger.kernel.org
 List-Id: <sparclinux.vger.kernel.org>
 List-Post: <mailto:sparclinux@vger.kernel.org>
@@ -62,70 +60,87 @@ List-Unsubscribe: <mailto:sparclinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:sparclinux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Mon, 21 Dec 2026 20:31:58 +0000
 
-The vDSO time data page is written through the kernel linear mapping.
-Userspace reads it through a mapping that is placed without colour
-alignment. The L1 D-cache on sun4u is virtually indexed. When the two
-addresses differ in colour, the stores of the timekeeping CPU leave
-stale lines behind the user alias in its own D-cache.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] sparc64: vdso: over-broad full-page D-cache flush under
+  tkd->lock
+- [Low] time/vsyscall: preemption race before local flush in
+  update_vsyscall_tz()
+--
 
-The seqcount does not catch this. The line with seq and the lines with
-the clock data are refreshed independently. A reader can see an even,
-unchanged seq together with a mix of old and new fields.
+commit 555faacd4e826ad1172dc8e750d10ac1f2d2d243
+Author: Stian Halseth <stian@itx.no>
 
-On a Sun Fire V240 clock_gettime(CLOCK_MONOTONIC) through the vDSO is
-then wrong for most calls on the tick CPU, by up to a second. It
-happens in about half of all processes, those that got the other colour
-at exec. The syscall is correct. A deadline computed from the vDSO can
-already be in the past when the kernel gets it. The InnoDB log governor
-thread in MySQL spins on ETIMEDOUT this way.
+sparc64: vdso: Flush the D-cache after updating the time data
 
-Flush the page after every update, as arm does. On sun4v
-flush_dcache_folio() does nothing, since the caches there are
-physically indexed.
+This patch adds arch/sparc/include/asm/vdso/vsyscall.h defining
+__arch_sync_vdso_time_data() to call flush_dcache_page() on the vDSO time
+data page so sun4u VIPT D-cache aliases do not serve stale timekeeping
+data to userspace.
 
-Fixes: 9a08862a5d2e ("vDSO for sparc")
-Fixes: 7c5fc16c7a56 ("sparc64: vdso: Switch to the generic vDSO library")
-Closes: https://github.com/sparclinux/issues/issues/94
-Signed-off-by: Stian Halseth <stian@itx.no>
----
-v3: rebased onto v7.4. The header that v2 added a declaration to is
-    gone. The hook is now a static inline in a new asm/vdso/vsyscall.h,
-    as on arm.
-    Tested again on a Sun Fire V240. v7.4 has up to 98% wrong vDSO
-    readings, with the patch none.
-    Dropped the tags from Thomas and Imre since the code changed.
-    v7.1 to v7.3 need the v2 form.
-v2: https://lore.kernel.org/all/20260925080250.2874750-1-stian@itx.no/
- arch/sparc/include/asm/vdso/vsyscall.h | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
- create mode 100644 arch/sparc/include/asm/vdso/vsyscall.h
+> diff --git a/arch/sparc/include/asm/vdso/vsyscall.h b/arch/sparc/include/=
+asm/vdso/vsyscall.h
+> new file mode 100644
+> index 0000000000000..9567c3cd349c1
+> --- /dev/null
+> +++ b/arch/sparc/include/asm/vdso/vsyscall.h
+> @@ -0,0 +1,16 @@
+> +/* SPDX-License-Identifier: GPL-2.0 */
+> +#ifndef _ASM_SPARC_VDSO_VSYSCALL_H
+> +#define _ASM_SPARC_VDSO_VSYSCALL_H
+> +
+> +#include <vdso/datapage.h>
+> +#include <asm/cacheflush.h>
+> +
+> +/* The user mapping may alias the kernel one in the VIPT D-cache. */
+> +static __always_inline
+> +void __arch_sync_vdso_time_data(struct vdso_time_data *vdata)
+> +{
+> +	flush_dcache_page(virt_to_page(vdata));
+> +}
 
-diff --git a/arch/sparc/include/asm/vdso/vsyscall.h b/arch/sparc/include/asm/vdso/vsyscall.h
-new file mode 100644
-index 000000000..9567c3cd3
---- /dev/null
-+++ b/arch/sparc/include/asm/vdso/vsyscall.h
-@@ -0,0 +1,16 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+#ifndef _ASM_SPARC_VDSO_VSYSCALL_H
-+#define _ASM_SPARC_VDSO_VSYSCALL_H
-+
-+#include <vdso/datapage.h>
-+#include <asm/cacheflush.h>
-+
-+/* The user mapping may alias the kernel one in the VIPT D-cache. */
-+static __always_inline
-+void __arch_sync_vdso_time_data(struct vdso_time_data *vdata)
-+{
-+	flush_dcache_page(virt_to_page(vdata));
-+}
-+#define __arch_sync_vdso_time_data __arch_sync_vdso_time_data
-+
-+#endif /* _ASM_SPARC_VDSO_VSYSCALL_H */
+[Severity: Medium]
+Does flushing the entire 8KB page with flush_dcache_page() add unnecessary
+IRQ-off latency under tkd->lock on every timer tick?
 
-base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
--- 
-2.43.0
+timekeeping_update_from_shadow() calls update_vsyscall() with tkd->lock
+held (IRQs disabled) and tkd->seq odd, stalling concurrent ktime_get*()
+readers on other CPUs.
 
+On Cheetah/Cheetah+, __cheetah_flush_dcache_page() issues 256
+ASI_DCACHE_INVALIDATE stores paired with pipeline-draining membar #Sync
+barriers across the full 8KB page; on Spitfire, __flush_dcache_page()
+scans all 512 L1 D-cache tag entries.
+
+struct vdso_time_data is only about 2.3KB, and a regular tick only updates
+clock_data[0..1] and hrtimer_res, leaving over 70% of the page unused.
+Bounding the flush to sizeof(*vdata) (for instance via
+__flush_dcache_range() on Cheetah/Cheetah+) would cut time under tkd->lock.
+
+[Severity: Low]
+Can preemption in update_vsyscall_tz() migrate the task away from the
+writing CPU before flush_dcache_page() runs?
+
+do_sys_settimeofday64() calls update_vsyscall_tz() with preemption enabled
+and no lock held.  Because folio_flush_mapping() is NULL for
+vdso_data_pages, flush_dcache_folio() only flushes the local CPU's L1
+D-cache:
+
+CPU0                          CPU1
+do_sys_settimeofday64()
+  update_vsyscall_tz()
+    vdata->tz_* =3D ...
+    <migrated to CPU1>
+                                __arch_sync_vdso_time_data(vdata)
+                                  flush_dcache_page(...)  <-- flushes CPU1
+
+On SMP sun4u with CONFIG_PREEMPTION, an opposite-colour userspace reader
+on CPU0 calling vDSO gettimeofday() can then observe stale timezone fields
+until the next tick updates that cache line or it is evicted.  Disabling
+preemption across the stores and flush in update_vsyscall_tz() prevents it.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221200901.5157=
+39-1-stian@itx.no?part=3D1
