@@ -1,80 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.189.121.228
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797885966;
-	b=m7ZvN5dU0PCAPgi8yWq4yF3xks4ZkbaHyaUN1J3xGEAoaVhLAOux87dXiRPJpLvlwjJm
-	 cVyWB2mu1F6K0SSYmQa0DI0k34LAv0YSs8sqXUbIRBHE4X+TksULBpBYLBzJcHFoNdA0T
-	 8voeobwudWNtRMn6c5P0CWBuu2TSNq3MyI4LD/cR2aa7HIIbDIq4ApwosNCLCgRsVl/w5
-	 F++SYqge9WEUBIVV1/TpKhHbE/+ARreGr/P1EMdJ0ZGupwARvRy/fkP7Ff1XXsQPX7MHd
-	 hno5NlxRhV7Rwtj2NIyA1Zngovn1m+r3Tfc0NnGgTacfMKU65+KO4TAR7CzUwWD/6dg==
+	t=1797887263;
+	b=GXDeEGSrmroAfwhWwsL+tKIx3vOlml9XD9IOuDPGttZR1h8CxQHgvu5ArXzdr/qOq7pU
+	 gX7RaAplfL4r8Dsvwz0gbJ2pHuPrMFflcov/sR6/v1QZGsuzrSRkJHTAf6k47LJvjsBya
+	 mza7Y3Wquwgp44SdKEWbCNxcUvCg6p1YTAgJhQC4XuLM1RFcuERRU7btsNyhzkYecqHgQ
+	 NebR17zRaol8R/R/6D6G6YODKhz1uc4IsCSNCFDAwL8mrV8ifoaqWELAkNYCczCh3zKOB
+	 vCzQc1jySxl8AAzUiXH+a9zNAa9V1opyvPLdq/rXgJdTZPrVy0vVFbyFdU3vmIgV7IA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797885966;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=3rJ/vDIxL+3aVAuffDczarsAcnSKETuvYhIdAhB6iXo=;
-	b=Y9gNzJJjgMUUn6E0urWw+4XRk3ell89aEjB5UMxDEArQypwgXfiIwk8S/RpFTs9dYnjK
-	 ZcDdj1YxjWmnoclvQ9JLFTy9q3KWOvR7uJz2oiPV/c5hwX7eR/L7IWG6bKYWzUZhtm2RY
-	 lXV2tdCOUl3y1Qm7FzNqWVSUn2GzlnUM5vJG9GJXP5q7dpfhGKiD9d4665liiMIoHxFT1
-	 PB30sHkWeYAm+Smzgs74bSt2j/VjsJmIbvfayoNIdmMz7yW99cpqAfGeq8XW7bU8Nme9x
-	 tN5Mq1MkTv130B70x6S1RMLUDBHSjEwNKaD7KFulAH009OZLHu7bvn9TgzHTGuvJ9OA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797887263;
+	h=DMARC-Filter:Message-ID:DKIM-Signature:Subject:From:To:Cc:Date:
+	 In-Reply-To:References:Content-Type:MIME-Version;
+	bh=HodW36F2FY8Kx4+8TrJiM/m1Rp+Tnmr/G4cchVBMJOU=;
+	b=Z0UWm2qmghfSZkMTNmfjISXYezNuF3TXw9BvoFyexLAagmmZBr+/aPbo7r6s4asKct+h
+	 afTzXmMtvjN8RaYpyKwEd7wahbVWqBXFvwyKF7iKtuFP+F9TVep5zHkVEM8m5fJkUhh5V
+	 ztAiXLlGodxiF5WK1HYbykCUyIUqeX4kuTphO7bNQhq0jiPmqC4n6FEnJHjw0kQbnz8My
+	 UfFDygx+OR3qeaBD8xbzBal+8IztQKWfIwmbzRpVC+2VyPb7WUHOdV4ErRk30EYQu+ewg
+	 T71B9G0VLz6xsEBY1elRXZP3SwRza0r466DORT5uMJpqJscxhv1xrEJnWKOjO/EDzrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nRkkos1A;
-	arc=none smtp.remote-ip=192.198.163.7
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=itx.no;
+	spf=pass smtp.mailfrom=itx.no;
+	dkim=pass header.d=itx.no header.i=@itx.no header.a=rsa-sha256 header.s=mx.itx.no header.b=FIzUgVoo;
+	arc=none smtp.remote-ip=91.189.121.228
+Received: from mx.itxnorge.no (itx-kvm-14.itxnorge.no [91.189.121.228])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D797D606A31A;
-	Mon, 21 Dec 2026 20:46:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D797D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB897606A330
+	for <sparclinux@vger.kernel.org>; Mon, 21 Dec 2026 21:07:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB897606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=itx.no
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=itx.no
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nRkkos1A
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797885967; x=1829421967;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=3rJ/vDIxL+3aVAuffDczarsAcnSKETuvYhIdAhB6iXo=;
-  b=nRkkos1ALRFl2vIhgfL8D4/fbxwryAWnMf2G+YUtuc7TYgAzFkaaiZdl
-   R0aXoXj9jbemzpjfCc7P+iyxph16kbN0W0E8uwcsE2GHOGPlUoQ7wPGnP
-   8XdPo3oJPMDr0+Wff7f2rwZ8Q9FLapntYOmVVrrCaFmgc2+H3QXdNBa+/
-   aITwkQ4a2DB/UcYeHWi9SI4M7PWDGS9Sg7h3H+jv227ZidXpbz2T8IZYT
-   h5yXNyOB4UFqWra+dLI0L+d0XuCNVZ5W4LgDx+H9xltlwxCFExJGsDFqe
-   ViUPyzUt+7Jp8lL29+2i9EURylcH1Jj05T2TCnyDMFXfSwY0E1Yaol9tP
-   Q==;
-X-CSE-ConnectionGUID: 4mfSzkllTmupBly8XB17qA==
-X-CSE-MsgGUID: q3XEg5QLTU+zY2avhQ4/cg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6846810"
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="6846810"
-Received: from orviesa001.jf.intel.com ([10.64.159.141])
-  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 12:46:06 -0800
-X-CSE-ConnectionGUID: afyBER+5RFSctHdklUMDJA==
-X-CSE-MsgGUID: XF+FjwIdQRuVB8cQ1ry2ww==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="19079921"
-Received: from lkp-server01.sh.intel.com (HELO b8d787386343) ([10.239.97.150])
-  by orviesa001.jf.intel.com with ESMTP; 21 Dec 2026 12:46:04 -0800
-Received: from kbuild by b8d787386343 with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xfkGe-000000002pL-2L2R;
-	Mon, 21 Dec 2026 20:46:00 +0000
-Date: Tue, 22 Dec 2026 04:45:11 +0800
-From: kernel test robot <lkp@intel.com>
-To: Jan Engelhardt <jengelh@inai.de>, sparclinux@vger.kernel.org
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
-	glaubitz@physik.fu-berlin.de, stian@itx.no, davem@davemloft.net,
-	unixpro1970@gmail.com, andreas@gaisler.com
-Subject: Re: [PATCH v4] sparc: populate sysfs cache topology information on
- sun4v
-Message-ID: <20261222044143.Xf13tVqp-lkp@intel.com>
-References: <20261221153658.13967-1-jengelh@inai.de>
+	dkim=pass (1024-bit key) header.d=itx.no header.i=@itx.no header.a=rsa-sha256 header.s=mx.itx.no header.b=FIzUgVoo
+Message-ID: <d30abd2bb3d572931de9e83b29a49df2db7b9f85.camel@itx.no>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=itx.no; s=mx.itx.no;
+	t=1797887260;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=HodW36F2FY8Kx4+8TrJiM/m1Rp+Tnmr/G4cchVBMJOU=;
+	b=FIzUgVooLS6ZECyMAACrbVa0pM+twzQ4ErPZOl8sQKS8s6vRpmLsF4NotSRE8irahE7Rxm
+	bRNPiwCcStA76CREZ2ZBinzR1xAdvBN/GMeIZsc0R76Nr5sS1H8TIT79fLIkkqy9XcUhZj
+	lqt4MN70wWhPQEg4HveCJSN6U2aIZow=
+Subject: Re: [PATCH v3] sparc64: vdso: Flush the D-cache after updating the
+ time data
+From: Stian Halseth <stian@itx.no>
+To: sashiko-reviews@lists.linux.dev
+Cc: sparclinux@vger.kernel.org
+Date: Mon, 21 Dec 2026 22:07:39 +0100
+In-Reply-To: <sashiko-outbox-283259@kernel.org>
+References: <20261221200901.515739-1-stian@itx.no>
+	 <sashiko-outbox-283259@kernel.org>
+Content-Type: multipart/signed; micalg="pgp-sha512";
+	protocol="application/pgp-signature"; boundary="=-CfpfNP5Rm3kzHg7AH+gY"
 X-Mailing-List: sparclinux@vger.kernel.org
 List-Id: <sparclinux.vger.kernel.org>
 List-Post: <mailto:sparclinux@vger.kernel.org>
@@ -84,38 +62,50 @@ List-Unsubscribe: <mailto:sparclinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:sparclinux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261221153658.13967-1-jengelh@inai.de>
 
-Hi Jan,
 
-kernel test robot noticed the following build warnings:
+--=-CfpfNP5Rm3kzHg7AH+gY
+Content-Type: text/plain; charset="ISO-8859-1"
+Content-Transfer-Encoding: quoted-printable
 
-[auto build test WARNING on v7.4]
-[also build test WARNING on linus/master next-20261221]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
+On Mon, 2026-12-21 at 20:31 +0000, sashiko-bot@kernel.org wrote:
+>=20
+> [Severity: Medium]
+> Does flushing the entire 8KB page with flush_dcache_page() add unnecessar=
+y
+> IRQ-off latency under tkd->lock on every timer tick?
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Jan-Engelhardt/sparc-populate-sysfs-cache-topology-information-on-sun4v/20261221-163548
-base:   v7.4
-patch link:    https://lore.kernel.org/r/20261221153658.13967-1-jengelh%40inai.de
-patch subject: [PATCH v4] sparc: populate sysfs cache topology information on sun4v
-config: sparc-allnoconfig (https://download.01.org/0day-ci/archive/20261222/20261222044143.Xf13tVqp-lkp@intel.com/config)
-compiler: sparc-linux-gcc (GCC) 16.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261222/20261222044143.Xf13tVqp-lkp@intel.com/reproduce)
+It flushes more than it has to, yes. It is the same call arm uses, and
+v2 did the same. I have not measured what it costs on sun4u. I would
+rather keep the fix simple and look at a narrower flush separately, if
+the cost turns out to matter.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261222044143.Xf13tVqp-lkp@intel.com/
+>=20
+> [Severity: Low]
+> Can preemption in update_vsyscall_tz() migrate the task away from the
+> writing CPU before flush_dcache_page() runs?
 
-All warnings (new ones prefixed by >>):
+Yes, I think that can happen. flush_dcache_page() only flushes the
+local CPU for this page. The other callers run with interrupts off.
+update_vsyscall_tz() does not.
 
->> Warning: arch/sparc/kernel/prom_common.c:118 This comment starts with '/**', but isn't a kernel-doc comment. Refer to Documentation/doc-guide/kernel-doc.rst
-    * Called from from drivers/base/cacheinfo.c meant to set
+It only affects the two timezone fields. I'd rather skip this one,
+but I could make a patch that disables preemption around the stores
+and the sync in update_vsyscall_tz(). Leaving that for the maintainers
+to decide.
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+/Stian
+
+--=-CfpfNP5Rm3kzHg7AH+gY
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: This is a digitally signed message part
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQTK1ph9OaYoND1R57zoeAEuJe36VgUCaymVGwAKCRDoeAEuJe36
+Vi54AQCTG+C26c41Hy0ZvTPWyH+AouUm0qYver51gubqxx2JIQEAhTiTYOpAzCac
+R4M9IZ1afdMa76f6Ll8R2sT0vo+j1wg=
+=3jOp
+-----END PGP SIGNATURE-----
+
+--=-CfpfNP5Rm3kzHg7AH+gY--
