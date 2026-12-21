@@ -1,53 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.212.145
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797867427;
-	b=sYSWK+M6WR1X4HrLK9BM+b1pVCDm+3deq2MmGxNMHRSH4yQ4djJixCIc3VUCch+QhMRg
-	 uRnXJmhpJTMj/FMQ+Qs9ABzy9n1gRpSyC08aA9oHgSm9M9ycNUsirBHbOFHH/d063KfHz
-	 aSGbSscqQEyrxPNa98InUjO91BSx/ZqowAl5uFIj6rOpANRlmIP4p8bom1ZWpZ+QSPEWs
-	 rfWBc9SrypZHsylO8P+/UZg9ryxa7WsOY81y9s1x39gDJo/frYZB+Qt4+Uka1ey96HjpN
-	 oQCkfaRVFjXht0PGQwyiyCNE/hHWKoZf7s6eWnR9yepkV/3gXFyaAwz69RoGp9Ub6aA==
+	t=1797868514;
+	b=fNZjPh35m94Yw22foWUhrl6ke2LK+vbA0PpO3U08Vlr0tZXCLGoCXY8gl/5I3tNXt5A7
+	 LFPZbTd/WEVLZHcguIDd73hQZc++Gj4OfPhmfSuPhbSCgY3gYzY/5tsZC1PcfEvSKzB72
+	 CSZj7pl2kz8ZcrQEorWzPcN8iQ7dFrlpMId03t+9o6k/SQHDYSdgNWMDwTptPEZh733JF
+	 QECUPTFv82cNvUdPPZDPIR7oX/IH8aQoltnvV/rYZbsqQbK0ijvQ9cevfk3JeObCsYnfg
+	 9JXF/qN58w0Xuyz6GHR/PPruWRX4EkmcVA1ZGncYsZqvK0B9zmr1Y0MGyq9Q9TSvkiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797867427;
-	h=DMARC-Filter:Received:X-Spam-Checker-Version:X-Spam-Level:
-	 X-Spam-Status:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=9kfPx7Pm+ophPXTHZROZdeOyaecRqyqD/vVPV1BJX5k=;
-	b=tFkFSbUxTKd9a/q6vJXrwRAtt3E0eAaajypWZhkeONobwaTJHJGo5jv9lh341cQgB4B/
-	 v8/jxuVRFs8sIlYXdibUfsTeFFvFUr8tboTxf9Pj2JL+Ido/g7el0E3ts3zCnStwrqRpk
-	 Hjo500fR1KtzBkpTqnrr7QoFm+3bwe9mIy54XCuMKw3e1O7yvKvhqq3wG5puQJvEnh+zN
-	 QqF896gKVlW1AifMYxTNtVZ+bKpBm1eamb1JTsDNHdzNYZX9cjLOZBznlvLtZy4whSIgD
-	 stOnBTC1f0Wf19Qby9TJORO1yfie/KRkRnXTtV8nhICFzX7/zwF/n5zQTGNDRnVVJbg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797868514;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=6CfNc0uVJ0YQUUVhZg2B05I988DiwzP610QGK/B6BVQ=;
+	b=f/R7eoxvFZGkvjvw6tmRTxb6+DQu4vGCzUDzoAWsBtUqHjq/C6vJ25wkj4KKPDLdhr1q
+	 iBJk8OAy+MHpBWZwriFh4W8uQZKc0ALU28mF1/3Ft23BZJ2uFJbh2GuoenSGFyc+YPgyQ
+	 1Y+j4K/12cbb99nH0EER9M4KuA5V2BVcyxegpA4n8WvLxfKi39FsawaJctpDV30KWuAUn
+	 4N6r81lpUHInqxMbwT0kAV56TUbsLU0DIFcM7wxkIq6IEkwME8LfqNzoPl3kVYnD2lYb8
+	 x0wWf0cPLbqUXsGL3Uv6kxeWeclev3F8MGRDWr0zAf0sdtgfgKHoUZ5rd7hqWkxZd4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=inai.de;
-	spf=pass smtp.mailfrom=inai.de;
-	arc=none smtp.remote-ip=144.76.212.145
-Received: from a3.inai.de (a3.inai.de [144.76.212.145])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UAhpoYho;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3F49606A31A;
-	Mon, 21 Dec 2026 15:37:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3F49606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=inai.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inai.de
-Received: by a3.inai.de (Postfix, from userid 65534)
-	id 3DB851003C54BE; Mon, 21 Dec 2026 16:36:59 +0100 (CET)
-X-Spam-Level: 
-Received: from a4.inai.de (a4.inai.de [IPv6:2a01:4f8:202:600a::a4])
-	by a3.inai.de (Postfix) with ESMTP id AD7371003C54BE;
-	Mon, 21 Dec 2026 16:36:58 +0100 (CET)
-From: Jan Engelhardt <jengelh@inai.de>
-To: sparclinux@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	glaubitz@physik.fu-berlin.de,
-	stian@itx.no,
-	davem@davemloft.net,
-	unixpro1970@gmail.com,
-	andreas@gaisler.com
-Subject: [PATCH v4] sparc: populate sysfs cache topology information on sun4v
-Date: Mon, 21 Dec 2026 16:35:48 +0100
-Message-ID: <20261221153658.13967-1-jengelh@inai.de>
-X-Mailer: git-send-email 2.56.1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E00D606A336
+	for <sparclinux@vger.kernel.org>; Mon, 21 Dec 2026 15:55:14 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UAhpoYho
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C34241F000DC;
+	Mon, 21 Dec 2026 15:55:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797868513;
+	bh=6CfNc0uVJ0YQUUVhZg2B05I988DiwzP610QGK/B6BVQ=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=UAhpoYho6TDwRj9HzD4IiJ1sYDzNJ0rRRwdoZXIyFCqqewmj7VuWRE9Mhru9IsK9o
+	 l9yEe7pjeQpRJ2Aqg+0pba4e7wn6njcMNEkAkGhGjKrTAPN2YKJkGTmADV/MdYVDFS
+	 xsvXjpMJcPwhY4e+PM5fUfVtvlixi1Gv1NInW+XJEUwvjMqMub8tl39y4ShryfI+al
+	 EsYi3hBjHl/q9Xy0s2E22xNi5vImYO1dN8PcQEcfrbWClV9ZbHFHfe2jCHKrxGApNH
+	 hyKr9AX3xoYSX5DLEb0mZbBhji5Xs1gzDr/kCUsn/uDdBSLxyL11+EZAr1B0kK/Atl
+	 0YcdkQMqSIO7g==
+Message-ID: <sashiko-outbox-281901@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4] sparc: populate sysfs cache topology information on
+ sun4v
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jan Engelhardt" <jengelh@inai.de>, sparclinux@vger.kernel.org
+In-Reply-To: <20261221153658.13967-1-jengelh@inai.de>
+References: <20261221153658.13967-1-jengelh@inai.de>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: sparclinux@vger.kernel.org
 List-Id: <sparclinux.vger.kernel.org>
 List-Post: <mailto:sparclinux@vger.kernel.org>
@@ -57,425 +59,328 @@ List-Unsubscribe: <mailto:sparclinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:sparclinux+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Mon, 21 Dec 2026 15:55:13 +0000
 
-The SPARC port (arch/sparc/) originally invented its own way of
-reporting cache sizes for Linux version 2.6.22, by providing e.g.
-/sys/devices/system/cpu/cpu0/l1_icache_size. lscpu (util-linux 2.37)
-gained code just to read these SPARC-specific sysfs files.
+Thank you for your contribution! Sashiko AI review found 12 potential
+issues to consider:
+- [High] sparc: mdesc_cache_walk() resets num_leaves on fill pass
+  causing -ELOOP
+- [High] sparc: C99 declarations in mdesc.c break gnu89 kernel
+  compilation
+- [High] sparc: undefined cmp_int() and C99 declarations break build
+- [Medium] sparc: mdesc_cache_walk() error path leaves fw_token and
+  unsorted leaves
+- [Medium] sparc: mdesc_cache_set_shared() desynchronizes sibling
+  shared_cpu_map
+- [Medium] sparc: mdesc_cache_walk() misses direct cache arcs and
+  exec_unit nodes
+- [Medium] sparc: mdesc_cache_walk() breaks !CONFIG_SMP on non-zero boot
+  CPU ID
+- [Medium] sparc: TOCTOU race with mdesc_update() leaks bogus fw_token
+  on error
+- [Medium] sparc: O(N*M) MDESC scans and unmemoized cache DAG walks per
+  CPU
+- [Medium] sparc: un-deduplicated DAG counting over-allocates cacheinfo
+  arrays
+- [Low] sparc: malformed kernel-doc comments trigger W=3D1 build warnings
+- [Low] sparc: large struct cacheinfo on stack in cache_leaf_swap()
+--
 
-The Linux kernel gained a generic cacheinfo reporting mechanism
-(drivers/base/cacheinfo.c) in v3.19, but arch/sparc's sysfs files
-were not unified into it, unfortunately.
+commit 7bc56dfe8d72705a8dc6d3b94c358cef6a52f34b
+Author: Jan Engelhardt <jengelh@inai.de>
 
-Because the SPARC sysfs files convey no information about the shared
-nature of caches, lscpu (util-linux 2.42) overreports cache numbers.
-For example, on a T5240 machine:
+sparc: populate sysfs cache topology information on sun4v
 
-```
-Model name:            UltraSparc T2 (Niagara2)
-  Thread(s) per core:  4
-  Core(s) per socket:  16
-  Socket(s):           2
-  Flags:               sun4v
-Caches (sum of all):
-  L1d:                 1 MiB (128 instances)
-  L1i:                 2 MiB (128 instances)
-  L2:                  512 MiB (128 instances)
-```
+This commit implements init_cache_level() and populate_cache_leaves() for
+sun4v by walking Machine Description (MDESC) cpu, exec-unit, and cache nodes
+to populate generic sysfs cacheinfo entries and shared_cpu_map bitmasks.
 
-The SPARC port also lacked reporting L3 caches, present in the
-Oracle S3 and Fujitsu SPARC64 XII cores (machines: Oracle T4
-onwards and Fujitsu M12, respectively.)
+> diff --git a/arch/sparc/kernel/mdesc.c b/arch/sparc/kernel/mdesc.c
+> index 8e645ddac58e2..e0092cc25be93 100644
+> --- a/arch/sparc/kernel/mdesc.c
+> +++ b/arch/sparc/kernel/mdesc.c
 
-On a SPARC S7-2:
+[ ... ]
 
-```
-Model name:            SPARC-S7 (Sonoma)
-  Thread(s) per core:  8
-  Core(s) per socket:  8
-  Socket(s):           2
-  Flags:               sun4v
-Caches (sum of all):
-  L1d:                 256 KiB (16 instances)
-  L1i:                 256 KiB (16 instances)
-  L2:                  2 MiB (8 instances)
-```
+> @@ -1243,6 +1244,220 @@ void mdesc_fill_in_cpu_data(cpumask_t *mask)
+>  	smp_fill_in_sib_core_maps();
+>  }
+> =20
+> +/**
+> + * Return the MDESC node for a "cpu" object whose "id" property
+> + * matches @cpuid.
+> + */
 
-This patch implements population of the sysfs cacheinfo structures
-for sun4v. The proper amount is now reflected in lscpu's output:
+[Severity: Low]
+This comment and the other five /** comment blocks added by this patch
+(above mdesc_cache_fill(), mdesc_cache_set_shared(), mdesc_cache_record(),
+mdesc_cache_walk(), and init_cache_level() in prom_common.c) trigger
+scripts/kernel-doc warnings on W=3D1 builds because they lack kernel-doc
+function headers and parameter descriptions.  The init_cache_level() comment
+also repeats "from from".  Using plain /* openers avoids the W=3D1 warnings.
 
-```
-<<T5240>>
-Caches (sum of all):
-  L1d:                 128 KiB (16 instances)
-  L1i:                 256 KiB (16 instances)
-  L2:                  8 MiB (2 instances)
+> +static u64 mdesc_find_cpu(struct mdesc_handle *mdh, int cpuid)
+> +{
+> +	u64 iter;
+> +	mdesc_for_each_node_by_name(mdh, iter, "cpu") {
+> +		const u64 *id =3D mdesc_get_property(mdh, iter, "id", NULL);
+> +		if (id !=3D NULL && *id =3D=3D cpuid)
+> +			return iter;
+> +	}
+> +	return MDESC_NODE_NULL;
+> +}
 
-<<S7-2>>
-  L1d:                 256 KiB (16 instances)
-  L1i:                 256 KiB (16 instances)
-  L2d:                 2 MiB (8 instances)
-  L2i:                 1 MiB (4 instances)
-  L3:                  32 MiB (4 instances)
-```
+[Severity: Medium]
+Can this scale poorly during boot on large sun4v systems?
 
-Signed-off-by: Jan Engelhardt <jengelh@inai.de>
----
-This is v4:
-* Delete unused cpuinfo_sparc::mdesc_node
-* Delete logic for "boot CPU (logical id 0) might not be cpu0 in firmware",
-  this goes way beyond the scope of this patch
-* Reset cc->num_leaves
+cacheinfo_sysfs_init() runs detect_cache_attributes() for every online CPU,
+and each CPU calls mdesc_find_cpu() twice, linearly scanning the MDESC from
+node 0 for O(N * M) work across N strands and M MDESC nodes.
 
-v3:
-//Message-ID: <20261028010100.24792-1-jengelh@inai.de>
-//Lore: https://lore.kernel.org/sparclinux/20261028010100.24792-1-jengelh@inai.de/
-* Resolved the issue that only the first cache of any integer unit
-  was looked at.
-* Resolved the issue that only the first integer unit of any strand
-  was looked at.
-* Resolved the issue that only integer units were considered for caches.
-* No more duplicated cache entries under
-  /sys/devices/system/cpu/cpu0/cache/indexN.
-* No longer keep unstable MDESC node ids around past their lifetime.
+In addition, mdesc_cache_record() does not return early when seen_cache() is
+true (nor deduplicate on the counting pass), and mdesc_cache_set_shared()
+recursively walks backward cache arcs without visited-node tracking for eve=
+ry
+sharing CPU.  On systems with hundreds to 4096 strands this performs millio=
+ns
+of redundant MDESC scans during boot.
 
-v2:
-//Message-ID: <20261026193421.20404-1-jengelh@inai.de>
-* Rewalk MDESC rather than sourcing cache info from struct cpuinfo_sparc.
-* Support L3 caches found on SPARC T4 and later machine models.
+[ ... ]
 
-v1:
-//Message-ID: <20261018222723.43442-1-jengelh@inai.de>
+> +			if (strcmp(tg_name, "cpu") !=3D 0)
+> +				continue;
+> +			const u64 *id =3D mdesc_get_property(mdh, cpu_node, "id", NULL);
+> +			if (id =3D=3D NULL)
+> +				continue;
+> +			if (id !=3D NULL && *id < maxcpus)
+> +				cpumask_set_cpu(*id, &leaf->shared_cpu_map);
 
- arch/sparc/include/asm/mdesc.h  |   2 +
- arch/sparc/kernel/mdesc.c       | 215 ++++++++++++++++++++++++++++++++
- arch/sparc/kernel/prom_common.c |  53 ++++++++
- 3 files changed, 270 insertions(+)
+[Severity: Medium]
+Does this desynchronize shared_cpu_map across sibling CPUs during CPU
+hotplug or when booting with offline CPUs?
 
-diff --git a/arch/sparc/include/asm/mdesc.h b/arch/sparc/include/asm/mdesc.h
-index ec31a06d04cc..71e77641f158 100644
---- a/arch/sparc/include/asm/mdesc.h
-+++ b/arch/sparc/include/asm/mdesc.h
-@@ -90,6 +90,8 @@ u64 mdesc_get_node(struct mdesc_handle *hp, const char *node_name,
- int mdesc_get_node_info(struct mdesc_handle *hp, u64 node,
- 			const char *node_name, union md_node_info *node_info);
- 
-+int mdesc_cache_walk(unsigned int cpuid, bool fill_it);
-+
- void mdesc_fill_in_cpu_data(cpumask_t *mask);
- void mdesc_populate_present_mask(cpumask_t *mask);
- void mdesc_get_page_sizes(cpumask_t *mask, unsigned long *pgsz_mask);
-diff --git a/arch/sparc/kernel/mdesc.c b/arch/sparc/kernel/mdesc.c
-index ecd6c8ae49c7..a065e25491ce 100644
---- a/arch/sparc/kernel/mdesc.c
-+++ b/arch/sparc/kernel/mdesc.c
-@@ -11,6 +11,7 @@
- #include <linux/mm.h>
- #include <linux/miscdevice.h>
- #include <linux/memblock.h>
-+#include <linux/cacheinfo.h>
- #include <linux/export.h>
- #include <linux/refcount.h>
- 
-@@ -1242,6 +1243,220 @@ void mdesc_fill_in_cpu_data(cpumask_t *mask)
- 	smp_fill_in_sib_core_maps();
- }
- 
-+/**
-+ * Return the MDESC node for a "cpu" object whose "id" property
-+ * matches @cpuid.
-+ */
-+static u64 mdesc_find_cpu(struct mdesc_handle *mdh, int cpuid)
-+{
-+	u64 iter;
-+	mdesc_for_each_node_by_name(mdh, iter, "cpu") {
-+		const u64 *id = mdesc_get_property(mdh, iter, "id", NULL);
-+		if (id != NULL && *id == cpuid)
-+			return iter;
-+	}
-+	return MDESC_NODE_NULL;
-+}
-+
-+/**
-+ * Obtain the properties of a given MDESC cache object node and fill in the
-+ * Linux representation (struct cacheinfo) for it.
-+ */
-+static void mdesc_cache_fill(struct mdesc_handle *mdh, u64 cache_node,
-+			     struct cacheinfo *leaf)
-+{
-+	int type_len;
-+	const u64 *level      = mdesc_get_property(mdh, cache_node, "level", NULL);
-+	const u64 *size       = mdesc_get_property(mdh, cache_node, "size", NULL);
-+	const u64 *line_size  = mdesc_get_property(mdh, cache_node, "line-size", NULL);
-+	const u64 *assoc      = mdesc_get_property(mdh, cache_node, "associativity", NULL);
-+	const char *type_list = mdesc_get_property(mdh, cache_node, "type", &type_len);
-+
-+	/*
-+	 * fw_token is only temporary. It will be cleared again before the
-+	 * MDESC is unpinned.
-+	 */
-+	leaf->fw_token = (void *)(uintptr_t)cache_node;
-+	leaf->level = *level;
-+	if (type_list != NULL) {
-+		bool i = of_find_in_proplist(type_list, "instn", type_len);
-+		bool d = of_find_in_proplist(type_list, "data", type_len);
-+		if (i && d)
-+			leaf->type = CACHE_TYPE_UNIFIED;
-+		else if (i)
-+			leaf->type = CACHE_TYPE_INST;
-+		else if (d)
-+			leaf->type = CACHE_TYPE_DATA;
-+	}
-+	if (size != NULL)
-+		leaf->size = *size;
-+	if (line_size != NULL)
-+		leaf->coherency_line_size = *line_size;
-+	if (assoc != NULL)
-+		leaf->ways_of_associativity = *assoc;
-+	if (leaf->coherency_line_size != 0 && leaf->ways_of_associativity != 0)
-+		leaf->number_of_sets = leaf->size / leaf->coherency_line_size /
-+				       leaf->ways_of_associativity;
-+}
-+
-+/**
-+ * Populate the sharedness bitmap of a given struct cacheinfo by walking up the
-+ * cache chain again and finding all CPUs.
-+ */
-+static void mdesc_cache_set_shared(struct mdesc_handle *mdh, u64 cache_node,
-+				   struct cacheinfo *leaf)
-+{
-+	unsigned int maxcpus = num_possible_cpus();
-+	u64 sup_iter, cpu_iter;
-+
-+	mdesc_for_each_arc(sup_iter, mdh, cache_node, MDESC_ARC_TYPE_BACK) {
-+		u64 sup_node = mdesc_arc_target(mdh, sup_iter);
-+		const char *tg_name = mdesc_node_name(mdh, sup_node);
-+
-+		if (strcmp(tg_name, "cache") == 0)
-+			mdesc_cache_set_shared(mdh, sup_node, leaf);
-+		if (strcmp(tg_name, "exec-unit") != 0)
-+			continue;
-+
-+		mdesc_for_each_arc(cpu_iter, mdh, sup_node, MDESC_ARC_TYPE_BACK) {
-+			u64 cpu_node = mdesc_arc_target(mdh, cpu_iter);
-+			tg_name = mdesc_node_name(mdh, cpu_node);
-+
-+			if (strcmp(tg_name, "cpu") != 0)
-+				continue;
-+			const u64 *id = mdesc_get_property(mdh, cpu_node, "id", NULL);
-+			if (id == NULL)
-+				continue;
-+			if (id != NULL && *id < maxcpus)
-+				cpumask_set_cpu(*id, &leaf->shared_cpu_map);
-+		}
-+	}
-+}
-+
-+static bool seen_cache(const struct cacheinfo *leaf, size_t n, u64 node)
-+{
-+	while (n-- > 0)
-+		if ((uintptr_t)leaf[n].fw_token == node)
-+			return true;
-+	return false;
-+}
-+
-+/**
-+ * For a given MDESC "cache" object node, copy properties, and recursively
-+ * search for lower-level caches.
-+ */
-+static int mdesc_cache_record(struct mdesc_handle *mdh, u64 cache_node,
-+			      unsigned int cpuid, unsigned int *leaf_count,
-+			      bool fill_it)
-+{
-+	const u64 *level = mdesc_get_property(mdh, cache_node, "level", NULL);
-+	struct cpu_cacheinfo *cc;
-+	u64 iter;
-+
-+	if (level == NULL)
-+		return -ENOENT;
-+	cc = get_cpu_cacheinfo(cpuid);
-+	if (fill_it) {
-+		if (*leaf_count >= cc->num_leaves) {
-+			/*
-+			 * 1. Sudden MDESC change between init_cache_level
-+			 * and populate_cache_leaves, or 2. programming
-+			 * errors.
-+			 */
-+			pr_err("%s: tried to populate more cacheinfos than "
-+			       "allocated.\n", __func__);
-+			return -ELOOP;
-+		}
-+		if (!seen_cache(cc->info_list, *leaf_count, cache_node)) {
-+			struct cacheinfo *ci = &cc->info_list[(*leaf_count)++];
-+			mdesc_cache_fill(mdh, cache_node, ci);
-+			mdesc_cache_set_shared(mdh, cache_node, ci);
-+			cc->cpu_map_populated = true;
-+		}
-+	} else {
-+		++cc->num_leaves;
-+		if (cc->num_levels < *level)
-+			cc->num_levels = *level;
-+	}
-+
-+	mdesc_for_each_arc(iter, mdh, cache_node, MDESC_ARC_TYPE_FWD) {
-+		u64 sub_node = mdesc_arc_target(mdh, iter);
-+		const char *sub_name = mdesc_node_name(mdh, sub_node);
-+		int ret;
-+
-+		if (strcmp(sub_name, "cache") != 0)
-+			continue;
-+		ret = mdesc_cache_record(mdh, sub_node, cpuid,
-+					 leaf_count, fill_it);
-+		if (ret != 0)
-+			return ret;
-+	}
-+	return 0;
-+}
-+
-+static void reset_cacheinfo(unsigned int cpuid)
-+{
-+	struct cpu_cacheinfo *cc = get_cpu_cacheinfo(cpuid);
-+	cc->num_leaves = 0;
-+}
-+
-+/**
-+ * For a given Linux CPU @cpuid (hardware strand), find the corresponding "cpu"
-+ * object node in the MDESC, and from there follow pointers to "exec-unit"
-+ * object nodes and, subsequently, "cache" object nodes.
-+ */
-+int mdesc_cache_walk(unsigned int cpuid, bool fill_it)
-+{
-+	unsigned int leaf_count = 0;
-+	struct mdesc_handle *mdh = mdesc_grab();
-+	u64 cpu_node, eu_arc;
-+	int ret = 0;
-+
-+	if (mdh == NULL)
-+		return -ENOENT;
-+
-+	cpu_node = mdesc_find_cpu(mdh, cpuid);
-+	if (cpu_node == MDESC_NODE_NULL) {
-+		mdesc_release(mdh);
-+		return -ENOENT;
-+	}
-+
-+	reset_cacheinfo(cpuid);
-+
-+	mdesc_for_each_arc(eu_arc, mdh, cpu_node, MDESC_ARC_TYPE_FWD) {
-+		u64 cache_arc;
-+		u64 eu_node = mdesc_arc_target(mdh, eu_arc);
-+		const char *node_name = mdesc_node_name(mdh, eu_node);
-+
-+		if (strcmp(node_name, "exec-unit") != 0)
-+			continue;
-+
-+		mdesc_for_each_arc(cache_arc, mdh, eu_node, MDESC_ARC_TYPE_FWD) {
-+			u64 cache_node = mdesc_arc_target(mdh, cache_arc);
-+			node_name = mdesc_node_name(mdh, cache_node);
-+			if (strcmp(node_name, "cache") != 0)
-+				continue;
-+			ret = mdesc_cache_record(mdh, cache_node, cpuid,
-+						 &leaf_count, fill_it);
-+			if (ret != 0)
-+				goto out;
-+		}
-+	}
-+
-+	if (fill_it) {
-+		/* Reduce count to actually populated slots. */
-+		struct cpu_cacheinfo *cc = get_cpu_cacheinfo(cpuid);
-+		cc->num_leaves = leaf_count;
-+
-+		/* We have the sharedness bitmaps and don't need fw_token. */
-+		for (size_t i = 0; i < cc->num_leaves; ++i)
-+			cc->info_list[i].fw_token = NULL;
-+	}
-+ out:
-+	mdesc_release(mdh);
-+	return ret;
-+}
-+
- /* mdesc_open() - Grab a reference to mdesc_handle when /dev/mdesc is
-  * opened. Hold this reference until /dev/mdesc is closed to ensure
-  * mdesc data structure is not released underneath us. Store the
-diff --git a/arch/sparc/kernel/prom_common.c b/arch/sparc/kernel/prom_common.c
-index d258fd10db01..808dc044514f 100644
---- a/arch/sparc/kernel/prom_common.c
-+++ b/arch/sparc/kernel/prom_common.c
-@@ -11,12 +11,15 @@
-  */
- 
- #include <linux/kernel.h>
-+#include <linux/cacheinfo.h>
- #include <linux/export.h>
- #include <linux/errno.h>
- #include <linux/mutex.h>
- #include <linux/slab.h>
- #include <linux/of.h>
- #include <linux/of_pdt.h>
-+#include <linux/sort.h>
-+#include <asm/mdesc.h>
- #include <asm/prom.h>
- #include <asm/oplib.h>
- 
-@@ -112,6 +115,56 @@ int of_find_in_proplist(const char *list, const char *match, int len)
- }
- EXPORT_SYMBOL(of_find_in_proplist);
- 
-+/**
-+ * Called from from drivers/base/cacheinfo.c meant to set
-+ * cpu_cacheinfo::num_leaves for allocation purposes.
-+ */
-+int init_cache_level(unsigned int cpuid)
-+{
-+#ifdef CONFIG_SPARC64
-+	if (tlb_type == hypervisor)
-+		return mdesc_cache_walk(cpuid, false);
-+#endif
-+	return -ENOENT;
-+}
-+
-+static int cache_leaf_compare(const void *va, const void *vb)
-+{
-+	const struct cacheinfo *a = va, *b = vb;
-+	int r = cmp_int(a->level, b->level);
-+	return r != 0 ? r : cmp_int(a->type, b->type);
-+}
-+
-+static void cache_leaf_swap(void *va, void *vb, int size)
-+{
-+	struct cacheinfo c;
-+	memcpy(&c, va, size);
-+	memcpy(va, vb, size);
-+	memcpy(vb, &c, size);
-+}
-+
-+int populate_cache_leaves(unsigned int cpuid)
-+{
-+	int ret;
-+#ifdef CONFIG_SPARC64
-+	if (tlb_type == hypervisor) {
-+		ret = mdesc_cache_walk(cpuid, true);
-+	}
-+	else
-+#endif
-+	{
-+		/* Room to put the call for an OF-based cache walk here */
-+		ret = -ENOENT;
-+	}
-+	if (ret == 0) {
-+		/* cacheinfo.c wants the last item to be the farthest cache */
-+		struct cpu_cacheinfo *ci = get_cpu_cacheinfo(cpuid);
-+		sort(ci->info_list, ci->num_leaves, sizeof(struct cacheinfo),
-+		     cache_leaf_compare, cache_leaf_swap);
-+	}
-+	return ret;
-+}
-+
- /*
-  * SPARC32 and SPARC64's prom_nextprop() do things differently
-  * here, despite sharing the same interface.  SPARC32 doesn't fill in 'buf',
--- 
-2.56.1
+When a CPU is offlined, cache_shared_cpu_map_remove() clears it from every
+online sibling's shared_cpu_map.  When that CPU is brought back online,
+mdesc_cache_set_shared() sets bits in the local CPU's shared_cpu_map for all
+possible MDESC CPUs without filtering by cpu_online(), and never sets the
+re-onlined CPU back into already-online siblings' shared_cpu_map.
 
+Because mdesc_cache_record() sets cc->cpu_map_populated =3D true, generic
+cache_shared_cpu_map_setup() returns early and skips the bidirectional upda=
+te,
+leaving online siblings permanently missing the re-onlined CPU.  Note also
+that mdesc_cache_record() checks *leaf_count >=3D cc->num_leaves before
+seen_cache() and still recurses into child arcs on already-seen nodes.
+
+[ ... ]
+
+> +	} else {
+> +		++cc->num_leaves;
+> +		if (cc->num_levels < *level)
+> +			cc->num_levels =3D *level;
+> +	}
+> +
+> +	mdesc_for_each_arc(iter, mdh, cache_node, MDESC_ARC_TYPE_FWD) {
+
+[Severity: Medium]
+Does counting every DAG path without deduplication permanently over-allocate
+each CPU's cacheinfo array?
+
+When multiple exec-unit or L1i/L1d paths converge on shared L2 and L3 cache=
+s,
+init_cache_level() counts every path into cc->num_leaves, which
+detect_cache_attributes() passes to kcalloc().  mdesc_cache_walk() later
+lowers cc->num_leaves to the deduplicated count without shrinking
+cc->info_list.
+
+With default SPARC64 CONFIG_NR_CPUS=3D4096, sizeof(struct cacheinfo) is 576
+bytes, so DAG path inflation pushes per-CPU allocations from kmalloc-4k into
+order-1 kmalloc-16k slabs and wastes tens of megabytes on large systems.
+
+[ ... ]
+
+> +int mdesc_cache_walk(unsigned int cpuid, bool fill_it)
+> +{
+> +	unsigned int leaf_count =3D 0;
+> +	struct mdesc_handle *mdh =3D mdesc_grab();
+> +	u64 cpu_node, eu_arc;
+> +	int ret =3D 0;
+
+[Severity: Medium]
+Can an asynchronous MDESC update between init_cache_level() and
+populate_cache_leaves() trigger a crash on teardown or stale leaf counts?
+
+init_cache_level() and populate_cache_leaves() each call mdesc_grab()
+separately without serializing against kldomd's md_update_data() ->
+mdesc_update():
+
+CPU0                              kldomd
+detect_cache_attributes()
+  init_cache_level()
+    mdesc_grab() -> mdh1
+    mdesc_release(mdh1)
+  kcalloc(num_leaves, ...)
+                                  md_update_data()
+                                    mdesc_update()  <-- cur_mdesc =3D mdh2
+  populate_cache_leaves()
+    mdesc_grab() -> mdh2
+    mdesc_cache_record()
+      leaf->fw_token =3D cache_node
+      return -ELOOP               <-- goto out; fw_token left set
+  free_cache_attributes()
+    of_node_put(fw_token)         <-- invalid pointer dereference
+
+Because of_have_populated_dt() is true on SPARC, cache_shared_cpu_map_remov=
+e()
+passes the uncleared integer MDESC index in fw_token to of_node_put(), which
+dereferences it in kobject_put() when CONFIG_OF_DYNAMIC is enabled.  If the
+new MDESC instead has fewer leaves, cc->num_leaves shrinks while
+cc->num_levels stays stale and mismatched leaf counts across siblings can
+index sib_cpu_ci->info_list out of bounds during removal.
+
+> +	if (mdh =3D=3D NULL)
+> +		return -ENOENT;
+> +
+> +	cpu_node =3D mdesc_find_cpu(mdh, cpuid);
+
+[Severity: Medium]
+Does this break !CONFIG_SMP kernels booted on a non-zero physical strand ID?
+
+On !CONFIG_SMP, Linux only has logical CPU 0 (num_possible_cpus() is 1),
+while the boot strand's MDESC id property is real_hard_smp_processor_id()
+(as handled in fill_in_one_cpu() in this file).  Passing logical cpuid 0 to
+mdesc_find_cpu() fails with -ENOENT or walks the wrong strand, and
+mdesc_cache_set_shared() checks *id < maxcpus without mapping the boot stra=
+nd
+ID to logical CPU 0, leaving shared_cpu_map empty.
+
+> +	if (cpu_node =3D=3D MDESC_NODE_NULL) {
+> +		mdesc_release(mdh);
+> +		return -ENOENT;
+> +	}
+> +
+> +	reset_cacheinfo(cpuid);
+
+[Severity: High]
+Does calling reset_cacheinfo(cpuid) unconditionally here break every
+populate_cache_leaves() call?
+
+detect_cache_attributes() first calls init_cache_level() to compute
+cc->num_leaves, allocates info_list, and then calls populate_cache_leaves()
+-> mdesc_cache_walk(cpuid, true).  Zeroing cc->num_leaves on the fill pass
+causes mdesc_cache_record()'s (*leaf_count >=3D cc->num_leaves) check to
+evaluate 0 >=3D 0 on the first cache node and immediately fail with -ELOOP.
+reset_cacheinfo(cpuid) should only run when !fill_it.
+
+> +	mdesc_for_each_arc(eu_arc, mdh, cpu_node, MDESC_ARC_TYPE_FWD) {
+> +		u64 cache_arc;
+> +		u64 eu_node =3D mdesc_arc_target(mdh, eu_arc);
+> +		const char *node_name =3D mdesc_node_name(mdh, eu_node);
+> +
+> +		if (strcmp(node_name, "exec-unit") !=3D 0)
+> +			continue;
+
+[Severity: Medium]
+Does hardcoding "exec-unit" here and in mdesc_cache_set_shared() miss sun4v
+platforms with direct cpu -> cache arcs or "exec_unit" nodes?
+
+Existing sun4v MDESC code in this file handles both layouts: fill_in_one_cp=
+u()
+follows direct cpu -> cache forward arcs (such as on UltraSPARC T1) as well=
+ as
+two-hop arcs, and set_proc_ids() matches both "exec_unit" and "exec-unit".
+Skipping those nodes causes cacheinfo discovery to find zero leaves or leave
+shared_cpu_map empty on affected systems.
+
+> +		mdesc_for_each_arc(cache_arc, mdh, eu_node, MDESC_ARC_TYPE_FWD) {
+> +			u64 cache_node =3D mdesc_arc_target(mdh, cache_arc);
+> +			node_name =3D mdesc_node_name(mdh, cache_node);
+> +			if (strcmp(node_name, "cache") !=3D 0)
+> +				continue;
+> +			ret =3D mdesc_cache_record(mdh, cache_node, cpuid,
+> +						 &leaf_count, fill_it);
+> +			if (ret !=3D 0)
+> +				goto out;
+> +		}
+> +	}
+
+[Severity: Medium]
+Can jumping to out: on a mid-walk error crash the kernel or corrupt sibling
+cache maps during detect_cache_attributes() cleanup?
+
+If mdesc_cache_record() fails after populating at least one leaf (for examp=
+le
+when a later cache node lacks a "level" property), jumping to out: skips
+clearing the raw integer MDESC node indices stored in leaf->fw_token and
+skips reducing cc->num_leaves, while populate_cache_leaves() leaves info_li=
+st
+unsorted.
+
+detect_cache_attributes() then calls free_cache_attributes() ->
+cache_shared_cpu_map_remove(), which passes the non-NULL integer fw_token to
+of_node_put() (crashing in kobject_put() when CONFIG_OF_DYNAMIC is enabled)
+and indexes online siblings' sorted info_list arrays using the unsorted,
+unreduced index.
+
+> +	if (fill_it) {
+> +		/* Reduce count to actually populated slots. */
+> +		struct cpu_cacheinfo *cc =3D get_cpu_cacheinfo(cpuid);
+> +		cc->num_leaves =3D leaf_count;
+> +
+> +		/* We have the sharedness bitmaps and don't need fw_token. */
+> +		for (size_t i =3D 0; i < cc->num_leaves; ++i)
+> +			cc->info_list[i].fw_token =3D NULL;
+> +	}
+
+[Severity: High]
+Does this C99 for-loop declaration break compilation of mdesc.c?
+
+The top-level Makefile compiles with -std=3Dgnu89 and
+-Wdeclaration-after-statement, so both this loop-initial declaration and the
+mid-block "const u64 *id" declaration in mdesc_cache_set_shared() fail the
+build on SPARC64.
+
+> diff --git a/arch/sparc/kernel/prom_common.c b/arch/sparc/kernel/prom_com=
+mon.c
+> index c9ec70888a394..137d84b89e483 100644
+> --- a/arch/sparc/kernel/prom_common.c
+> +++ b/arch/sparc/kernel/prom_common.c
+
+[ ... ]
+
+> +static int cache_leaf_compare(const void *va, const void *vb)
+> +{
+> +	const struct cacheinfo *a =3D va, *b =3D vb;
+> +	int r =3D cmp_int(a->level, b->level);
+> +	return r !=3D 0 ? r : cmp_int(a->type, b->type);
+> +}
+
+[Severity: High]
+Is cmp_int() defined anywhere in the kernel headers?
+
+prom_common.c is built unconditionally for both SPARC32 and SPARC64, and
+cmp_int() does not exist in the kernel tree.  With
+-Werror=3Dimplicit-function-declaration and arch/sparc/kernel/Makefile's
+-Werror (which also turns the -Wdeclaration-after-statement in mdesc.c into=
+ a
+hard error alongside -std=3Dgnu89), every SPARC build fails to compile.
+
+> +static void cache_leaf_swap(void *va, void *vb, int size)
+> +{
+> +	struct cacheinfo c;
+> +	memcpy(&c, va, size);
+> +	memcpy(va, vb, size);
+> +	memcpy(vb, &c, size);
+> +}
+
+[Severity: Low]
+Can sort() be called with NULL for swap_func instead of keeping this helper?
+
+struct cacheinfo embeds cpumask_t by value (~576 bytes at SPARC64's default
+CONFIG_NR_CPUS=3D4096), putting a large buffer on the kernel stack here.
+Passing NULL lets lib/sort.c use its built-in in-place 64-bit word swapper
+with constant stack space and no indirect call.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221153658.1396=
+7-1-jengelh@inai.de?part=3D1
