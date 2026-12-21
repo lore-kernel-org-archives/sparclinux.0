@@ -1,58 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.189.121.228
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797887263;
-	b=GXDeEGSrmroAfwhWwsL+tKIx3vOlml9XD9IOuDPGttZR1h8CxQHgvu5ArXzdr/qOq7pU
-	 gX7RaAplfL4r8Dsvwz0gbJ2pHuPrMFflcov/sR6/v1QZGsuzrSRkJHTAf6k47LJvjsBya
-	 mza7Y3Wquwgp44SdKEWbCNxcUvCg6p1YTAgJhQC4XuLM1RFcuERRU7btsNyhzkYecqHgQ
-	 NebR17zRaol8R/R/6D6G6YODKhz1uc4IsCSNCFDAwL8mrV8ifoaqWELAkNYCczCh3zKOB
-	 vCzQc1jySxl8AAzUiXH+a9zNAa9V1opyvPLdq/rXgJdTZPrVy0vVFbyFdU3vmIgV7IA==
+	t=1797897220;
+	b=wVKe37lWPiQQvy+IyIZKZpk1FZPVMiLnPRb9yWqXxPEsUYPQsxHahdb06q41wULy0fl8
+	 Lle2foRpk0ZtbZC8kdcVq6huqSO8Y20GBomyfebmB9mmWUtnmMldseX7b/l/vXWzFKt4d
+	 P0gnxw1RAcg1p6ttxvI4Mqp29ffHlUTbphQfD9T64SmsO8gyIZT4O8cL4efy+DXbC6t6R
+	 iK6yXHHjOp2pxL5D5/LJGU+XG9euaPTNNNbSTRAVB4OPd2S0r/Ak2+jIKwArZjUVGgpMG
+	 jY86h7DJaKn/mfKe6IVX+vQfarnO+lxmNttC/ZaaufBPdFCN987/QfDvTWnGo8B0Ypg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797887263;
-	h=DMARC-Filter:Message-ID:DKIM-Signature:Subject:From:To:Cc:Date:
-	 In-Reply-To:References:Content-Type:MIME-Version;
-	bh=HodW36F2FY8Kx4+8TrJiM/m1Rp+Tnmr/G4cchVBMJOU=;
-	b=Z0UWm2qmghfSZkMTNmfjISXYezNuF3TXw9BvoFyexLAagmmZBr+/aPbo7r6s4asKct+h
-	 afTzXmMtvjN8RaYpyKwEd7wahbVWqBXFvwyKF7iKtuFP+F9TVep5zHkVEM8m5fJkUhh5V
-	 ztAiXLlGodxiF5WK1HYbykCUyIUqeX4kuTphO7bNQhq0jiPmqC4n6FEnJHjw0kQbnz8My
-	 UfFDygx+OR3qeaBD8xbzBal+8IztQKWfIwmbzRpVC+2VyPb7WUHOdV4ErRk30EYQu+ewg
-	 T71B9G0VLz6xsEBY1elRXZP3SwRza0r466DORT5uMJpqJscxhv1xrEJnWKOjO/EDzrA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797897220;
+	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
+	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
+	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
+	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
+	bh=ZxihYBPV228/RPEOBM5w1Xtn8PSagTH6iA7gPQQCubM=;
+	b=ijRVHxsVnP4v/BfFAnpiuFA4SOLMfq3TljfhOsXQY2Ce9+tujN+zQNrNKyM35v5BlADg
+	 P/QOwEx8H2YIk8uYipIniYBAZRyrv3yD7+WsM0+59UAX5mIcRBLU46iUDwGsIIMcjSiYE
+	 poOB7BLp9ispIQWxNIWJMQKZKhabPX66dvn70XLAowoIlpegszSKsJ9xknyl3pg8tXIKJ
+	 zhO63+sI9pozggiKyO/aD0yg2JFMdHF2jFSqLR61yAYvUtwnR0SMro22Noytv3PKhNrc9
+	 1JkVtR9h1IT8Z3fQ4VnjU+7/uZQPtBidKeKacH1oVc+uxLXhTsHa8TEEvLwUO/KyH9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=itx.no;
-	spf=pass smtp.mailfrom=itx.no;
-	dkim=pass header.d=itx.no header.i=@itx.no header.a=rsa-sha256 header.s=mx.itx.no header.b=FIzUgVoo;
-	arc=none smtp.remote-ip=91.189.121.228
-Received: from mx.itxnorge.no (itx-kvm-14.itxnorge.no [91.189.121.228])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XbsZvPHd;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB897606A330
-	for <sparclinux@vger.kernel.org>; Mon, 21 Dec 2026 21:07:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB897606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=itx.no
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=itx.no
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 604D0606A31A;
+	Mon, 21 Dec 2026 23:53:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=itx.no header.i=@itx.no header.a=rsa-sha256 header.s=mx.itx.no header.b=FIzUgVoo
-Message-ID: <d30abd2bb3d572931de9e83b29a49df2db7b9f85.camel@itx.no>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=itx.no; s=mx.itx.no;
-	t=1797887260;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=HodW36F2FY8Kx4+8TrJiM/m1Rp+Tnmr/G4cchVBMJOU=;
-	b=FIzUgVooLS6ZECyMAACrbVa0pM+twzQ4ErPZOl8sQKS8s6vRpmLsF4NotSRE8irahE7Rxm
-	bRNPiwCcStA76CREZ2ZBinzR1xAdvBN/GMeIZsc0R76Nr5sS1H8TIT79fLIkkqy9XcUhZj
-	lqt4MN70wWhPQEg4HveCJSN6U2aIZow=
-Subject: Re: [PATCH v3] sparc64: vdso: Flush the D-cache after updating the
- time data
-From: Stian Halseth <stian@itx.no>
-To: sashiko-reviews@lists.linux.dev
-Cc: sparclinux@vger.kernel.org
-Date: Mon, 21 Dec 2026 22:07:39 +0100
-In-Reply-To: <sashiko-outbox-283259@kernel.org>
-References: <20261221200901.515739-1-stian@itx.no>
-	 <sashiko-outbox-283259@kernel.org>
-Content-Type: multipart/signed; micalg="pgp-sha512";
-	protocol="application/pgp-signature"; boundary="=-CfpfNP5Rm3kzHg7AH+gY"
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XbsZvPHd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3CC031F000D9;
+	Mon, 21 Dec 2026 23:53:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797897220;
+	bh=ZxihYBPV228/RPEOBM5w1Xtn8PSagTH6iA7gPQQCubM=;
+	h=Subject:From:In-Reply-To:References:Date:To:Cc;
+	b=XbsZvPHdONHGD3/TEbfwSzCTXYKwpql3m6l5+heQJsEmoyMI/LjdeDD5+NdYqkyye
+	 uflIwA7fh4VV97NajvzMXmqQTNjQCLJ+r1O4S1YMuJWzsngIjC9wygmJMQhrtFy3Cy
+	 yvNMQx6S52jU6KIIXqttZkMz691EYyZcF17h8VIf6TjkQ+vSa5O0vV6CClGUbcGr0f
+	 M9ni+KAVQjl4FneKVdQOQQsMfVuud9Wu00zZAxmQMz+wQn1FGfnijo8rKaqcG+Fk0i
+	 gO7W5ODRXIJbJGt0GfvwVhGM6Ytak9lbpMHa9+O7SQ3lqCmPfnog+2Ljkhvj6awxMx
+	 Q+LdFvbynOxUg==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 32D1A3808236;
+	Mon, 21 Dec 2026 23:53:40 +0000 (UTC)
+Subject: Re: [GIT PULL] sparc updates for v7.5
+From: pr-tracker-bot@kernel.org
+In-Reply-To: <a3d6f90c-c6b1-4e6e-a112-9853387110e6@gaisler.com>
+References: <a3d6f90c-c6b1-4e6e-a112-9853387110e6@gaisler.com>
+X-PR-Tracked-List-Id: <linux-kernel.vger.kernel.org>
+X-PR-Tracked-Message-Id: <a3d6f90c-c6b1-4e6e-a112-9853387110e6@gaisler.com>
+X-PR-Tracked-Remote: git://git.kernel.org/pub/scm/linux/kernel/git/alarsson/linux-sparc.git tags/sparc-for-7.5-tag1
+X-PR-Tracked-Commit-Id: c95443b98771a74c6689f5e7bbc56794fe95f550
+X-PR-Merge-Tree: torvalds/linux.git
+X-PR-Merge-Refname: refs/heads/master
+X-PR-Merge-Commit-Id: 19389f58b3b6266ac375bacdcf161bdc30e49777
+Message-Id: <179789721870.470419.1910690701782182914.pr-tracker-bot@kernel.org>
+Date: Mon, 21 Dec 2026 23:53:38 +0000
+To: Andreas Larsson <andreas@gaisler.com>
+Cc: Linus Torvalds <torvalds@linux-foundation.org>, David Miller <davem@davemloft.net>, sparclinux@vger.kernel.org, linux-kernel@vger.kernel.org
 X-Mailing-List: sparclinux@vger.kernel.org
 List-Id: <sparclinux.vger.kernel.org>
 List-Post: <mailto:sparclinux@vger.kernel.org>
@@ -61,51 +67,16 @@ List-Subscribe: <mailto:sparclinux+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:sparclinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:sparclinux+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
 
+The pull request you sent on Mon, 21 Dec 2026 12:39:24 +0100:
 
---=-CfpfNP5Rm3kzHg7AH+gY
-Content-Type: text/plain; charset="ISO-8859-1"
-Content-Transfer-Encoding: quoted-printable
+> git://git.kernel.org/pub/scm/linux/kernel/git/alarsson/linux-sparc.git tags/sparc-for-7.5-tag1
 
-On Mon, 2026-12-21 at 20:31 +0000, sashiko-bot@kernel.org wrote:
->=20
-> [Severity: Medium]
-> Does flushing the entire 8KB page with flush_dcache_page() add unnecessar=
-y
-> IRQ-off latency under tkd->lock on every timer tick?
+has been merged into torvalds/linux.git:
+https://git.kernel.org/torvalds/c/19389f58b3b6266ac375bacdcf161bdc30e49777
 
-It flushes more than it has to, yes. It is the same call arm uses, and
-v2 did the same. I have not measured what it costs on sun4u. I would
-rather keep the fix simple and look at a narrower flush separately, if
-the cost turns out to matter.
+Thank you!
 
->=20
-> [Severity: Low]
-> Can preemption in update_vsyscall_tz() migrate the task away from the
-> writing CPU before flush_dcache_page() runs?
-
-Yes, I think that can happen. flush_dcache_page() only flushes the
-local CPU for this page. The other callers run with interrupts off.
-update_vsyscall_tz() does not.
-
-It only affects the two timezone fields. I'd rather skip this one,
-but I could make a patch that disables preemption around the stores
-and the sync in update_vsyscall_tz(). Leaving that for the maintainers
-to decide.
-
-/Stian
-
---=-CfpfNP5Rm3kzHg7AH+gY
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: This is a digitally signed message part
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQTK1ph9OaYoND1R57zoeAEuJe36VgUCaymVGwAKCRDoeAEuJe36
-Vi54AQCTG+C26c41Hy0ZvTPWyH+AouUm0qYver51gubqxx2JIQEAhTiTYOpAzCac
-R4M9IZ1afdMa76f6Ll8R2sT0vo+j1wg=
-=3jOp
------END PGP SIGNATURE-----
-
---=-CfpfNP5Rm3kzHg7AH+gY--
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/prtracker.html
