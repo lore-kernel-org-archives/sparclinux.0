@@ -1,64 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797897220;
-	b=wVKe37lWPiQQvy+IyIZKZpk1FZPVMiLnPRb9yWqXxPEsUYPQsxHahdb06q41wULy0fl8
-	 Lle2foRpk0ZtbZC8kdcVq6huqSO8Y20GBomyfebmB9mmWUtnmMldseX7b/l/vXWzFKt4d
-	 P0gnxw1RAcg1p6ttxvI4Mqp29ffHlUTbphQfD9T64SmsO8gyIZT4O8cL4efy+DXbC6t6R
-	 iK6yXHHjOp2pxL5D5/LJGU+XG9euaPTNNNbSTRAVB4OPd2S0r/Ak2+jIKwArZjUVGgpMG
-	 jY86h7DJaKn/mfKe6IVX+vQfarnO+lxmNttC/ZaaufBPdFCN987/QfDvTWnGo8B0Ypg==
+	t=1797902460;
+	b=SKlV0gCy997iVBZUukGnhqcEDSoC57VUUM7G+B4hpxZNvn7ZRMh3aovanGBE7BlK8uiO
+	 LqTpaIj1szvUqjW0e59dlg7QZVAzoIYXmdVpzrkwNGSpLbOOAEJfreEcPH14KHhFpDN4t
+	 k11fc7naQRs3/YxfeiZVmFUWFrT/mmrliyDMcsGGyVe3KsJDZPCs5rmjr+CLa3GZ0WwGQ
+	 pMSro1apAnaOs0dbvwgCRoKOQKQDB7d9nBYaHOo7cpVNWODxYCgGjitQ5JE9JSEsBHILJ
+	 vwth0+7Wy0XCuvZrhKqBpJy8GQf6+G5W2HU+zj+vncCtOFtTVBui/CIFClNLszlMH4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797897220;
-	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
-	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
-	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
-	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
-	bh=ZxihYBPV228/RPEOBM5w1Xtn8PSagTH6iA7gPQQCubM=;
-	b=ijRVHxsVnP4v/BfFAnpiuFA4SOLMfq3TljfhOsXQY2Ce9+tujN+zQNrNKyM35v5BlADg
-	 P/QOwEx8H2YIk8uYipIniYBAZRyrv3yD7+WsM0+59UAX5mIcRBLU46iUDwGsIIMcjSiYE
-	 poOB7BLp9ispIQWxNIWJMQKZKhabPX66dvn70XLAowoIlpegszSKsJ9xknyl3pg8tXIKJ
-	 zhO63+sI9pozggiKyO/aD0yg2JFMdHF2jFSqLR61yAYvUtwnR0SMro22Noytv3PKhNrc9
-	 1JkVtR9h1IT8Z3fQ4VnjU+7/uZQPtBidKeKacH1oVc+uxLXhTsHa8TEEvLwUO/KyH9w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797902460;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=dR4Lke6589ALATVFN/if+gDmS3v3tk0UzbxUzPU0v1w=;
+	b=5mLZolFDn/+HELQqzzpjDG++Dvz+zrf5mvcP2ZLBEjoje0tVhE75CfEHhgoE2ZGfLiaA
+	 swb2+oan8+UATMFQNKwDFjvETKXuRn06FwtSkgtlOPEw1voeqfGiVEm5aqNqX6+j8VJ3T
+	 A2xVhMFQILkGmCZzziSJP+K2mIfRi/PSIXR7SeHMo6EOTAf2ogQPT2ndJA2FsgTZninbq
+	 EcuFxSxhLIrLGv3ybF5yj3qeBf/uVFQ2p3oclafSVIPe2SdgCYvXoMrdIOehgmF9z7STB
+	 6g02nsdFvBSSZPIMWLoKh6A7hHlVkpqOb2WNrxIgIiGK/pJhJTZOh7PybnVk72lbJjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XbsZvPHd;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mpUrBgSz;
+	arc=none smtp.remote-ip=198.175.65.21
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 604D0606A31A;
-	Mon, 21 Dec 2026 23:53:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46C99606A334;
+	Tue, 22 Dec 2026 01:21:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46C99606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XbsZvPHd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3CC031F000D9;
-	Mon, 21 Dec 2026 23:53:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797897220;
-	bh=ZxihYBPV228/RPEOBM5w1Xtn8PSagTH6iA7gPQQCubM=;
-	h=Subject:From:In-Reply-To:References:Date:To:Cc;
-	b=XbsZvPHdONHGD3/TEbfwSzCTXYKwpql3m6l5+heQJsEmoyMI/LjdeDD5+NdYqkyye
-	 uflIwA7fh4VV97NajvzMXmqQTNjQCLJ+r1O4S1YMuJWzsngIjC9wygmJMQhrtFy3Cy
-	 yvNMQx6S52jU6KIIXqttZkMz691EYyZcF17h8VIf6TjkQ+vSa5O0vV6CClGUbcGr0f
-	 M9ni+KAVQjl4FneKVdQOQQsMfVuud9Wu00zZAxmQMz+wQn1FGfnijo8rKaqcG+Fk0i
-	 gO7W5ODRXIJbJGt0GfvwVhGM6Ytak9lbpMHa9+O7SQ3lqCmPfnog+2Ljkhvj6awxMx
-	 Q+LdFvbynOxUg==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 32D1A3808236;
-	Mon, 21 Dec 2026 23:53:40 +0000 (UTC)
-Subject: Re: [GIT PULL] sparc updates for v7.5
-From: pr-tracker-bot@kernel.org
-In-Reply-To: <a3d6f90c-c6b1-4e6e-a112-9853387110e6@gaisler.com>
-References: <a3d6f90c-c6b1-4e6e-a112-9853387110e6@gaisler.com>
-X-PR-Tracked-List-Id: <linux-kernel.vger.kernel.org>
-X-PR-Tracked-Message-Id: <a3d6f90c-c6b1-4e6e-a112-9853387110e6@gaisler.com>
-X-PR-Tracked-Remote: git://git.kernel.org/pub/scm/linux/kernel/git/alarsson/linux-sparc.git tags/sparc-for-7.5-tag1
-X-PR-Tracked-Commit-Id: c95443b98771a74c6689f5e7bbc56794fe95f550
-X-PR-Merge-Tree: torvalds/linux.git
-X-PR-Merge-Refname: refs/heads/master
-X-PR-Merge-Commit-Id: 19389f58b3b6266ac375bacdcf161bdc30e49777
-Message-Id: <179789721870.470419.1910690701782182914.pr-tracker-bot@kernel.org>
-Date: Mon, 21 Dec 2026 23:53:38 +0000
-To: Andreas Larsson <andreas@gaisler.com>
-Cc: Linus Torvalds <torvalds@linux-foundation.org>, David Miller <davem@davemloft.net>, sparclinux@vger.kernel.org, linux-kernel@vger.kernel.org
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mpUrBgSz
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797902460; x=1829438460;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=dR4Lke6589ALATVFN/if+gDmS3v3tk0UzbxUzPU0v1w=;
+  b=mpUrBgSzQtsjrsViudzP4sENCMfb5j84FoN08kcq/bGsTqNcXEO+XzYe
+   eMuFkbwpvzie6fzCpylFcScOux2ug0PnuIX3Yz1dJUwug+M+EK6T6TqAr
+   Dvl2ixCj+F8lw63bpmofI4SxbG3VgnCxuSp3ZYkDw3k2fzvPanxkOP0c0
+   klT5xdU9OE3ir77aSaU678kIXBMzi1OGeDaELmpb3L7hjaSqbr6bJXa9H
+   3N8oT54FZgO5ahDed3pa+kQRf3G1/LPtPHzKjKe93lMRMFDlFfw29Mpc6
+   kVzV8PyRvCfzcq5ivQJeQuN/1H8h5/fs6MMrt9J/MIAxkzij81vmydG9S
+   g==;
+X-CSE-ConnectionGUID: V5mtNvTlTPaOEh/yGCZ5fg==
+X-CSE-MsgGUID: 34o+Guj6SRixJETlp3amKw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="7139671"
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="7139671"
+Received: from orviesa001.jf.intel.com ([10.64.159.141])
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 17:20:59 -0800
+X-CSE-ConnectionGUID: OXxgK5BQTJyzryanen9t5A==
+X-CSE-MsgGUID: 3vUsne0gTj+HC4sEFYi3GQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="19129039"
+Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
+  by orviesa001.jf.intel.com with ESMTP; 21 Dec 2026 17:20:57 -0800
+Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xfoYh-000000000bf-0gOI;
+	Tue, 22 Dec 2026 01:20:55 +0000
+Date: Tue, 22 Dec 2026 02:20:49 +0100
+From: kernel test robot <lkp@intel.com>
+To: Jan Engelhardt <jengelh@inai.de>, sparclinux@vger.kernel.org
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	linux-kernel@vger.kernel.org, glaubitz@physik.fu-berlin.de,
+	stian@itx.no, davem@davemloft.net, unixpro1970@gmail.com,
+	andreas@gaisler.com
+Subject: Re: [PATCH v4] sparc: populate sysfs cache topology information on
+ sun4v
+Message-ID: <20261222022016.mXIQdaZK-lkp@intel.com>
+References: <20261221153658.13967-1-jengelh@inai.de>
 X-Mailing-List: sparclinux@vger.kernel.org
 List-Id: <sparclinux.vger.kernel.org>
 List-Post: <mailto:sparclinux@vger.kernel.org>
@@ -67,16 +84,47 @@ List-Subscribe: <mailto:sparclinux+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:sparclinux+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:sparclinux+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261221153658.13967-1-jengelh@inai.de>
 
-The pull request you sent on Mon, 21 Dec 2026 12:39:24 +0100:
+Hi Jan,
 
-> git://git.kernel.org/pub/scm/linux/kernel/git/alarsson/linux-sparc.git tags/sparc-for-7.5-tag1
+kernel test robot noticed the following build warnings:
 
-has been merged into torvalds/linux.git:
-https://git.kernel.org/torvalds/c/19389f58b3b6266ac375bacdcf161bdc30e49777
+[auto build test WARNING on v7.4]
+[also build test WARNING on linus/master next-20261221]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-Thank you!
+url:    https://github.com/intel-lab-lkp/linux/commits/Jan-Engelhardt/sparc-populate-sysfs-cache-topology-information-on-sun4v/20261221-163548
+base:   v7.4
+patch link:    https://lore.kernel.org/r/20261221153658.13967-1-jengelh%40inai.de
+patch subject: [PATCH v4] sparc: populate sysfs cache topology information on sun4v
+config: sparc64-defconfig (https://download.01.org/0day-ci/archive/20261222/20261222022016.mXIQdaZK-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 16105a325d310780517beb33f5376a812e6c4bc2)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261222/20261222022016.mXIQdaZK-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261222022016.mXIQdaZK-lkp@intel.com/
+
+All warnings (new ones prefixed by >>):
+
+>> Warning: arch/sparc/kernel/mdesc.c:1246 This comment starts with '/**', but isn't a kernel-doc comment. Refer to Documentation/doc-guide/kernel-doc.rst
+    * Return the MDESC node for a "cpu" object whose "id" property
+   Warning: arch/sparc/kernel/mdesc.c:1261 This comment starts with '/**', but isn't a kernel-doc comment. Refer to Documentation/doc-guide/kernel-doc.rst
+    * Obtain the properties of a given MDESC cache object node and fill in the
+   Warning: arch/sparc/kernel/mdesc.c:1302 This comment starts with '/**', but isn't a kernel-doc comment. Refer to Documentation/doc-guide/kernel-doc.rst
+    * Populate the sharedness bitmap of a given struct cacheinfo by walking up the
+   Warning: arch/sparc/kernel/mdesc.c:1344 This comment starts with '/**', but isn't a kernel-doc comment. Refer to Documentation/doc-guide/kernel-doc.rst
+    * For a given MDESC "cache" object node, copy properties, and recursively
+   Warning: arch/sparc/kernel/mdesc.c:1403 This comment starts with '/**', but isn't a kernel-doc comment. Refer to Documentation/doc-guide/kernel-doc.rst
+    * For a given Linux CPU @cpuid (hardware strand), find the corresponding "cpu"
 
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/prtracker.html
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
