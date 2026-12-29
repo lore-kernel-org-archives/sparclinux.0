@@ -1,92 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798572866;
-	b=tQFmcELOO1WHP9Kg7A27PIHHITKiTkczVdj66IOgGLYrjqUi37LuLt9FaHWjiYZsnGXU
-	 evifMrzn+oaOvURGrHNQ0IE/3hZRNp1F9O4CzRiOpd7VbaopcDvKhesjGJyxHIX0XU94z
-	 xXUsl3Qb7OotUZLKC3gK3Br4P1WQaj5AAz7bGH1Z5bvqXBX0T3Du0+ljs7wcvZJ/HBdKK
-	 QRS7sen0UxflWGx8Joo3nTMne/l0ZqepB2YNKDWSYfRs9qYxpGAX97hB2X++VWWS71ZVw
-	 KwLGOXiGSpAiIoHXJ+KRvOkXiYLUR30SbJLYdqdxpuHSt3oR5E8rnsv0m5JDmWgJ+DA==
+	t=1798573912;
+	b=S/5s7upoHiO90Z3XCNMHx3VvVnUpKAoHxp68hcp2NJPCD57I2aQ1ai6g2FOeBacjDp9T
+	 NBfq9caIj7lUgXcv0CkOdxyybS8xgNRUA+xiHv0Sz6wSz3clavem7pn7u/8cZNzdsxmEp
+	 rdWMTG/NVF/aZsEccNbP4SLrH6zv64Y+7dvvzA74b6iWgTMkcukK8nMAESzCG99nSFCMe
+	 gDHwAr5lpPl34cz9PLgAKdjRAtwoaRo6ovOHElNckYAg9k7zwweLebQLrPc4+LinYqWGn
+	 pD1e/9BN9/UWSawhxn4az1ppRGufuDxSg9guKX0KiK7MrNG/ZScZWN/aWugEpieYe8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798572866;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798573912;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=ubU1PVYiAd3HZXc+7oUeBIAtyLc6dbketurjthn8vuU=;
-	b=LvIy7lqUBNJsk7IlSvnRBcJMlfHpf16Xl3C2YbkJ7wXCMT9vANunkZaLQs4dhPLUg74z
-	 TjMAhFAZ4lqKHZbcYOsJiaUbI60TiMS55UWjQsCRQqLFd11aVeGwQY7ES/38eVq6kv2Z+
-	 YIB0xa2lbEYUMW4iMNbkmr4tr7gwREI15hM2ivAyuaHFTbsoBXIh6BPbF3uDWxRR3qf3n
-	 /UGJeNkp1mWpk4vdz/DIP2oy5w/IDSfcJ4yAB7xBm34/74pU7CdFb4sM7IejQJJP8Xgh+
-	 XsD08CrCWPrubdXJLTKQfGjhjEzRR5plPizLs6WOu3ggHn94oqt9C2TqD0ltMmOAdbQ==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=fc87qDMCNN/rgJXcf86LBsLCL+42jvvP87/G8QNw5+g=;
+	b=QYvqk8Zgqj2Y8SHzywIag1T9H5U0eaLObflJaNlKTtTgeWOuCM9Wg5JD/5hq5elkE+DM
+	 O484pbn057XFqsYtUhe3b7+tGEA21PpI3/sYWaapV47wkqlUGYUC2IpAfDhiEPe7Cz9LK
+	 /Tc0VJAE7fCHaD78TX89AiL7hPuv/AzDJrycCNqzBD8KIG3bFyjNWYSd8vQseTcVfZkU0
+	 jrOlyTRUJQFCK8/6F1aYFGYp2QZvBpM1Jd6dicFKfpjeN9AAPmJINrBXk62hJG1dW6k9+
+	 adAw9i32yMK6dbtgXVi7Y1NeKqRUK2DP38TRy3F5wM/Kbp63RMGLbqmdmCCxTclEbUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gXLiIdhf;
-	arc=none smtp.remote-ip=209.85.208.50
-Received: from mail-ed1-f50.google.com (mail-ed1-f50.google.com [209.85.208.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="GmQD6qb/";
+	arc=none smtp.remote-ip=209.85.208.43
+Received: from mail-ed1-f43.google.com (mail-ed1-f43.google.com [209.85.208.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53F07606A31F
-	for <sparclinux@vger.kernel.org>; Tue, 29 Dec 2026 19:34:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53F07606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A38B6606A335
+	for <sparclinux@vger.kernel.org>; Tue, 29 Dec 2026 19:51:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A38B6606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gXLiIdhf
-Received: by mail-ed1-f50.google.com with SMTP id 4fb4d7f45d1cf-6b8977f2785so7960572a12.3
-        for <sparclinux@vger.kernel.org>; Tue, 29 Dec 2026 11:34:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GmQD6qb/
+Received: by mail-ed1-f43.google.com with SMTP id 4fb4d7f45d1cf-6b8627e0eb2so7950713a12.2
+        for <sparclinux@vger.kernel.org>; Tue, 29 Dec 2026 11:51:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798572865; x=1799177665; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ubU1PVYiAd3HZXc+7oUeBIAtyLc6dbketurjthn8vuU=;
-        b=gXLiIdhfIYs46L+GYYOu7+ErnL9Bb6O1cE3HZaNp0IIaf+UFchE46/WQ7LO35UtM9B
-         izHtr1k+A+hZOa0RsWSSSteLqbJDgqfRhqW3LH4tY58kamTvZRTJDsexbgDF3fFaUJmF
-         2J3wp2PI+GW5j/m2PY8hbJzHnCAtjV/sgT+p2SAPeacD4qqW1DOi7SruXDA7YY+SnUZm
-         MSJtrZxSoInnPaok9WIR0neiq7JURtcHlvgye/p1Y3R2w3mtHxpAyO2JMUXIYmkqas9o
-         rBNdnW8CQd+liJlxkO0P2C0UvJRSLdjeE/6F903ISygWSPsWE+sg+uhTaSkITzBpx/O5
-         auzw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798572865; x=1799177665;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798573910; x=1799178710; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ubU1PVYiAd3HZXc+7oUeBIAtyLc6dbketurjthn8vuU=;
-        b=FECqaWA2S6m7x4E+1oCLZMcKQiv7IJmEVyX7S959tsOawIti52QqKq2EJs1nVOEmtH
-         li5uqpYwZIWD2yHmoia4a7BpU/mGiDtTU1gC5e0WDfc8eHvQqZC/rBwClixJaZD9Eplx
-         aY94TgQ92BNfDjS1EBgkPtRxRnzli9DvGst8Foa/bIamvz40x+4fyCQQT6fPJeFMwG8S
-         befM62DDmEV2ksEs8GJyQX2fS+jGe5aj7ulU2HxPKv3/7dHGeZAvNDBIPZUV/wahylUH
-         CUjs8PfGFj6lSDiL4FpdOIZl02zY++MnYxxra5Gk12EG8PgaeMexLH0UNcYtaxZg18Ht
-         VKIQ==
-X-Forwarded-Encrypted: i=1; AL+hErHVGmoqb/56CqKVNdbnoXQX/PIKWIe/H2w5UieMl9FnMblVNw47+0TItuvKcEB+Nk2oFzrDzNUUpyVM@vger.kernel.org
-X-Gm-Message-State: AB4q+uFwx45mXGFNz2NMH2PegFku691xmA8+4MAUCN8HuVakv+XKel0E
-	s2Ip0i9GP12alE7uz/AdJJInksu0BZ2NUd6DGpnunm4Bj4N4fLuxjoL9
-X-Gm-Gg: AZFdTZeZwD3kMjij0u6tT3+PWdyPDcjJUrNWj2lmZG43tRhTgF3TobdIpcitBVDacVK
-	EpMC2/CHURXN6NTjmYHina+V/59aXPTDMZO1LpojpSblpFuK7tM/BslAP0L7Mppqy+P8oBtcFL+
-	1Nl0Ph6zzjBjgOMZhgizGCEKy7KGazXEQZ7+wqLGFz3XSNH3be4gmxKovk0jk0NZeqtCmJgQkEQ
-	K9A56GP1q7L/q7XNdyCabE5+GQjq578P6kURhNqgMx2K1U73VpOMIqp+vPy40gBoSsYwXVdgCut
-	qNKs1CZdB9y6JKu4lv4bSctR4w3BACDZeev9I3Y/w3W0DSClfsQY1COt+e+0OEQMaazgDgC4/wZ
-	1MWwm//QM99OdClyPhn2vBfjfLtHGcf/jTxAlT7eUNnIHq5y7DjFzOHdgJAQ+mPhm5/6wlZ79qs
-	Zz8vsKQMAe6HONU57ZycbeDCnFMyMMtsUx9RLFGI/yNu9KoQgfS9Ubtl05TB/ob/jMXTZJQbvXs
-	UGPPRXTbsIWbDQSwyyil+SQeUB/720exgbxoy5r/LZ6cClLoOQauP/EUnzc/LGlI1gKuJmkraNH
-	mu6xBwcuvlIKWjSg5j6YCd2kq2lgc+kEssSgQNel+V09Xrb5EOD3tY0yx1Op8LL/NcxYBxo7L/o
-	rmH2uQaRmPvfeRAtTq9ie1bbS/FFoxzFqRkmbFzlaJ6bngyTPlnoqJIUodbDACSpQL4crbZyVaz
-	UKZ9Ucv6hxvYG/Htm4wvDSzoJMxGi8x+MnhfVDs95CjQ==
-X-Received: by 2002:a05:6402:4445:b0:6c3:ad9d:f3b9 with SMTP id 4fb4d7f45d1cf-6d2fed377bamr11959720a12.11.1798572864446;
-        Tue, 29 Dec 2026 11:34:24 -0800 (PST)
+        bh=fc87qDMCNN/rgJXcf86LBsLCL+42jvvP87/G8QNw5+g=;
+        b=GmQD6qb/w3UmJJZwrkCXdf4jh96OcsSDLuqJokzWKMDQqhYaFMIS/cu/bkKU52+hfO
+         FN9RqsC0Ndb8otMcgHKQvG117wVChrx9ikQOS0G9VduU8G8QiPByeUm2oYaeCNqaJ8uh
+         c468gEDoPtXF2ziksyq4wnrIg5xLiA31IMnqnYsZb6fL7j0uux2+iTSCoGPrYbM3AL4q
+         l6w6bLtZ+xoK556Yk4fxnSSL9TBhJr98kInZdS71SepUbqNvSmFCKIvKIFbEMcCtrWJi
+         wy09pcFKWhLgqPCCRjMV7tMu477YfTEvMwPsPE+Hyw64gFu3Zfug5aqnp3rfOjOj19CC
+         GZmA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798573910; x=1799178710;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=fc87qDMCNN/rgJXcf86LBsLCL+42jvvP87/G8QNw5+g=;
+        b=1GgseLomQ5ALEbVIBs5DAJDNXdH6v2C7XMQz3lnjzqeWEqmQe9gv3eW+YDBCOXTU9I
+         JLOzp2RH5tJ9+3JtUhZheFrfghRkiZxTVwfv232HvuYMNwSCV5uPZvIXWjJ6Gx0+mplO
+         lrkfWID9EDOAKgy2N/DG03ShIzHure4mFqECzjyZIia05lib+lBm6W5REPMvquP9rjAf
+         RqVwsj8X+a+9jdclrOFor0jp6IFOmnmNk15ejvnyRqedboaPAtVSidrn7wLEYRYDFaqB
+         k5rnA1bvNlONTwzk080iX27XQTkC/BAxJf9h9puWb6py3hQi2GGeVEEPmxBUiKIBKdkN
+         Y0Ww==
+X-Forwarded-Encrypted: i=1; AL+hErGm0lRqGI6cMWJBKl+Bv82MsDcYL16GtT9cn1VeGhnnvfZKk0Ia4X3t+SYoUcEPUUX1l++wYgfFoJ1D@vger.kernel.org
+X-Gm-Message-State: AB4q+uH8O/ngUgB1fVxwgR68oeT1Fd+rNlCc20C0WfqTHxOPJATaDmZr
+	gPimKjUkJWh3uRj27BKc3J0OLZNLBqHB3aiOaHxt5xnhcJ9WzjCOEhPR
+X-Gm-Gg: AZFdTZeNQEY8Le+8GZiWn27OWZ83kFkPzLKCpRxMc+AyUMiEV/Kf81x/IDRwFKKm1Ns
+	lkwcZ2q2BevuPCt76DDvuHthvom63jAGM0L2/yEVcVIyqtomF3IN7Zyi/NL9yqYo03+qdHfrZIP
+	Gi90L/IRyG2fkTpp8HfFfLGjkm3LOtjqMEyz6tt6aOaLInlacLcM0Fr7f13XRxj66+mhqIKgC7t
+	1G6dGiwifD7X4UQS/khSvtry/D+xpmoQuKZy3i/Q+ZRwDBX0muG25U23haG8eERkPfOa8328ZfE
+	qxF+BZH/AKRhqJOoSBL/Dem+X/j4o5iXoCDnkkBY4LT3buFUR116VufDUwQ9wzjk6chOlCNV+lO
+	4pxZxtIpaXI7kqtYdkavP98PovDFzTVFqiLArf5PQ7/8ntvLDSdflu+y7uY67GkCVGkR5U6XGK7
+	kS418wC+Osep03bcIDC60GQor3K38RMepSPXrv+N3HOyKJtAmm/8tSli2dQgDm8uNSJOSyC9iup
+	N62MBvbIQBAt5L+6ImMVBETNWo/SkYOiJA4e+/iErgu3MjY2eY1XQC2JgzgcQ+GgtHvT0Afhuyi
+	JWCsZRHokyGcmOFUPj7YiDvTe5+AKjgVu26HHVX3pqo4lmSFpn0ARjDAObNEkgKizWlHJuw7lVy
+	dLYWWtvQ7pFGffPtPOonL/MGH3C6SsvqOAJXIxNp31KTye4Mspu84QFfe9J7zCdp2JGTBjDU49d
+	HYJHIh+tzKnDxWJdzNvN28gQAow4OHi+NY5fuzNmmV
+X-Received: by 2002:a05:6402:2747:b0:6d5:e968:e11e with SMTP id 4fb4d7f45d1cf-6d5e968e2d1mr7846348a12.16.1798573909662;
+        Tue, 29 Dec 2026 11:51:49 -0800 (PST)
 Received: from DESKTOP-NFZVUTU.localdomain ([176.240.168.105])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d1c41a565bsm7575600a12.21.2026.12.29.11.34.21
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d36dba61c4sm6578157a12.10.2026.12.29.11.51.46
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 11:34:23 -0800 (PST)
+        Tue, 29 Dec 2026 11:51:48 -0800 (PST)
 From: Utku Erol <utkuerol71@gmail.com>
-To: ast@kernel.org,
+To: davem@davemloft.net,
+	andreas@gaisler.com,
+	ast@kernel.org,
 	daniel@iogearbox.net,
 	andrii@kernel.org,
 	eddyz87@gmail.com,
-	memxor@gmail.com,
-	davem@davemloft.net,
-	andreas@gaisler.com
+	memxor@gmail.com
 Cc: martin.lau@linux.dev,
 	song@kernel.org,
 	yonghong.song@linux.dev,
@@ -95,12 +96,13 @@ Cc: martin.lau@linux.dev,
 	ihor.solodrai@linux.dev,
 	bpf@vger.kernel.org,
 	sparclinux@vger.kernel.org,
-	Utku Erol <utkuerol71@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH bpf] sparc64, bpf: Do not count a NULL-slot tail call in the JIT
-Date: Tue, 29 Dec 2026 22:34:18 +0300
-Message-Id: <20261229193418.1130257-1-utkuerol71@gmail.com>
+	Utku Erol <utkuerol71@gmail.com>
+Subject: Re: [PATCH bpf] sparc64, bpf: Do not count a NULL-slot tail call in the JIT
+Date: Tue, 29 Dec 2026 22:51:41 +0300
+Message-Id: <20261229195141.1153618-1-utkuerol71@gmail.com>
 X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261229193418.1130257-1-utkuerol71@gmail.com>
+References: <20261229193418.1130257-1-utkuerol71@gmail.com>
 X-Mailing-List: sparclinux@vger.kernel.org
 List-Id: <sparclinux.vger.kernel.org>
 List-Post: <mailto:sparclinux@vger.kernel.org>
@@ -112,94 +114,31 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-emit_tail_call() increments the tail call counter and writes it back
-before it checks whether the target slot is populated, so a tail call to
-an empty slot still consumes one of MAX_TAIL_CALL_CNT.  The interpreter
-checks the limit first but only counts a tail call once the target
-program is known to be non-NULL (see commit 3733f4be2870 ("bpf: Do not
-increment tailcall count when prog is NULL")).
+The note in the patch said it was only compile-tested.  I have since run
+it under qemu-system-sparc64 (sun4u, sparc64_defconfig with modules
+disabled), comparing the JIT against the interpreter with
+BPF_PROG_TEST_RUN, three boots each with and without the patch:
 
-As a result, after MAX_TAIL_CALL_CNT tail calls to empty slots the JIT
-refuses a subsequent valid tail call that the interpreter still runs.
+  33 empty-slot tail calls, then a valid tail call:
+         interpreter 0xcc, unfixed JIT 0xb2, fixed JIT 0xcc
+  32 empty-slot tail calls, then a valid tail call:
+         interpreter 0xcc, unfixed JIT 0xcc, fixed JIT 0xcc
 
-Increment the counter but store it back only once the target program is
-known to be non-NULL, so the counter matches the interpreter.  The slot
-address and the program are computed in a second temporary register so
-the incremented count survives until it is committed after the NULL
-check.  The same fix was applied to the s390 JIT in commit e4094d56c559
-("s390/bpf: Do not increment tailcall count when prog is NULL") and to
-the powerpc64 JIT in commit 521bd39d9d28 ("powerpc64/bpf: do not
-increment tailcall count when prog is NULL").
+An out-of-range index does not leak the counter either:
 
-Fixes: 7a12b5031c6b ("sparc64: Add eBPF JIT.")
-Cc: stable@vger.kernel.org
-Signed-off-by: Utku Erol <utkuerol71@gmail.com>
----
-Compile-tested only (sparc64_defconfig + CONFIG_BPF_JIT, cross-built
-with sparc64-linux-gnu-gcc); I do not have a sparc64 environment to run
-the differential JIT-vs-interpreter check.  The same NULL-slot tail-call
-counter bug, and the equivalent fix, were verified at runtime under QEMU
-on the riscv32, mips32 and mips64 BPF JITs.
+  33 out-of-range tail calls, then a valid tail call:
+         interpreter 0xcc, unfixed JIT 0xcc, fixed JIT 0xcc
 
- arch/sparc/net/bpf_jit_comp_64.c | 28 +++++++++++++++++++---------
- 1 file changed, 19 insertions(+), 9 deletions(-)
+0xcc is the return value of the tail call target; 0xb2 means that the
+tail call was refused and the caller fell through.
 
-diff --git a/arch/sparc/net/bpf_jit_comp_64.c b/arch/sparc/net/bpf_jit_comp_64.c
-index a2172100dba1..e323740cdd1a 100644
---- a/arch/sparc/net/bpf_jit_comp_64.c
-+++ b/arch/sparc/net/bpf_jit_comp_64.c
-@@ -852,6 +852,7 @@ static void emit_tail_call(struct jit_ctx *ctx)
- 	const u8 bpf_array = bpf2sparc[BPF_REG_2];
- 	const u8 bpf_index = bpf2sparc[BPF_REG_3];
- 	const u8 tmp = bpf2sparc[TMP_REG_1];
-+	const u8 tmp2 = bpf2sparc[TMP_REG_2];
- 	u32 off;
- 
- 	ctx->saw_tail_call = true;
-@@ -870,25 +871,34 @@ static void emit_tail_call(struct jit_ctx *ctx)
- 	emit_branch(BGEU, ctx->idx, ctx->idx + OFFSET2, ctx);
- 	emit_nop(ctx);
- 
-+	/*
-+	 * Increment the tail call count, but store it back only once the
-+	 * target program is known to be non-NULL, so that a tail call to an
-+	 * empty slot does not consume one of MAX_TAIL_CALL_CNT (matching the
-+	 * interpreter).  The slot address and the program are computed in a
-+	 * second temporary, leaving the incremented count in %tmp until it
-+	 * is committed below.
-+	 */
- 	emit_alu_K(ADD, tmp, 1, ctx);
--	off = BPF_TAILCALL_CNT_SP_OFF;
--	emit(ST32 | IMMED | RS1(SP) | S13(off) | RD(tmp), ctx);
- 
--	emit_alu3_K(SLL, bpf_index, 3, tmp, ctx);
--	emit_alu(ADD, bpf_array, tmp, ctx);
-+	emit_alu3_K(SLL, bpf_index, 3, tmp2, ctx);
-+	emit_alu(ADD, bpf_array, tmp2, ctx);
- 	off = offsetof(struct bpf_array, ptrs);
--	emit(LD64 | IMMED | RS1(tmp) | S13(off) | RD(tmp), ctx);
-+	emit(LD64 | IMMED | RS1(tmp2) | S13(off) | RD(tmp2), ctx);
- 
--	emit_cmpi(tmp, 0, ctx);
--#define OFFSET3 5
-+	emit_cmpi(tmp2, 0, ctx);
-+#define OFFSET3 6
- 	emit_branch(BE, ctx->idx, ctx->idx + OFFSET3, ctx);
- 	emit_nop(ctx);
- 
-+	off = BPF_TAILCALL_CNT_SP_OFF;
-+	emit(ST32 | IMMED | RS1(SP) | S13(off) | RD(tmp), ctx);
-+
- 	off = offsetof(struct bpf_prog, bpf_func);
--	emit(LD64 | IMMED | RS1(tmp) | S13(off) | RD(tmp), ctx);
-+	emit(LD64 | IMMED | RS1(tmp2) | S13(off) | RD(tmp2), ctx);
- 
- 	off = BPF_TAILCALL_PROLOGUE_SKIP;
--	emit(JMPL | IMMED | RS1(tmp) | S13(off) | RD(G0), ctx);
-+	emit(JMPL | IMMED | RS1(tmp2) | S13(off) | RD(G0), ctx);
- 	emit_nop(ctx);
- }
- 
--- 
-2.34.1
+A chain of 40 programs, each tail-calling the next, stops after 33 tail
+calls on the interpreter and on the JIT with and without the patch, so
+the limit itself is unchanged.
 
+The patch itself is unchanged.
+
+This is emulation only; I have not tested it on real hardware.  The test
+programs are available on request.
+
+Utku
