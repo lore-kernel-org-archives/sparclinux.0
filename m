@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798583833;
-	b=Nl/iCXHuFmz2K+Nr+v1RuEwODG2LSXO7shfm+FoFo3vCcDl5OopL0L8I+7NXTLfih73q
-	 NJ6GlG9rURCndVVjTotymW0XITVf9YFkKFgVn4jL8p1hCoCxSGFWfSCotHWPrjFKUGIOF
-	 5oFCj7f86D1cbZua6mOxvjwMdyiKCIHjhTPEhPonnDqST3sAXPEAp083lqmmrrMcys/cL
-	 2YiWWOKLdd9bcTRJPWMVfPv9Q8HZYQSJfC7l6GbJl6g97anYTUWM3CWYVfgllNrsIRMzG
-	 3DNWfKUqrUWPVSAfeUNTsaDu0Ehv1f83zp9yocbDBw7yvEWV6sPQzhk3e1sgZdItoEQ==
+	t=1798583835;
+	b=T8Qx2E2QBTIeZc4Ll2M1WITsl2WNO8rK7/TPTvcO4uMJzGchcIInIZEUPCRJ0jzRUnHo
+	 fEj7m/AQju5R0W9iTPV0Vcp22eXC1iUuFHo23+1rEmFpStxMFS9ozk+qy0nTmcZ8ELL4D
+	 VxDnx0ba4BHdnq62+awcn710ND7HFy9P6Cohzb/RwOuuk82ZuzDQWKOglK0xsglUkkriJ
+	 dYJzxTJewTxAsGgCsWp952Vd9195I3nNnZnfwVNybLT5tehwjKEAofw04dDCpbJ/pIEpY
+	 FKJ87esFVoNwDJV0KKdEdgWFt2xaiq2gMGp5RT0LTxvgWdIeMnDbtA5F2Fp9BpPm3Lw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798583833;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798583835;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=z+H4yM3VrJGbqXVd3AYwo7xZGR43Pz5Ep8bJLsOiUSI=;
-	b=eyE/Jam/mVngojAh/Dj1IlY25z5hTbNZ8QTs+NBxQRSCjYkUgLEEIeT7UalEQALF0U1E
-	 pM6XhnYHIqpOTuUIyBc+p9DMFEYVdk+7b2yh/vV6NE0WBDVK4L5hz+hpy5qmvaqowGm8+
-	 mwouS8eLg1XFk4gQrQWWIkAMpQxSr40gWgCK2AX3nII7BNsLhLOMOwE4US+iRKsy1LEiX
-	 yyeTQkki06/1p102KOn8ZmxRTjz6FNt9jWjxFSUOkams8T0fyJbkMWZ52OP98whv/36aa
-	 sND9Cvzuntoq9FMPu1LIF1vrf2PWnzq7zliRpEtOftxDxXjWsjBhwGzfbgqefqSiEpw==
+	bh=DfHEh/3YfKxMu0k75OisDqV7GCIU7nBkBsRr7LI+pyU=;
+	b=3wDwLn3ARiaShdNYckDouzv3uaBaJy6hWag4o+DIveoih3czdCq8YKqkI4qp7qUcVWu9
+	 MHZuRwUS2p0T4FhclrCF3RMD6w0w8u4BgN4WbULe2VAsOUamT7ypR3J8adTPoilIeVjtk
+	 oNucZwclpjdkZYIZCCH0xzE7CK+GOrMJWC9oknPMY9dspn1hTojIilOpPZxboFC8ooOrg
+	 YUN9ETahks8kBdeznKiebfbHgAA4js5gysSGK6EBm656bEngbxNJBwXTHs4sjz7AmKqf4
+	 0fHTue3n3g3UbutpBjIvQycGVb/yuXMrMEJJFcL54iSvREPvHFNP+jtg+qI5kFcD6Fg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ISps4Ify;
-	arc=none smtp.remote-ip=209.85.218.48
-Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com [209.85.218.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Vbc/GcbW";
+	arc=none smtp.remote-ip=209.85.218.49
+Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 240F0606A685
-	for <sparclinux@vger.kernel.org>; Tue, 29 Dec 2026 22:37:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 240F0606A685
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 774B9606A682
+	for <sparclinux@vger.kernel.org>; Tue, 29 Dec 2026 22:37:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 774B9606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ISps4Ify
-Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c4d28f75d62so861177466b.0
-        for <sparclinux@vger.kernel.org>; Tue, 29 Dec 2026 14:37:11 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Vbc/GcbW
+Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c5552e47aa3so883041666b.3
+        for <sparclinux@vger.kernel.org>; Tue, 29 Dec 2026 14:37:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798583830; x=1799188630; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798583834; x=1799188634; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=z+H4yM3VrJGbqXVd3AYwo7xZGR43Pz5Ep8bJLsOiUSI=;
-        b=ISps4Ify8LCiOzpQO8735+UDJpbUHnZpXnACLEjMZ7oUQDX1DtuyApd2qNbiWzByE8
-         teJ756VZMn4qJ5zEydNy2FeZYEODLf0yPbQ4MTUNev6wtCBDFnocEhab8rdLAXy9/JVs
-         q8DRShyW3M4qmVe9Nn0wUHaMr0ne4l7iRYd0kUEWcytHbMu7wtn1lW17QRkZsUnWGuwE
-         lA+DDA+OmF4qyOmFnHNxgGxpZTIL1GzxbWiKyihGdAqvwE7N5/2ow/bpP9oViTAhk9jp
-         1NimjOxMpbpGQnI/GjtyzC7FB0QcdOCIQixCoqpogZaCtK6xiN21nYT6CHpu57XO69NT
-         vOvw==
+        bh=DfHEh/3YfKxMu0k75OisDqV7GCIU7nBkBsRr7LI+pyU=;
+        b=Vbc/GcbWX3jwIXjijZoOtchoIVbk5T2jRLwyLtPfKiF8WNFI6oGo4GBiJ+bUwH4vLA
+         OicMAq4c2UiECSp0WgGsLXMxu1htAZjqHXnBCNJkKawCWm58sTfs/Z+P6AenGdDeNOQR
+         IvDBPkfPM5PoJHn4YmLPDjOx4Vtu+5uDsSYm3jungj6pVvHOc/CYT36fk/XYzs8KtH2A
+         HvGl/KpHQrQf0WXNM6MOxKFSBSCyQdb1Ijrk8lc1AYwQWFp1GjlUyMhk9jHAax4HbIz/
+         0qYgRyaQEi82pz9eCx9O+lgWsmkGcwB8FhYsMWOiv3RtaGXj2lPsK3NP5kRbAC31cuV9
+         XEnw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798583830; x=1799188630;
+        d=1e100.net; s=20260707; t=1798583834; x=1799188634;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=z+H4yM3VrJGbqXVd3AYwo7xZGR43Pz5Ep8bJLsOiUSI=;
-        b=Lj1r9pNDRH0f/w66FGImglFE5zrZgxNMsyvEtG5qwyjPH/lZ4knqPp2mFNJ+WSSczV
-         5LFNoZ2Ho5rAs/HEK/GisBrbB26YuKbV2FeCF5jx5xtg50zNo3ins2shGoASTT3wUdrL
-         Ewn8fWKKwHb1CGHABe7HcP5mlJK0pGmq4ms7ck/1MRJq67BJw9wmjNEYmyLDPv7GO8IA
-         1eQl5z5VfdXWHWaYzuH2N4jj10vqE3PznuDVzpj1CureE6PPsT3jt6eUdpFIQ+Jn95rw
-         NuL2keOeIHXkUng7vLpIkAAfLuEE2ip3Jqck6AiK0YOjFaG6ueRMUzRwLLg9lKIRzx4x
-         bSfw==
-X-Forwarded-Encrypted: i=1; AL+hErGRkgWmDMmco2mW0eaziaPBVA7hh9J9+ttQMhwrLIt+eQwr/Pg0niq2R/fWm3ev9ikv+agg99jP4vw4@vger.kernel.org
-X-Gm-Message-State: AB4q+uFDebq11wMhtXFnebNTwt1ydx4e2iUO1KKziMOZj/3rWjLobFjc
-	4RQI8YxcAAS3gTvVpRSMPk3MAaZcW5j7RO3Nex3NoRQJCPtJVD6znGAG
-X-Gm-Gg: AZFdTZcIhfjjVKmM9vhPuRoMpKl4CgNR5MQ47Ade8gIVm1UmQRTSE+rUwi14Ug5jVcA
-	mlHIb3r3RFyIdkCF/Yl2baSu5970wjfTp9Tth9djPfVnYfk+6sMso/HHSA3L5npX2kdPVcwbJzm
-	yQCPshqooKMqstfPdSusLf0aTy1XIS5aCUv02QdA17f1sgVcL3X47aHt7114/06HZrvxXUvyUYW
-	NENCtXKF40JS789C/tEMCV8u/yGTs1NqoODljH4SBbq4/bjKU7fqDJDXYDuKdnHs0cqnSWavc2Y
-	zb5emKr/gV3TgxEY/QuEGqfQVSJxByi1P5Z2Hrhcz3+dh7czjWqoPYqgATi8Y3CUtlg0FQXmLTd
-	THoDy9sNHlVERd3hlDyXc15eA00oL8J+r/Ewtw7kOEQeF6YUnMO7s8JZksSE/i/xnl0Vg0Y3Pta
-	TM/uUq/288KBeRc6mxyL7OBr8flK0oUACFyRgf4XCDtbvR6YuNLI+hYQEKDJhMZuIbmGt9QYZVy
-	EUDzO0wFJt5satg8egg71HvAMZL0+t1Acac8Pnn0q0eZZnYgWIL6K0z8eOjzEz7qkKqoMpZIvB6
-	VJzNkpqmmMqxANUZZmc5t8LPK2bhamLqsmEdLFv1VWoZ6AYsyZKiKw+jJD9IpsNIsnr4rD2b/zB
-	1owHT4XCBIIdRh93/6HcmlY2TfMOW6tAiSLXI1kZSp44ABZNyW0QM7AFZQabWstV7OEFAAfzbcb
-	VwdstNcFu4V0Eea91IGaOpVOB5rI58jeqcJqxLleFi
-X-Received: by 2002:a17:907:608c:b0:c55:8bbc:fb with SMTP id a640c23a62f3a-c59ea7f07bcmr1386913266b.9.1798583830480;
-        Tue, 29 Dec 2026 14:37:10 -0800 (PST)
+        bh=DfHEh/3YfKxMu0k75OisDqV7GCIU7nBkBsRr7LI+pyU=;
+        b=fwLsNG395NrCczlbXxCwEkHeZZs2V9IiygEXb7n76sCZelm5CaDgUk4xndpl0HoJoV
+         R8NskE+IKqXU0t+DH6po7WB6gB7SSmz1cnRipGFohS88PQIl2JBLAS0uhp0w2mXnCb6V
+         MxDN73nclaXrR+9JusG/OL8DwX6FeqzWYBjmj6HiBGcmYaiPi6sfxjIrzyc+tXC7+fdu
+         lBmvzKJXLBvxPZnVRlbD/ytqAG/3HFvyHmY4aPrV2JKosE025H9QAsnlZRgS/fKYwDvO
+         71PiFaF3qP4aPP9zxAxcrDnnko6mTk+XOMlLPaxSBDl6c+pZJvv7/NCh1rM00rGpf65K
+         cfgA==
+X-Forwarded-Encrypted: i=1; AL+hErGWTcB1frSJGJymPEyWfecIqXB2EzSTEtlOeMx6emSYjUjobkrrMYaQh2O/rqXD/yz42lvFvKic9ivv@vger.kernel.org
+X-Gm-Message-State: AB4q+uGEN6WyvDfdZqMMk4Ziw9Ins1Vo2cuTSwYQH5lawFvDEdyvcuMY
+	MZelWBlugqs1lH1SPR+9o4+XlWpP4w2v22s35KV3EQ5OXH1rWT6qPaC/
+X-Gm-Gg: AZFdTZeH3zgpnNJzwftCl8UBk7DD8cJqHbQG6M3ydyHC6hCJbXLw1svIttifISHwXeh
+	hjp2PePCkqpouTopD4mh+nwjh1UZbNSkggvAGO8srB3wEU6SfFt8P2KzEXklkFeXOvtFK+ePpCN
+	ByXVkBrjeFFZKOHfyYf15LIFjkWM50uDtQnVh+USTd6JZZKvLYxdksIaanahvoSLb8TeEvGES5x
+	f9guOu8w3+a7dc5QuwGAuJqRCeLMqNkS2OJOcDSG0rGnhle1HQW8zwopUsHkVS8s95ErKs+4Fph
+	IXDnTocYMbUboeadwgZfdjwSbT6OhfUBlEdwiNyQlvpfyCtU3/5YWioXORgMPf9kOFsoRTRqQfs
+	IyCljYn7VW7phLoAv0NKsgD+3ExqJ2/0LxgRfk5hF/I8CmCrVTMDyaze05xpsBZPhE/UcHbWbja
+	P6DWT/XT0Ft8Zd8pHYS1mCiY0JG+CDsOG9hny+J+Lk6aZCg2/mhpDNtrAKRzG5HdQmhrGZovTxE
+	Z3i5DnsfZ+hzlpxIzCjWBsf5iv/z91CKJWZjv3ZGOiGwoihaDIuQvz/gTud7gEC1J7ElWvh1RrI
+	Ik+arVhnJpRAPKHV5M71eFqZZb3zPAYUsEnDw6QxlpYze9/qqeZXkzWq5YTVlf8bMZSKMZyOPs6
+	ybeNTje4W6jnzMndR3f0B6besnvbsVDt4QqqMlSVvK3MBv/q8KHMdoPOfvCEsAt1+1IJz22kDSq
+	PkkbsUgaM44gDGMQ4Ef8PHc0SCIun0DcEuF2eonlI6AQ==
+X-Received: by 2002:a17:907:dac:b0:c55:7046:e095 with SMTP id a640c23a62f3a-c59ea5fd90bmr1391379366b.2.1798583833624;
+        Tue, 29 Dec 2026 14:37:13 -0800 (PST)
 Received: from DESKTOP-NFZVUTU.localdomain ([176.240.168.105])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5a3f4116b2sm351434566b.69.2026.12.29.14.37.07
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5a3f4116b2sm351434566b.69.2026.12.29.14.37.10
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 14:37:09 -0800 (PST)
+        Tue, 29 Dec 2026 14:37:12 -0800 (PST)
 From: Utku Erol <utkuerol71@gmail.com>
 To: ast@kernel.org,
 	daniel@iogearbox.net,
@@ -98,9 +98,9 @@ Cc: martin.lau@linux.dev,
 	sparclinux@vger.kernel.org,
 	Utku Erol <utkuerol71@gmail.com>,
 	stable@vger.kernel.org
-Subject: [PATCH bpf 1/2] bpf, sparc64: Sign extend the immediate of a 64-bit store
-Date: Wed, 30 Dec 2026 01:36:55 +0300
-Message-Id: <20261229223656.1655556-2-utkuerol71@gmail.com>
+Subject: [PATCH bpf 2/2] bpf, sparc64: Use only the low 32 bits of the tail call index
+Date: Wed, 30 Dec 2026 01:36:56 +0300
+Message-Id: <20261229223656.1655556-3-utkuerol71@gmail.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261229223656.1655556-1-utkuerol71@gmail.com>
 References: <20261229223656.1655556-1-utkuerol71@gmail.com>
@@ -115,38 +115,40 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-BPF_ST | BPF_MEM | BPF_DW stores its immediate sign extended to 64 bits.
-The JIT loads it with emit_loadimm(), which zero extends any constant that
-does not fit into 13 bits. Storing 0x80000001 writes 0x0000000080000001
-instead of 0xffffffff80000001.
+The index of a tail call is a u32: the interpreter and most other JITs
+ignore the high word of R3. The sparc64 JIT compares the whole register
+with max_entries, so a tail call with a valid index and a non-zero high
+word falls through instead of reaching the target. An out-of-bounds access
+is not possible.
 
-Use emit_loadimm_sext(). The narrower stores ignore the high word.
+Zero extend the index first. R3 is clobbered by the call anyway.
 
 Found using my test setup and fixed with AI assistance (Claude).
 Tested by comparing the JIT with the interpreter under qemu-system-sparc64
-(sun4u) with BPF_JIT_ALWAYS_ON=n: 90 test cases gave a different result
-than the interpreter before, and none after.
+(sun4u) with BPF_JIT_ALWAYS_ON=n: with index 1 and a high word of 1 or
+0xffffffff, the JIT did not reach the target before, and does after.
 
 Fixes: 7a12b5031c6b ("sparc64: Add eBPF JIT.")
 Cc: stable@vger.kernel.org
 Signed-off-by: Utku Erol <utkuerol71@gmail.com>
 ---
- arch/sparc/net/bpf_jit_comp_64.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ arch/sparc/net/bpf_jit_comp_64.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/arch/sparc/net/bpf_jit_comp_64.c b/arch/sparc/net/bpf_jit_comp_64.c
-index a2172100dba1..c8760ab98fcc 100644
+index c8760ab98fcc..359578f83cd3 100644
 --- a/arch/sparc/net/bpf_jit_comp_64.c
 +++ b/arch/sparc/net/bpf_jit_comp_64.c
-@@ -1308,7 +1308,7 @@ static int build_insn(const struct bpf_insn *insn, struct jit_ctx *ctx)
- 			ctx->saw_frame_pointer = true;
+@@ -856,6 +856,9 @@ static void emit_tail_call(struct jit_ctx *ctx)
  
- 		ctx->tmp_2_used = true;
--		emit_loadimm(imm, tmp2, ctx);
-+		emit_loadimm_sext(imm, tmp2, ctx);
+ 	ctx->saw_tail_call = true;
  
- 		switch (BPF_SIZE(code)) {
- 		case BPF_W:
++	/* The index is a u32 */
++	emit_alu3_K(SRL, bpf_index, 0, bpf_index, ctx);
++
+ 	off = offsetof(struct bpf_array, map.max_entries);
+ 	emit(LD32 | IMMED | RS1(bpf_array) | S13(off) | RD(tmp), ctx);
+ 	emit_cmp(bpf_index, tmp, ctx);
 -- 
 2.34.1
 
